@@ -198,3 +198,47 @@ def test_transcribe_gp5_format_is_generated(simple_wav, tmp_path):
     assert rc == 0
     assert gp5_out.is_file(), "gp5 が生成されていない"
     assert gp5_out.stat().st_size > 0, "gp5 が空"
+
+
+def test_cli_tab_defaults_to_strict_playability(simple_wav, tmp_path, capsys):
+    """Run actual audio-to-TAB path used by the desktop app."""
+    import json
+    import pypdf
+
+    wav_path, _melody, _bpm = simple_wav
+    tab = tmp_path / "strict.pdf"
+    plain = tmp_path / "plain.pdf"
+    xml = tmp_path / "score.musicxml"
+    rc = pipeline.main(["transcribe", str(wav_path), "-o", str(xml),
+                        "--tab", str(tab), "--tab-plain", str(plain),
+                        "--engine", "mono"])
+    assert rc == 0
+    summary = json.loads(capsys.readouterr().out)
+    for key, path in (("tab", tab), ("tab_plain", plain)):
+        assert summary[key]["playability"] == "strict_model_validated"
+        assert summary[key]["n_octave_shifted"] == summary[key]["n_dropped"] == 0
+        assert summary[key]["n_notes_placed"] == summary["n_notes"]
+        assert len(pypdf.PdfReader(str(path)).pages) > 0
+
+
+def test_cli_optional_tab_retains_staff_and_reports_failure(simple_wav, tmp_path, capsys, monkeypatch):
+    """An optional TAB failure must never masquerade as an exported TAB."""
+    import json
+    from earpipe.services.notate.tab_playability import UnplayableTabError
+
+    def fail_tab(*args, **kwargs):
+        assert kwargs["strict_playability"]
+        raise UnplayableTabError("No playable TAB fingering found at beat 1")
+
+    monkeypatch.setattr(pipeline, "write_tab_pdf", fail_tab)
+    wav_path, _melody, _bpm = simple_wav
+    tab = tmp_path / "unplayable.pdf"
+    xml = tmp_path / "score.musicxml"
+    rc = pipeline.main(["transcribe", str(wav_path), "-o", str(xml),
+                        "--tab", str(tab), "--tab-optional", "--engine", "mono"])
+    assert rc == 0
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["tab"]["playability"] == "no_solution_found"
+    assert "beat 1" in summary["tab"]["error"]
+    assert not tab.exists()
+    assert xml.exists() and "<note" in xml.read_text()

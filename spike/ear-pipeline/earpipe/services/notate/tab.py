@@ -12,7 +12,7 @@ G→A→Bm→C のような進行のたびに手が飛ぶ割当を避ける（�
 from __future__ import annotations
 
 import io
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Sequence
 
@@ -57,6 +57,8 @@ class TabNote:
     fret: int
     octave_shift: int  # 音域に収めるため移動したオクターブ数（+上げ/-下げ、0=なし）
     confidence: float
+    finger: int | None = None  # strict assignment: 0=open, 1..4=left-hand finger
+    hand_position: int | None = None
 
 
 def fold_to_range(midi: int) -> tuple[int, int]:
@@ -274,6 +276,30 @@ def assign_frets(notes: Sequence[QuantizedNote]) -> list[TabNote]:
                 confidence=note.confidence,
             ))
     return out
+
+
+def assign_frets_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0) -> list[TabNote]:
+    """Pitch-preserving search with explicit physical constraints (#154).
+
+    Unlike the legacy assign_frets API, never folds, drops, or reuses a
+    sustained string. If no model-feasible solution is found, raise an
+    UnplayableTabError. The bounded search is not proof of impossibility.
+    """
+    from earpipe.services.notate.tab_playability import solve_playable
+
+    return [
+        TabNote(
+            start_beats=notes[a.note_id].start_beats,
+            dur_beats=notes[a.note_id].dur_beats,
+            string_index=a.string,
+            fret=a.fret,
+            octave_shift=0,
+            confidence=notes[a.note_id].confidence,
+            finger=a.finger,
+            hand_position=a.position,
+        )
+        for a in solve_playable(notes, bpm=bpm)
+    ]
 
 
 def _fallback_assign(midis: list[int]) -> list[tuple[int, int] | None]:
@@ -715,7 +741,8 @@ def _timesig_svg(beats: int, x: float, top: float) -> list[str]:
 def _render_pages(tabs: list[TabNote], bpm: float, title: str | None,
                   n_shifted: int, n_dropped: int,
                   chord_spans: list, chord_diagrams: bool,
-                  beats_per_measure: int = 4, grid_per_beat: int = 4) -> list[str]:
+                  beats_per_measure: int = 4, grid_per_beat: int = 4,
+                  arranged_removed: int = 0, arranged_shortened: int = 0) -> list[str]:
     beats = beats_per_measure
     segs = _display_segments(tabs, beats)
     by_measure: dict[int, list[dict]] = {}
@@ -748,6 +775,9 @@ def _render_pages(tabs: list[TabNote], bpm: float, title: str | None,
                    f"Tuning: E A D G B E")
             parts.append(f'<text x="{_PAGE_W/2}" y="{y+92}" font-size="26" text-anchor="middle" fill="#444">{sub}</text>')
             notes_txt = []
+            if arranged_removed or arranged_shortened:
+                notes_txt.append(f"Melody arrangement: {arranged_removed} notes omitted, "
+                                 f"{arranged_shortened} durations shortened")
             if n_shifted:
                 notes_txt.append(f"* = octave-shifted to fit guitar range ({n_shifted} notes)")
             if n_dropped:
@@ -858,12 +888,15 @@ def write_tab_pdf(notes: Sequence[QuantizedNote], bpm: float,
                   out_pdf: str | Path, title: str | None = None,
                   chord_diagrams: bool = True, monophonic: bool = False,
                   beats_per_measure: int | None = None,
-                  grid_per_beat: int = 4) -> dict:
+                  grid_per_beat: int = 4,
+                  strict_playability: bool = False) -> dict:
     """QuantizedNote列をギターTAB譜PDFにする。
 
     chord_diagrams: Trueならコード帯にコードネーム＋押さえ図、Falseならコードネームのみ。
     monophonic: Trueなら各オンセットの最高音(主旋律)1音だけ残して単音TAB化する
         (多声ステムをpoly検出した音源を、常に演奏可能な単旋律TABにするため)。
+    strict_playability: Trueでは音高・音価を保存し、弦/指/持続音制約を検査する。
+        解が見つからない場合はPDFを生成せず例外。Falseは旧API互換の近似モード。
     戻り値: {"pages", "n_octave_shifted", "n_dropped", "n_notes_placed", "n_overlaps", "n_chords"}
     """
     import cairosvg
@@ -876,7 +909,19 @@ def write_tab_pdf(notes: Sequence[QuantizedNote], bpm: float,
     # 和音が判定できずコード帯が消える(EOP tab-mono 回帰)。フレット割当だけ
     # 単旋律化し、コード推定は元の notes を使う。
     tab_notes = _reduce_to_melody(notes) if monophonic else notes
-    tabs = assign_frets(tab_notes)
+    n_shortened = 0
+    # Explicit melody arrangement may shorten a note to prevent overlapping
+    # voices. Report it on the PDF and in metadata, never modify the source.
+    if strict_playability and monophonic:
+        melody = list(tab_notes)
+        for i in range(len(melody) - 1):
+            available = melody[i + 1].start_beats - melody[i].start_beats
+            if available < melody[i].dur_beats:
+                melody[i] = replace(melody[i], dur_beats=available)
+                n_shortened += 1
+        tab_notes = melody
+    tabs = (assign_frets_playable(tab_notes, bpm=bpm) if strict_playability
+            else assign_frets(tab_notes))
     # #143: 拍子は五線譜(score.py)と同一推定器で一致させる。上書きがあれば尊重
     if beats_per_measure is None:
         from earpipe.services.rhythm.meter import estimate_meter
@@ -890,7 +935,9 @@ def write_tab_pdf(notes: Sequence[QuantizedNote], bpm: float,
 
     svgs = _render_pages(tabs, bpm, title, n_shifted, n_dropped, chord_spans,
                          chord_diagrams, beats_per_measure=beats_per_measure,
-                         grid_per_beat=grid_per_beat)
+                         grid_per_beat=grid_per_beat,
+                         arranged_removed=len(notes) - len(tab_notes),
+                         arranged_shortened=n_shortened)
     writer = pypdf.PdfWriter()
     for svg in svgs:
         pdf_bytes = cairosvg.svg2pdf(bytestring=svg.encode("utf-8"))
@@ -913,6 +960,9 @@ def write_tab_pdf(notes: Sequence[QuantizedNote], bpm: float,
     )
     return {
         "pages": len(svgs),
+        "playability": "strict_model_validated" if strict_playability else "legacy_unverified",
+        "n_arranged_notes_removed": len(notes) - len(tab_notes),
+        "n_arranged_durations_shortened": n_shortened,
         "n_octave_shifted": n_shifted,
         "n_dropped": n_dropped,
         "n_notes_placed": len(tabs),

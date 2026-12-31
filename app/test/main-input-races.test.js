@@ -174,3 +174,36 @@ test('追加形式のフォールバック再採譜は、終了時に自分の�
   assert.equal(fs.existsSync(tmpRoot), false)
   assert.equal(fs.existsSync(main.dialog.savePath), true)
 }))
+
+test('ギターステムは原音のTABを既定にし簡易化は明示選択のみ', withMain(async (main) => {
+  const input = main.makeInput()
+  await separate(main, input)
+  const first = main.invoke('transcribe-stem', input, 'guitar', 'Song', {}, 'strict')
+  const firstProc = main.spawned.at(-1)
+  assert.ok(firstProc.args.includes('--tab'))
+  assert.ok(firstProc.args.includes('--tab-optional'))
+  assert.ok(!firstProc.args.includes('--tab-mono'))
+  firstProc.succeed()
+  await first
+
+  const second = main.invoke('transcribe-stem', input, 'guitar', 'Song',
+    {tabMonophonic: true}, 'simple')
+  const secondProc = main.spawned.at(-1)
+  assert.ok(secondProc.args.includes('--tab-mono'))
+  secondProc.succeed()
+  const result = await second
+  assert.equal(result.tabArrangement, true)
+}))
+
+test('運指解を発見できない場合、全形式モードは五線譜を保持してTAB警告を返す', withMain(async (main) => {
+  const input = main.makeInput()
+  await separate(main, input)
+  const pending = main.invoke('transcribe-stem', input, 'guitar', 'Song', {}, 'strict-fail')
+  const proc = main.spawned.at(-1)
+  proc.succeed({tab: {playability: 'no_solution_found', error: 'No playable TAB fingering found at beat 1'}})
+  const result = await pending
+  assert.ok(result.paths.pdf)
+  assert.equal(result.paths.tab, undefined)
+  assert.equal(result.tabUrl, null)
+  assert.match(result.tabWarning, /beat 1/)
+}))

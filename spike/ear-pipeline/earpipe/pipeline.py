@@ -48,6 +48,7 @@ from earpipe.services.notate import (
     write_tab_pdf,
 )
 from earpipe.services.notate.chord import estimate_chords
+from earpipe.services.notate.tab_playability import UnplayableTabError
 from earpipe.services.notate.chordchart import render_chordchart_pdf
 from earpipe.services.emitters import (
     EmitContext,
@@ -148,6 +149,7 @@ def transcribe_file(
     formats: list[tuple[str, str]] | None = None,
     analyses: list[tuple[str, str]] | None = None,
     emits: list[tuple[str, str, dict]] | None = None,
+    tab_optional: bool = False,
 ) -> dict:
     """音声ファイルを採譜する。engine: auto(既定・#64) / mono(pYIN単音) / poly(basic-pitch多声)。
 
@@ -417,22 +419,28 @@ def transcribe_file(
             if not out_musicxml:
                 raise ValueError("--pdf にはMusicXML出力(-o)が必要")
             result["engrave"] = write_pdf(out_musicxml, out_pdf)
-        if out_tab:
-            # TAB譜出力プロファイル(NF-045)。五線譜と独立に生成できる
-            result["tab"] = write_tab_pdf(
-                notes, bpm, out_tab, title=title or Path(in_path_orig).stem,
-                chord_diagrams=chord_diagrams, monophonic=tab_monophonic,
-                beats_per_measure=beats_per_measure,  # #143: --beat上書き(Noneなら五線譜と同一推定)
-                grid_per_beat=grid_per_beat,
-            )
-        if out_tab_plain:
-            # 押さえ図なし版（コードネームのみ）。ビューアのトグル用に同時生成
-            result["tab_plain"] = write_tab_pdf(
-                notes, bpm, out_tab_plain, title=title or Path(in_path_orig).stem,
-                chord_diagrams=False,
-                beats_per_measure=beats_per_measure,
-                grid_per_beat=grid_per_beat,
-            )
+        # Strict TAB never silently changes pitches to fit the instrument.
+        # A GUI full-output request may explicitly allow only TAB to fail,
+        # keeping the faithful MusicXML/PDF/MIDI and reporting the reason.
+        for tab_key, tab_path, diagrams in (
+            ("tab", out_tab, chord_diagrams), ("tab_plain", out_tab_plain, False),
+        ):
+            if not tab_path:
+                continue
+            try:
+                result[tab_key] = write_tab_pdf(
+                    notes, bpm, tab_path, title=title or Path(in_path_orig).stem,
+                    chord_diagrams=diagrams, monophonic=tab_monophonic,
+                    beats_per_measure=beats_per_measure,
+                    grid_per_beat=grid_per_beat, strict_playability=True,
+                )
+            except UnplayableTabError as exc:
+                if not tab_optional:
+                    raise
+                result[tab_key] = {
+                    "playability": "no_solution_found",
+                    "error": str(exc), "n_notes_placed": 0,
+                }
         if out_chordchart:
             # コード譜専用ビュー(#123, 可読化改修 #150): 押さえ図legend＋小節グリッド。
             # 押さえ図は --no-chord-diagrams で省略可(ヴォーカル＆コード用途)。
@@ -622,6 +630,8 @@ def main(argv: list[str] | None = None) -> int:
     pt.add_argument("--pdf", help="五線譜PDF出力先(任意。ADR-004: Verovio)")
     pt.add_argument("--tab", help="ギターTAB譜PDF出力先(任意。6弦標準EADGBE・NF-045)")
     pt.add_argument("--tab-plain", dest="tab_plain", help="押さえ図なしTAB(コードネームのみ)の出力先(任意)")
+    pt.add_argument("--tab-optional", action="store_true",
+                    help="TABの運指解が見つからない場合は理由をJSONに記録し、他の楽譜を保持")
     pt.add_argument(
         "--chord-chart", dest="chord_chart",
         help="コード譜(押さえ図legend＋小節グリッド)PDF出力先(任意・#123/#150。"
@@ -800,6 +810,7 @@ def main(argv: list[str] | None = None) -> int:
         out_chordchart=args.chord_chart,
         chord_diagrams=args.chord_diagrams,
         tab_monophonic=args.tab_mono,
+        tab_optional=args.tab_optional,
         bpm_override=args.bpm,
         bpm_range=bpm_range,
         time_signature=time_signature,

@@ -327,6 +327,8 @@ async function proceedFlow(outputMode) {
   pendingFlow = null
   if (flowId !== flowGeneration || currentInput !== filePath) return
   currentOutputMode = outputMode
+  currentOverrides = { ...currentOverrides, tabMonophonic: document.getElementById('mode-tab-mono').checked }
+  document.getElementById('opt-tab-mono').checked = currentOverrides.tabMonophonic
 
   document.getElementById('processing-file').textContent = currentTitle
   currentStage = -1
@@ -520,6 +522,12 @@ function showInstrumentResult(result) {
   document.getElementById('stat-bpm').textContent =
     result.bpm ? `${Math.round(result.bpm)} BPM${bpmNote}` : '—'
   document.getElementById('stat-engine').textContent = result.engine ?? '—'
+  const tabWarning = document.getElementById('tab-warning')
+  tabWarning.hidden = !(result.tabWarning || result.tabArrangement)
+  tabWarning.textContent = result.tabWarning
+    ? '原音の音符を保った演奏可能なTAB運指が見つかりませんでした。五線譜は保持しています。簡易TABを選択して再採譜できます。詳細: ' + result.tabWarning
+    : result.tabArrangement ? '簡易TAB（主旋律のみ・音の省略あり）' : ''
+
 
   // 表示切替: コード譜(一次導線・#116)は常時、TAB はギターだけ。
   // 既定はコード譜 → TAB → 五線譜 の優先順(コード譜を一次に昇格)。
@@ -632,6 +640,7 @@ function readOverrides() {
     beat: document.getElementById('opt-beat').value || null,
     keyTonic: document.getElementById('opt-key').value || null,
     keyMode: document.getElementById('opt-mode').value || 'major',
+    tabMonophonic: document.getElementById('opt-tab-mono').checked,
   }
 }
 
@@ -656,6 +665,8 @@ document.getElementById('btn-retry').addEventListener('click', () => {
   currentInput = null
   currentInstrument = null
   currentOverrides = {}
+  document.getElementById('mode-tab-mono').checked = false
+  document.getElementById('opt-tab-mono').checked = false
   currentOutputMode = 'full'
   pendingFlow = null
   stemResults.clear()
