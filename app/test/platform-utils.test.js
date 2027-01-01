@@ -142,12 +142,15 @@ test('isAllowedMediaUrl: https/httpのみ許可し危険スキームを拒否', 
 })
 
 test('buildYtDlpArgs: --no-playlist固定・音声抽出・URLは末尾', () => {
-  const args = pu.buildYtDlpArgs('https://youtu.be/x', '/tmp/dl')
+  const outDir = path.join(os.tmpdir(), 'earpaper dl')
+  const args = pu.buildYtDlpArgs('https://youtu.be/x', outDir)
   assert.ok(args.includes('--no-playlist'), 'プレイリスト展開は常に禁止')
   assert.ok(args.includes('--max-filesize'), '単一巨大DLに上限を設ける')
   assert.ok(args.includes('-x'), '音声抽出')
   assert.ok(args.includes('m4a'), 'm4aへ変換(エンジン対応形式)')
-  assert.ok(args.some((a) => a.startsWith('/tmp/dl/')), '出力先が指定dir配下')
+  const outputFlag = args.indexOf('-o')
+  assert.ok(outputFlag >= 0, '出力先引数がある')
+  assert.strictEqual(args[outputFlag + 1], path.join(outDir, '%(title)s.%(ext)s'), '出力先が指定dir配下')
   assert.strictEqual(args[args.length - 1], 'https://youtu.be/x', 'URLが最終引数')
 })
 

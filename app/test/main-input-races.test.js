@@ -90,7 +90,15 @@ test('release-input は kill 待ちの間に始まった同じ入力の子プロ
   await new Promise((resolve) => setImmediate(resolve))
 
   // Assert
-  assert.equal(secondProc.killedBy, 'SIGKILL')
+  if (process.platform === 'win32') {
+    const killer = main.spawned.find((p) => p.command === 'taskkill' &&
+      p.args[0] === '/pid' && p.args[1] === String(secondProc.pid))
+    assert.ok(killer, '二つ目の子プロセスをtaskkillで停止する')
+    assert.deepEqual(killer.args, ['/pid', String(secondProc.pid), '/T', '/F'])
+    assert.equal(killer.options.windowsHide, true)
+  } else {
+    assert.equal(secondProc.killedBy, 'SIGKILL')
+  }
   secondProc.close(null)
   await assert.rejects(second)
   await releasing
