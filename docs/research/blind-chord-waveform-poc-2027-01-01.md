@@ -72,3 +72,44 @@ Frozen iteration-4 weights applied, without retuning, to a separate digital-wave
 ### Further experiments (running)
 - `bench_blind_fusion_diverse.py`: adds disjoint digital waveguide train/validation clips, silence/noise negatives and absolute/global spectrum features; test with separate seed, stronger room/noise/nonlinearity. Original acoustic-domain calibration retained. No earlier transfer labels used to fit.
 - `bench_harkn_chords.py`: downloaded exact MIT release weights, verified SHA-256 against LFS pointer; verified MLX CPU 0.33.0. Runs official inspected inference code with networking disabled, only against original generated diagnostic mixes. Evaluate on same holdouts. No protected music or external audio sent.
+
+### Iteration 5: diverse synthetic calibration (10:39 JST)
+48 training clips (24 original + 24 independent waveguide), 24 validation clips, 24 new waveguide test clips, including 6 negative clips, distinct seeds. Threshold 0.60 selected only on validation (19/24 exact, F1 .965). Test: new mixed-domain model TP53 FP5 FN5, F1 .914, exact15/24, all true20/24. BP raw TP54 FP6 FN4, F1 .915, exact16/24, all true21/24. Zero/silence no longer crashes; 5/6 negative clips rejected, one noise clip falsely emitted MIDI48 by both BP and fusion. No improvement over BP overall and NOT a directly paired comparison with earlier failed 32-clip transfer set.
+
+### Harkn official model evaluation
+| Diagnostic dataset | TP | FP | FN | F1 | Exact | All true |
+|---|---:|---:|---:|---:|---:|---:|
+| Additive 15 defined voicings | 47 | 5 | 7 | .887 | 9/15 | 10/15 |
+| Additive 18 random voicings | 30 | 20 | 33 | .531 | 3/18 | 6/18 |
+| Waveguide 30 tonal + 2 negatives | 64 | 58 | 39 | .569 | 5/32 | 13/32 |
+
+Not a reliable replacement. Direct TAB output does not compensate for missed/extra pitches. The 15-case favorable exact-set result did not generalize.
+
+### Independent recorded-note evaluation (running)
+[Meta Open Sound](https://github.com/facebookincubator/Meta-open-sound), pinned commit `a35af6ccc89efbb119778d41d12db03ecafb3889`; [catalog and license](https://github.com/facebookincubator/Meta-open-sound/blob/a35af6ccc89efbb119778d41d12db03ecafb3889/catalog.json) identifies steel/nylon guitar isolated notes as CC0-1.0 public domain. Downloaded only 34 individual note samples from those instrument folders (OGG copies, not songs), assembled 30 diagnostic mixtures with exact isolated stems using standard-tuning string/fret voicings; includes octave-doubling and weak/strummed cases. These are real individual guitar recordings digitally mixed, not live multi-string guitar recordings, so shared body/string coupling, live articulation, and microphone dynamics still need user-provided real performances. No external music or copyrighted recordings were fetched. No training labels passed during evaluation. The frozen original and diverse models, BP raw/default/full-postfilter and Harkn are tested on identical fixtures. Waveform extraction also compared using 74 additional independent note takes covering all 37 MIDI pitches for steel+nylon (different attack/velocity layers, no shared test file), using fixed NNLS threshold .25 selected previously. No calibration on test mixture truth; note stems are used only for objective SI-SDR after inference.
+
+Reproduce from `spike/ear-pipeline`:
+```sh
+python bench/fetch_cc0_diagnostic_samples.py --cache /tmp/cc0-guitar
+python bench/bench_real_sample_chords.py --cache /tmp/cc0-guitar --output-dir /tmp/recorded-chords
+EARPIPE_FORBID_NET=1 EARPIPE_BP_PYTHON=/path/to/basic-pitch/python python bench/bench_recorded_sample_eval.py --case-dir /tmp/recorded-chords --original-model /tmp/fusion/fusion-results.json --diverse-model /tmp/diverse/diverse-results.json
+OPENBLAS_NUM_THREADS=1 python bench/bench_recorded_sample_separation.py --cache /tmp/cc0-guitar --case-dir /tmp/recorded-chords
+```
+
+### Recorded-note blind results (10:43 JST, 30 mixtures, 108 true pitches)
+| Method | TP | FP | FN | F1 | Exact | All true |
+|---|---:|---:|---:|---:|---:|---:|
+| BP raw | 106 | 19 | 2 | .910 | 14/30 | 28/30 |
+| BP default | 105 | 22 | 3 | .894 | 14/30 | 27/30 |
+| BP full postfilter | 98 | 6 | 10 | .925 | 16/30 | 20/30 |
+| Original fusion | 80 | 0 | 28 | .851 | 12/30 | 12/30 |
+| Diverse fusion | 84 | 0 | 24 | .875 | 13/30 | 13/30 |
+| Harkn | 88 | 15 | 20 | .834 | 9/30 | 15/30 |
+| Independent recorded-take template NNLS | 96 | 22 | 12 | .850 | 11/30 | 20/30 |
+
+Steel samples: original fusion exact11/15 vs BP raw 2/15 and BP filtered 7/15, but nylon: original fusion exact1/15 vs BP raw 12/15 and filtered 9/15. Severe instrument-domain variance: don't indiscriminately suppress BP notes. Neither fusion model improves over best existing comparator across the two guitars. Missing true notes matters more than a cosmetic zero-FP result.
+
+Independent recorded-take NNLS waveform separation on 94 correctly recognized pitches in 28 polyphonic mixtures (conditioned on recovered notes, not supplied target pitches): 90/94 improved vs mixture; median SI-SDR improvement +10.0 dB, median absolute SI-SDR +5.4 dB, worst absolute -10.5 dB, worst improvement -3.6 dB. 12 missed pitch targets and 22 false detections from entire suite are excluded from paired waveform-quality statistic; two already-isolated single notes have near-perfect mixture SI-SDR and small reconstruction errors cause huge relative dB reductions. This demonstrates partial real-recorded-note waveform recovery, not general audio separation nor reliable TAB. Mutually cancelling/identical waveforms are still not physically identifiable.
+
+### Third independent recorded guitar transfer (running)
+[FreePats Spanish classical guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html) recorded in 2008, CC0 public-domain dedication, FLAC archive 2019-06-18, SHA-256 `903916921a21662d2237ade7f0e98e55de93cb7b86da219e4e10f4ad385b8f5e`. Extracted only isolated note samples and metadata (no songs), exact named pitch files without pitch shifting; recording is not per-string and only pitch-set inference is scored. Test fixtures generated from these notes, include new random diagnostic voicings. Now that Meta results are exposed, use Meta 20 mixes for learning and 10 grouped validation (each voicing kept on one side across both timbres). Calibrate a new lightweight fusion with raw/filtered BP votes, previous fusion votes and independent recorded-note templates. FreePats is not used in calibration or model fitting. Compare against all frozen methods on the identical new inputs. Script `bench_freepats_transfer.py`. True simultaneous live guitar recordings remain a separate necessary validation.

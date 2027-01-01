@@ -21,7 +21,9 @@ def main():
     ap.add_argument("--model-dir", required=True, type=Path)
     ap.add_argument("--case-dir", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
-    ap.add_argument("--suite", choices=["blind", "fusion", "transfer"], default="blind")
+    ap.add_argument(
+        "--suite", choices=["blind", "fusion", "transfer", "recorded"], default="blind"
+    )
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
     sys.path.insert(0, str(args.model_dir.resolve()))
@@ -39,6 +41,8 @@ def main():
         ]
     elif args.suite == "fusion":
         ref = json.loads((args.case_dir / "fusion-results.json").read_text())["rows"]
+    elif args.suite == "recorded":
+        ref = json.loads((args.case_dir / "manifest.json").read_text())["rows"]
     else:
         ref = json.loads((args.case_dir / "transfer-results.json").read_text())["rows"]
     rows = []
