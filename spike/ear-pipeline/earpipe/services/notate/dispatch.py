@@ -27,6 +27,8 @@ from earpipe.services.notate.chord import estimate_chords
 from earpipe.services.notate.engrave import render_svg_pages
 from earpipe.services.notate.format_registry import OutputFormat, get_format
 from earpipe.services.notate.guitarpro_export import write_guitarpro
+from earpipe.services.notate.guitarpro_exact import write_guitarpro_exact
+from earpipe.services.notate.tab_musicxml import write_tab_musicxml
 from earpipe.services.notate.jianpu import to_jianpu
 from earpipe.services.notate.leadsheet import to_leadsheet
 from earpipe.services.notate.llm_export import to_llm_text
@@ -50,6 +52,8 @@ class DispatchContext:
     bpm: float
     title: str
     musicxml_path: Path | None = None
+    beats_per_measure: int | None = None
+    time_signature: str | None = None
 
 
 def _tonic_pc(notes: list[QuantizedNote]) -> int:
@@ -89,9 +93,45 @@ def _adapt_lilypond(ctx: DispatchContext, out_path: str | Path) -> Path:
     return _write_text("\n".join(pages), out_path)
 
 
+def _adapt_tabxml(ctx: DispatchContext, out_path: str | Path) -> Path:
+    from earpipe.services.rhythm.meter import estimate_meter
+
+    meter = ctx.beats_per_measure
+    if ctx.time_signature is not None:
+        numerator, denominator = ctx.time_signature.split("/")
+        if denominator != "4":
+            raise ValueError("厳密TAB MusicXMLの明示拍子は四分音符基準のみ対応")
+        meter = int(numerator)
+    # If invoked on a saved MusicXML, preserve its explicit quarter-note meter.
+    elif ctx.musicxml_path is not None:
+        import xml.etree.ElementTree as ET
+
+        times = ET.parse(ctx.musicxml_path).getroot().findall(".//attributes/time")
+        meters = {(t.findtext("beats"), t.findtext("beat-type")) for t in times}
+        if len(meters) > 1 or any(d != "4" for _, d in meters):
+            raise ValueError("厳密TAB MusicXMLは拍子変更・複合拍子に未対応")
+        if meters:
+            meter = int(next(iter(meters))[0])
+    return write_tab_musicxml(ctx.notes, out_path, bpm=ctx.bpm, title=ctx.title,
+                              beats_per_measure=meter or estimate_meter(ctx.notes))
+
+
 def _adapt_gp5(ctx: DispatchContext, out_path: str | Path) -> Path:
     """Guitar Pro 5(.gp5)。#113 で非表現音価クラッシュを修正済み。"""
     return write_guitarpro(ctx.notes, out_path, bpm=ctx.bpm, title=ctx.title)
+
+
+def _adapt_gp5strict(ctx: DispatchContext, out_path: str | Path) -> Path:
+    if ctx.time_signature is not None and ctx.time_signature != "4/4":
+        raise ValueError("厳密GP5は4/4拍子のみ対応")
+    if ctx.musicxml_path is not None:
+        import xml.etree.ElementTree as ET
+
+        times = ET.parse(ctx.musicxml_path).getroot().findall(".//attributes/time")
+        if any((t.findtext("beats"), t.findtext("beat-type")) != ("4", "4")
+               for t in times):
+            raise ValueError("厳密GP5は4/4拍子のみ対応")
+    return write_guitarpro_exact(ctx.notes, out_path, bpm=ctx.bpm, title=ctx.title)
 
 
 # key -> adapter。登録簿の非レガシー形式のみ(レガシーは pipeline の専用オプション)。
@@ -101,6 +141,8 @@ _ADAPTERS: dict[str, Callable[[DispatchContext, "str | Path"], Path]] = {
     "ust": _adapt_ust,
     "abc": _adapt_abc,
     "lilypond": _adapt_lilypond,
+    "tabxml": _adapt_tabxml,
+    "gp5strict": _adapt_gp5strict,
     "gp5": _adapt_gp5,  # #113 修正後に結線
 }
 

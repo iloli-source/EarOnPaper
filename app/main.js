@@ -457,7 +457,7 @@ ipcMain.handle('transcribe', async (event, inputPath, engine = 'auto', title = '
     '--pdf', outPdf,
     '--midi', outMidi,
     '--tab', outTab,
-    '--tab-mono',
+    '--tab-mono', '--tab-optional',
     '--chord-chart', outChordChart,
     '--emit', `confview=${outConfView}`,
     '--stem', STEM,
@@ -479,7 +479,7 @@ ipcMain.handle('transcribe', async (event, inputPath, engine = 'auto', title = '
     await ensureOutputs(paths)
     try {
       const st = await fs.promises.stat(outTab)
-      if (st.isFile() && st.size > 0) paths.tab = outTab
+      if (st.isFile() && st.size > 0 && !result.tab?.error) paths.tab = outTab
     } catch { /* TABは任意 */ }
     let chordChartUrl = null
     try {
@@ -703,12 +703,14 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
       '--chord-chart', outChordChart,
       '--emit', `confview=${outConfView}`,
     )
-    if (hasTab) args.push('--tab', outTab, '--tab-mono')
+    if (hasTab) args.push('--tab', outTab, '--tab-optional')
   } else if (outputMode === 'staff') {
     args.push('--pdf', outPdf)
   } else {
-    args.push('--tab', outTab, '--tab-mono')
+    args.push('--tab', outTab)
   }
+  // 原音の多声TABを既定にし、ユーザーが簡易版を選んだ時だけ間引く。
+  if (hasTab && o.tabMonophonic === true && outputMode !== 'staff') args.push('--tab-mono')
   // 任意上書き(分かる人は指定): BPM範囲/拍子/キー。allowlistで検証してから渡す。
   const bpmRange = pu.normalizeBpmRange(String(o.bpmRange || ''))
   if (bpmRange) args.push('--bpm-range', bpmRange)
@@ -729,7 +731,7 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
     if (outputMode === 'full') paths.midi = outMidi
     if (outputMode === 'tab') paths.tab = outTab
     await ensureOutputs(paths)
-    if (outputMode === 'full' && hasTab) {
+    if (outputMode === 'full' && hasTab && !result.tab?.error) {
       try {
         const st = await fs.promises.stat(outTab)
         if (st.isFile() && st.size > 0) paths.tab = outTab
@@ -759,6 +761,8 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
       n_notes: result.n_notes, engine: result.engine,
       bpm: result.bpm, bpm_source: result.bpm_source,
       tuning_offset_cents: result.tuning_offset_cents,
+      tabWarning: result.tab?.error || null,
+      tabArrangement: !!(o.tabMonophonic && paths.tab),
       outputMode,  // スピードモードのUI制御(view-toggle非表示等)とフォールバックの正直表示
       paths, pdfUrl, tabUrl, chordChartUrl, confViewUrl,
     }

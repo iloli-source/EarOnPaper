@@ -1,0 +1,174 @@
+{
+  "fresh": [
+    {
+      "source": "P1_chords_Set1_min",
+      "expected": 31,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 31,
+        "exact_events": 31
+      }
+    },
+    {
+      "source": "P1_chords_Set2_Maj7",
+      "expected": 40,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 40,
+        "exact_events": 40
+      }
+    },
+    {
+      "source": "P1_chords_Set2_m7b5",
+      "expected": 40,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 40,
+        "exact_events": 40
+      }
+    },
+    {
+      "source": "P1_chords_Set3_maj",
+      "expected": 32,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 32,
+        "exact_events": 32
+      }
+    }
+  ],
+  "development": [
+    {
+      "source": "P1_chords_Set1_m7",
+      "expected": 41,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 41,
+        "exact_events": 41
+      }
+    },
+    {
+      "source": "P1_chords_Set1_Maj7",
+      "expected": 40,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 40,
+        "exact_events": 40
+      }
+    },
+    {
+      "source": "P1_chords_Drop3_Maj7",
+      "expected": 40,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 40,
+        "exact_events": 40
+      }
+    },
+    {
+      "source": "P1_chords_Drop3_m7b5",
+      "expected": 41,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 41,
+        "exact_events": 41
+      }
+    },
+    {
+      "source": "P2_chords_Set1_m7",
+      "expected": 44,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 44,
+        "exact_events": 44
+      }
+    },
+    {
+      "source": "P2_chords_Set1_Maj7",
+      "expected": 42,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 42,
+        "exact_events": 42
+      }
+    },
+    {
+      "source": "P2_chords_Drop3_Maj7",
+      "expected": 41,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 41,
+        "exact_events": 41
+      }
+    },
+    {
+      "source": "P2_chords_Drop3_m7b5",
+      "expected": 40,
+      "legacy": {
+        "exact": false,
+        "error": "GP5 measure length changed"
+      },
+      "strict": {
+        "reopened": true,
+        "exact": true,
+        "read_notes": 40,
+        "exact_events": 40
+      }
+    }
+  ]
+}

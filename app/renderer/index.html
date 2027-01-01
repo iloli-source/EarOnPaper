@@ -87,6 +87,7 @@
             <button class="mode-sub-btn" id="mode-speed-staff">🎼 五線譜</button>
           </div>
         </div>
+        <label class="opt-hint"><input type="checkbox" id="mode-tab-mono"> TAB譜を簡易化する（主旋律のみ・音の省略あり）</label>
         <button class="btn-back" id="btn-mode-back">← 最初に戻る</button>
       </div>
 
@@ -146,6 +147,7 @@
 
           <div class="result-card">
             <div class="result-card-title">採譜結果</div>
+            <p id="tab-warning" class="opt-hint" role="status" hidden></p>
             <div class="result-stat">
               <span class="result-stat-label">音符数</span>
               <span class="result-stat-value" id="stat-notes">—</span>
@@ -236,6 +238,7 @@
                 <option value="minor">minor</option>
               </select>
             </div>
+            <label class="opt-hint"><input type="checkbox" id="opt-tab-mono"> TAB譜を簡易化する（主旋律のみ・音の省略あり）</label>
             <button class="btn-export" id="btn-reapply">
               <span class="btn-export-icon">🔁</span>この設定で採譜し直す
             </button>

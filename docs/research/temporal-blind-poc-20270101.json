@@ -1,0 +1,1729 @@
+{
+  "validation": {
+    "tp": 88,
+    "fp": 13,
+    "fn": 2,
+    "f1": 0.9214659685863874,
+    "exact": 11,
+    "all_notes": 22,
+    "n": 24
+  },
+  "threshold": 0.7999999999999998,
+  "train_n": 30,
+  "validation_n": 24,
+  "metrics": {
+    "pred": {
+      "tp": 92,
+      "fp": 6,
+      "fn": 13,
+      "f1": 0.9064039408866995,
+      "exact": 10,
+      "all_notes": 12,
+      "n": 24
+    },
+    "bp": {
+      "tp": 99,
+      "fp": 28,
+      "fn": 6,
+      "f1": 0.853448275862069,
+      "exact": 7,
+      "all_notes": 18,
+      "n": 24
+    }
+  },
+  "rows": [
+    {
+      "id": "0",
+      "name": "steel",
+      "truth": [
+        46,
+        50,
+        52,
+        64,
+        68,
+        71
+      ],
+      "sources": [
+        [
+          0,
+          46,
+          "INSGuitarSteel_StringLowE_Vel03_As2_01.ogg"
+        ],
+        [
+          1,
+          52,
+          "INSGuitarSteel_StringA_Vel03_E3_01.ogg"
+        ],
+        [
+          2,
+          50,
+          "INSGuitarSteel_StringD_Vel03_D3_01.ogg"
+        ],
+        [
+          3,
+          64,
+          "INSGuitarSteel_StringG_Vel03_E4_01.ogg"
+        ],
+        [
+          4,
+          68,
+          "INSGuitarSteel_StringB_Vel03_Gs4_01.ogg"
+        ],
+        [
+          5,
+          71,
+          "INSGuitarSteel_StringHighE_Vel03_B4_01.ogg"
+        ]
+      ],
+      "pred": [
+        46,
+        50,
+        52,
+        64,
+        68
+      ],
+      "bp": [
+        46,
+        50,
+        52,
+        64,
+        68
+      ],
+      "uncertain": [
+        46,
+        52
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "46": 16.56912920110127,
+        "50": 15.223372179732891,
+        "52": 13.242060663405763,
+        "64": 13.205949217487348,
+        "68": 16.558360446733726
+      },
+      "onset_abs_error": {
+        "46": 9.070294784579991e-05,
+        "50": 0.029750566893424035,
+        "52": 0.0164625850340136,
+        "64": 0.07546485260770974,
+        "68": 0.053242630385487544
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 1
+    },
+    {
+      "id": "1",
+      "name": "steel",
+      "truth": [
+        48,
+        53,
+        56,
+        64,
+        66,
+        71
+      ],
+      "sources": [
+        [
+          0,
+          48,
+          "INSGuitarSteel_StringLowE_Vel03_C3_01.ogg"
+        ],
+        [
+          1,
+          53,
+          "INSGuitarSteel_StringA_Vel03_F3_01.ogg"
+        ],
+        [
+          2,
+          56,
+          "INSGuitarSteel_StringD_Vel03_Gs3_01.ogg"
+        ],
+        [
+          3,
+          64,
+          "INSGuitarSteel_StringG_Vel03_E4_01.ogg"
+        ],
+        [
+          4,
+          66,
+          "INSGuitarSteel_StringB_Vel03_Fs4_01.ogg"
+        ],
+        [
+          5,
+          71,
+          "INSGuitarSteel_StringHighE_Vel03_B4_01.ogg"
+        ]
+      ],
+      "pred": [
+        48,
+        56,
+        60,
+        64,
+        66,
+        71
+      ],
+      "bp": [
+        44,
+        48,
+        53,
+        56,
+        60,
+        64,
+        66,
+        71
+      ],
+      "uncertain": [
+        48,
+        53,
+        56,
+        60
+      ],
+      "playable": false,
+      "si_sdr_gain": {
+        "48": 4.500059748388364,
+        "56": 18.4409466540299,
+        "64": 14.342121077960911,
+        "66": 9.733299527337927,
+        "71": 13.335448819314019
+      },
+      "onset_abs_error": {
+        "48": 0.028072562358276654,
+        "56": 0.0109750566893424,
+        "64": 0.02680272108843537,
+        "66": 0.021859410430839027,
+        "71": 0.013469387755102036
+      },
+      "harmonic_fp": 1,
+      "raw_duplicate_events": 1
+    },
+    {
+      "id": "2",
+      "name": "steel",
+      "truth": [
+        40,
+        52,
+        59,
+        62,
+        66
+      ],
+      "sources": [
+        [
+          0,
+          40,
+          "INSGuitarSteel_StringLowE_Vel03_E2_01.ogg"
+        ],
+        [
+          1,
+          52,
+          "INSGuitarSteel_StringA_Vel03_E3_01.ogg"
+        ],
+        [
+          2,
+          59,
+          "INSGuitarSteel_StringD_Vel03_B3_01.ogg"
+        ],
+        [
+          3,
+          62,
+          "INSGuitarSteel_StringG_Vel03_D4_01.ogg"
+        ],
+        [
+          4,
+          66,
+          "INSGuitarSteel_StringB_Vel03_Fs4_01.ogg"
+        ]
+      ],
+      "pred": [
+        40,
+        52,
+        59,
+        62,
+        66
+      ],
+      "bp": [
+        40,
+        52,
+        59,
+        62,
+        66
+      ],
+      "uncertain": [
+        40,
+        59
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "40": 0.5315792934993704,
+        "52": 8.438283802372945,
+        "59": 12.649098721815065,
+        "62": 17.85616113777113,
+        "66": 17.826792198421177
+      },
+      "onset_abs_error": {
+        "40": 0.0268934240362812,
+        "52": 0.022131519274376427,
+        "59": 0.017097505668934254,
+        "62": 0.009841269841269845,
+        "66": 0.008253968253968264
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 5
+    },
+    {
+      "id": "3",
+      "name": "steel",
+      "truth": [
+        46,
+        51,
+        56,
+        66,
+        70
+      ],
+      "sources": [
+        [
+          0,
+          46,
+          "INSGuitarSteel_StringLowE_Vel03_As2_01.ogg"
+        ],
+        [
+          1,
+          51,
+          "INSGuitarSteel_StringA_Vel03_Ds3_01.ogg"
+        ],
+        [
+          2,
+          56,
+          "INSGuitarSteel_StringD_Vel03_Gs3_01.ogg"
+        ],
+        [
+          4,
+          66,
+          "INSGuitarSteel_StringB_Vel03_Fs4_01.ogg"
+        ],
+        [
+          5,
+          70,
+          "INSGuitarSteel_StringHighE_Vel03_As4_01.ogg"
+        ]
+      ],
+      "pred": [
+        46,
+        51,
+        56,
+        66,
+        70
+      ],
+      "bp": [
+        44,
+        46,
+        51,
+        56,
+        63,
+        66,
+        70
+      ],
+      "uncertain": [
+        46,
+        56,
+        63
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "46": 19.403599913655686,
+        "51": 16.077068656337755,
+        "56": 20.925008414730357,
+        "66": 15.070731126222661,
+        "70": 14.810389793248781
+      },
+      "onset_abs_error": {
+        "46": 0.0,
+        "51": 0.011655328798185927,
+        "56": 0.0705215419501134,
+        "66": 0.015555555555555545,
+        "70": 0.1200907029478458
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 4
+    },
+    {
+      "id": "4",
+      "name": "steel",
+      "truth": [
+        41,
+        48,
+        53,
+        55,
+        63,
+        64
+      ],
+      "sources": [
+        [
+          0,
+          41,
+          "INSGuitarSteel_StringLowE_Vel03_F2_01.ogg"
+        ],
+        [
+          1,
+          48,
+          "INSGuitarSteel_StringA_Vel03_C3_01.ogg"
+        ],
+        [
+          2,
+          53,
+          "INSGuitarSteel_StringD_Vel03_F3_01.ogg"
+        ],
+        [
+          3,
+          55,
+          "INSGuitarSteel_StringG_Vel03_G3_01.ogg"
+        ],
+        [
+          4,
+          63,
+          "INSGuitarSteel_StringB_Vel03_Ds4_01.ogg"
+        ],
+        [
+          5,
+          64,
+          "INSGuitarSteel_StringHighE_Vel03_E4_01.ogg"
+        ]
+      ],
+      "pred": [
+        48,
+        53,
+        55,
+        60,
+        63
+      ],
+      "bp": [
+        41,
+        48,
+        53,
+        55,
+        60,
+        63
+      ],
+      "uncertain": [
+        41,
+        53,
+        55,
+        60
+      ],
+      "playable": false,
+      "si_sdr_gain": {
+        "48": 7.791892116337593,
+        "53": 4.28045221620983,
+        "55": 13.398223579770672,
+        "63": 16.117033217238372
+      },
+      "onset_abs_error": {
+        "48": 0.024580498866213163,
+        "53": 0.011564625850340154,
+        "55": 0.020770975056689345,
+        "63": 0.019455782312925163
+      },
+      "harmonic_fp": 1,
+      "raw_duplicate_events": 5
+    },
+    {
+      "id": "5",
+      "name": "steel",
+      "truth": [
+        43,
+        47,
+        50,
+        62,
+        67
+      ],
+      "sources": [
+        [
+          0,
+          43,
+          "INSGuitarSteel_StringLowE_Vel03_G2_01.ogg"
+        ],
+        [
+          1,
+          47,
+          "INSGuitarSteel_StringA_Vel03_B2_01.ogg"
+        ],
+        [
+          2,
+          50,
+          "INSGuitarSteel_StringD_Vel03_D3_01.ogg"
+        ],
+        [
+          4,
+          62,
+          "INSGuitarSteel_StringB_Vel03_D4_01.ogg"
+        ],
+        [
+          5,
+          67,
+          "INSGuitarSteel_StringHighE_Vel03_G4_01.ogg"
+        ]
+      ],
+      "pred": [
+        47,
+        50,
+        62,
+        67
+      ],
+      "bp": [
+        43,
+        47,
+        50,
+        55,
+        62,
+        67,
+        74
+      ],
+      "uncertain": [
+        50,
+        55,
+        67
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "47": 14.800497494059272,
+        "50": 6.860022331736998,
+        "62": 4.024147378913726,
+        "67": 17.365152917438124
+      },
+      "onset_abs_error": {
+        "47": 0.028027210884353726,
+        "50": 0.04099773242630386,
+        "62": 0.013424036281179136,
+        "67": 0.007664399092970509
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "6",
+      "name": "steel",
+      "truth": [
+        40,
+        45,
+        50,
+        55,
+        59,
+        64
+      ],
+      "sources": [
+        [
+          0,
+          40,
+          "INSGuitarSteel_StringLowE_Vel03_E2_01.ogg"
+        ],
+        [
+          1,
+          45,
+          "INSGuitarSteel_StringA_Vel03_A2_01.ogg"
+        ],
+        [
+          2,
+          50,
+          "INSGuitarSteel_StringD_Vel03_D3_01.ogg"
+        ],
+        [
+          3,
+          55,
+          "INSGuitarSteel_StringG_Vel03_G3_01.ogg"
+        ],
+        [
+          4,
+          59,
+          "INSGuitarSteel_StringB_Vel03_B3_01.ogg"
+        ],
+        [
+          5,
+          64,
+          "INSGuitarSteel_StringHighE_Vel03_E4_01.ogg"
+        ]
+      ],
+      "pred": [
+        40,
+        45,
+        50,
+        55,
+        64,
+        76
+      ],
+      "bp": [
+        40,
+        45,
+        50,
+        52,
+        55,
+        59,
+        64,
+        76
+      ],
+      "uncertain": [
+        40,
+        45,
+        52,
+        55,
+        59,
+        76
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "40": 6.342923649052684,
+        "45": 10.493405204054469,
+        "50": 12.974245038006472,
+        "55": 14.130848494608152,
+        "64": 5.533732600857854
+      },
+      "onset_abs_error": {
+        "40": 0.017142857142857154,
+        "45": 0.056825396825396834,
+        "50": 0.11301587301587301,
+        "55": 0.10956916099773245,
+        "64": 0.2147845804988662
+      },
+      "harmonic_fp": 1,
+      "raw_duplicate_events": 12
+    },
+    {
+      "id": "7",
+      "name": "steel",
+      "truth": [
+        41,
+        48,
+        61
+      ],
+      "sources": [
+        [
+          0,
+          41,
+          "INSGuitarSteel_StringLowE_Vel03_F2_01.ogg"
+        ],
+        [
+          1,
+          48,
+          "INSGuitarSteel_StringA_Vel03_C3_01.ogg"
+        ],
+        [
+          4,
+          61,
+          "INSGuitarSteel_StringB_Vel03_Cs4_01.ogg"
+        ]
+      ],
+      "pred": [
+        41,
+        48,
+        53,
+        61
+      ],
+      "bp": [
+        41,
+        48,
+        53,
+        61
+      ],
+      "uncertain": [
+        53
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "41": 7.21439972604571,
+        "48": 10.519988530554675,
+        "61": 16.393468367100255
+      },
+      "onset_abs_error": {
+        "41": 0.009251700680272118,
+        "48": 0.022222222222222227,
+        "61": 0.028435374149659853
+      },
+      "harmonic_fp": 1,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "8",
+      "name": "steel",
+      "truth": [
+        46,
+        50,
+        54,
+        55,
+        65,
+        70
+      ],
+      "sources": [
+        [
+          0,
+          46,
+          "INSGuitarSteel_StringLowE_Vel03_As2_01.ogg"
+        ],
+        [
+          1,
+          54,
+          "INSGuitarSteel_StringA_Vel03_Fs3_01.ogg"
+        ],
+        [
+          2,
+          50,
+          "INSGuitarSteel_StringD_Vel03_D3_01.ogg"
+        ],
+        [
+          3,
+          55,
+          "INSGuitarSteel_StringG_Vel03_G3_01.ogg"
+        ],
+        [
+          4,
+          65,
+          "INSGuitarSteel_StringB_Vel03_F4_01.ogg"
+        ],
+        [
+          5,
+          70,
+          "INSGuitarSteel_StringHighE_Vel03_As4_01.ogg"
+        ]
+      ],
+      "pred": [
+        46,
+        50,
+        54,
+        55,
+        65
+      ],
+      "bp": [
+        46,
+        50,
+        54,
+        55,
+        58,
+        62,
+        65,
+        67
+      ],
+      "uncertain": [
+        54,
+        62
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "46": 14.233140784082174,
+        "50": 12.744941536402354,
+        "54": 18.08807452782463,
+        "55": 12.726374044802885,
+        "65": 16.248122518761463
+      },
+      "onset_abs_error": {
+        "46": 0.011564625850340154,
+        "50": 0.03682539682539682,
+        "54": 0.03070294784580499,
+        "55": 0.016780045351473927,
+        "65": 0.01827664399092971
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "9",
+      "name": "steel",
+      "truth": [
+        55,
+        59,
+        65
+      ],
+      "sources": [
+        [
+          3,
+          55,
+          "INSGuitarSteel_StringG_Vel03_G3_01.ogg"
+        ],
+        [
+          4,
+          59,
+          "INSGuitarSteel_StringB_Vel03_B3_01.ogg"
+        ],
+        [
+          5,
+          65,
+          "INSGuitarSteel_StringHighE_Vel03_F4_01.ogg"
+        ]
+      ],
+      "pred": [
+        55,
+        59,
+        65,
+        71
+      ],
+      "bp": [
+        55,
+        59,
+        65,
+        67,
+        71,
+        74
+      ],
+      "uncertain": [
+        55,
+        59
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "55": 16.432260823849745,
+        "59": -1.7959746381358486,
+        "65": 10.714979855602877
+      },
+      "onset_abs_error": {
+        "55": 4.5351473922899954e-05,
+        "59": 0.02575963718820859,
+        "65": 0.0492063492063492
+      },
+      "harmonic_fp": 1,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "10",
+      "name": "steel",
+      "truth": [
+        41,
+        48,
+        52,
+        58,
+        64
+      ],
+      "sources": [
+        [
+          0,
+          41,
+          "INSGuitarSteel_StringLowE_Vel03_F2_01.ogg"
+        ],
+        [
+          1,
+          48,
+          "INSGuitarSteel_StringA_Vel03_C3_01.ogg"
+        ],
+        [
+          2,
+          52,
+          "INSGuitarSteel_StringD_Vel03_E3_01.ogg"
+        ],
+        [
+          3,
+          58,
+          "INSGuitarSteel_StringG_Vel03_As3_01.ogg"
+        ],
+        [
+          5,
+          64,
+          "INSGuitarSteel_StringHighE_Vel03_E4_01.ogg"
+        ]
+      ],
+      "pred": [
+        48,
+        52,
+        58,
+        64,
+        76
+      ],
+      "bp": [
+        41,
+        48,
+        52,
+        58,
+        60,
+        64,
+        76
+      ],
+      "uncertain": [
+        48,
+        58,
+        60,
+        76
+      ],
+      "playable": false,
+      "si_sdr_gain": {
+        "48": 13.353345528314215,
+        "52": 5.362768073803052,
+        "58": 17.106824238688258,
+        "64": 5.953483755766272
+      },
+      "onset_abs_error": {
+        "48": 0.03560090702947846,
+        "52": 0.00911564625850339,
+        "58": 0.026757369614512472,
+        "64": 0.004535147392290245
+      },
+      "harmonic_fp": 1,
+      "raw_duplicate_events": 5
+    },
+    {
+      "id": "11",
+      "name": "steel",
+      "truth": [
+        62,
+        68,
+        73
+      ],
+      "sources": [
+        [
+          3,
+          62,
+          "INSGuitarSteel_StringG_Vel03_D4_01.ogg"
+        ],
+        [
+          4,
+          68,
+          "INSGuitarSteel_StringB_Vel03_Gs4_01.ogg"
+        ],
+        [
+          5,
+          73,
+          "INSGuitarSteel_StringHighE_Vel03_Cs5_01.ogg"
+        ]
+      ],
+      "pred": [
+        62,
+        68,
+        73
+      ],
+      "bp": [
+        62,
+        68,
+        73
+      ],
+      "uncertain": [],
+      "playable": true,
+      "si_sdr_gain": {
+        "62": 17.576375868709768,
+        "68": 11.738774187975828,
+        "73": 11.16304995310347
+      },
+      "onset_abs_error": {
+        "62": 0.021859410430839,
+        "68": 0.008707482993197263,
+        "73": 0.026530612244897972
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 0
+    },
+    {
+      "id": "12",
+      "name": "nylon",
+      "truth": [
+        62,
+        64
+      ],
+      "sources": [
+        [
+          4,
+          62,
+          "INSGuitarNylon_StringB_Vel03Pick_D4_01.ogg"
+        ],
+        [
+          5,
+          64,
+          "INSGuitarNylon_StringHighE_Vel03Pick_E4_01.ogg"
+        ]
+      ],
+      "pred": [
+        62
+      ],
+      "bp": [
+        62,
+        64
+      ],
+      "uncertain": [
+        64
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "62": 1.7673012303376368e-05
+      },
+      "onset_abs_error": {
+        "62": 0.0
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "13",
+      "name": "nylon",
+      "truth": [
+        46,
+        60,
+        66,
+        68
+      ],
+      "sources": [
+        [
+          0,
+          46,
+          "INSGuitarNylon_StringLowE_Vel03Pick_As2_01.ogg"
+        ],
+        [
+          3,
+          60,
+          "INSGuitarNylon_StringG_Vel03Pick_C4_01.ogg"
+        ],
+        [
+          4,
+          66,
+          "INSGuitarNylon_StringB_Vel03Pick_Fs4_01.ogg"
+        ],
+        [
+          5,
+          68,
+          "INSGuitarNylon_StringHighE_Vel03Pick_Gs4_01.ogg"
+        ]
+      ],
+      "pred": [
+        46,
+        60,
+        66,
+        68
+      ],
+      "bp": [
+        46,
+        60,
+        66,
+        68,
+        70
+      ],
+      "uncertain": [
+        70
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "46": 17.390409412866394,
+        "60": 19.87069393290743,
+        "66": 17.44177430613,
+        "68": 20.097122227253454
+      },
+      "onset_abs_error": {
+        "46": 0.025396825396825418,
+        "60": 0.024308390022675735,
+        "66": 0.018730158730158736,
+        "68": 0.0106122448979592
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 0
+    },
+    {
+      "id": "14",
+      "name": "nylon",
+      "truth": [
+        47,
+        50,
+        53,
+        61,
+        65
+      ],
+      "sources": [
+        [
+          0,
+          47,
+          "INSGuitarNylon_StringLowE_Vel03Pick_B2_01.ogg"
+        ],
+        [
+          1,
+          53,
+          "INSGuitarNylon_StringA_Vel03Pick_F3_01.ogg"
+        ],
+        [
+          2,
+          50,
+          "INSGuitarNylon_StringD_Vel03Pick_D3_01.ogg"
+        ],
+        [
+          3,
+          61,
+          "INSGuitarNylon_StringG_Vel03Pick_Cs4_01.ogg"
+        ],
+        [
+          4,
+          65,
+          "INSGuitarNylon_StringB_Vel03Pick_F4_01.ogg"
+        ]
+      ],
+      "pred": [
+        47,
+        50,
+        53,
+        61,
+        65
+      ],
+      "bp": [
+        47,
+        50,
+        53,
+        61,
+        65
+      ],
+      "uncertain": [
+        53,
+        61,
+        65
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "47": 11.584357827836254,
+        "50": 17.451850537989714,
+        "53": 13.898654915350116,
+        "61": 10.350293871649082,
+        "65": 13.737696922654901
+      },
+      "onset_abs_error": {
+        "47": 0.0222675736961451,
+        "50": 0.02689342403628117,
+        "53": 0.007936507936507936,
+        "61": 0.01986394557823129,
+        "65": 0.020725623582766445
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "15",
+      "name": "nylon",
+      "truth": [
+        47,
+        59,
+        67
+      ],
+      "sources": [
+        [
+          1,
+          47,
+          "INSGuitarNylon_StringA_Vel03Pick_B2_01.ogg"
+        ],
+        [
+          3,
+          59,
+          "INSGuitarNylon_StringG_Vel03Pick_B3_01.ogg"
+        ],
+        [
+          5,
+          67,
+          "INSGuitarNylon_StringHighE_Vel03Pick_G4_01.ogg"
+        ]
+      ],
+      "pred": [
+        47,
+        59,
+        67
+      ],
+      "bp": [
+        43,
+        47,
+        55,
+        59,
+        67
+      ],
+      "uncertain": [
+        59,
+        67
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "47": 4.245069475263257,
+        "59": 4.3801083882100915,
+        "67": 19.3214780318809
+      },
+      "onset_abs_error": {
+        "47": 0.0008163265306122547,
+        "59": 0.007755102040816336,
+        "67": 0.07460317460317459
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 1
+    },
+    {
+      "id": "16",
+      "name": "nylon",
+      "truth": [
+        64,
+        69
+      ],
+      "sources": [
+        [
+          3,
+          64,
+          "INSGuitarNylon_StringG_Vel03Pick_E4_01.ogg"
+        ],
+        [
+          4,
+          69,
+          "INSGuitarNylon_StringB_Vel03Pick_A4_01.ogg"
+        ]
+      ],
+      "pred": [
+        64
+      ],
+      "bp": [
+        64,
+        69
+      ],
+      "uncertain": [
+        69
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "64": 1.129589949933063e-05
+      },
+      "onset_abs_error": {
+        "64": 0.007074829931972809
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 1
+    },
+    {
+      "id": "17",
+      "name": "nylon",
+      "truth": [
+        48,
+        56,
+        59
+      ],
+      "sources": [
+        [
+          1,
+          48,
+          "INSGuitarNylon_StringA_Vel03Pick_C3_01.ogg"
+        ],
+        [
+          2,
+          56,
+          "INSGuitarNylon_StringD_Vel03Pick_Gs3_01.ogg"
+        ],
+        [
+          4,
+          59,
+          "INSGuitarNylon_StringB_Vel03Pick_B3_01.ogg"
+        ]
+      ],
+      "pred": [
+        48,
+        56,
+        59
+      ],
+      "bp": [
+        48,
+        56,
+        59,
+        68
+      ],
+      "uncertain": [
+        59,
+        68
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "48": 13.06629919123339,
+        "56": 17.576647549181104,
+        "59": 13.441842160594426
+      },
+      "onset_abs_error": {
+        "48": 0.02358276643990931,
+        "56": 0.019365079365079363,
+        "59": 0.015283446712018145
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 5
+    },
+    {
+      "id": "18",
+      "name": "nylon",
+      "truth": [
+        41,
+        51,
+        57,
+        60
+      ],
+      "sources": [
+        [
+          0,
+          41,
+          "INSGuitarNylon_StringLowE_Vel03Pick_F2_01.ogg"
+        ],
+        [
+          2,
+          51,
+          "INSGuitarNylon_StringD_Vel03Pick_Ds3_01.ogg"
+        ],
+        [
+          3,
+          57,
+          "INSGuitarNylon_StringG_Vel03Pick_A3_01.ogg"
+        ],
+        [
+          4,
+          60,
+          "INSGuitarNylon_StringB_Vel03Pick_C4_01.ogg"
+        ]
+      ],
+      "pred": [
+        41,
+        51,
+        57,
+        60
+      ],
+      "bp": [
+        41,
+        51,
+        57,
+        60,
+        63,
+        65
+      ],
+      "uncertain": [
+        63
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "41": 15.298960919153167,
+        "51": 20.11338454393189,
+        "57": 16.208368449851132,
+        "60": 18.149801924792918
+      },
+      "onset_abs_error": {
+        "41": 0.0003628117913832274,
+        "51": 0.05369614512471657,
+        "57": 0.0077551020408163085,
+        "60": 0.028344671201814053
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 3
+    },
+    {
+      "id": "19",
+      "name": "nylon",
+      "truth": [
+        44,
+        57,
+        61,
+        68
+      ],
+      "sources": [
+        [
+          0,
+          44,
+          "INSGuitarNylon_StringLowE_Vel03Pick_Gs2_01.ogg"
+        ],
+        [
+          2,
+          57,
+          "INSGuitarNylon_StringD_Vel03Pick_A3_01.ogg"
+        ],
+        [
+          3,
+          61,
+          "INSGuitarNylon_StringG_Vel03Pick_Cs4_01.ogg"
+        ],
+        [
+          5,
+          68,
+          "INSGuitarNylon_StringHighE_Vel03Pick_Gs4_01.ogg"
+        ]
+      ],
+      "pred": [
+        44,
+        57,
+        61,
+        68
+      ],
+      "bp": [
+        44,
+        57,
+        61,
+        68
+      ],
+      "uncertain": [],
+      "playable": true,
+      "si_sdr_gain": {
+        "44": 9.775123905658363,
+        "57": 16.49427644915453,
+        "61": 17.11670567333303,
+        "68": 10.60388557709616
+      },
+      "onset_abs_error": {
+        "44": 0.020816326530612245,
+        "57": 0.013741496598639436,
+        "61": 0.007845804988662136,
+        "68": 0.005714285714285727
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "20",
+      "name": "nylon",
+      "truth": [
+        45,
+        50,
+        63
+      ],
+      "sources": [
+        [
+          0,
+          45,
+          "INSGuitarNylon_StringLowE_Vel03Pick_A2_01.ogg"
+        ],
+        [
+          2,
+          50,
+          "INSGuitarNylon_StringD_Vel03Pick_D3_01.ogg"
+        ],
+        [
+          4,
+          63,
+          "INSGuitarNylon_StringB_Vel03Pick_Ds4_01.ogg"
+        ]
+      ],
+      "pred": [
+        45,
+        50
+      ],
+      "bp": [
+        45,
+        50,
+        57,
+        62
+      ],
+      "uncertain": [],
+      "playable": true,
+      "si_sdr_gain": {
+        "45": 8.567644872273632,
+        "50": 8.827005745029616
+      },
+      "onset_abs_error": {
+        "45": 0.019455782312925163,
+        "50": 0.003809523809523818
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 0
+    },
+    {
+      "id": "21",
+      "name": "nylon",
+      "truth": [
+        41,
+        45,
+        51,
+        57,
+        62,
+        64
+      ],
+      "sources": [
+        [
+          0,
+          41,
+          "INSGuitarNylon_StringLowE_Vel03Pick_F2_01.ogg"
+        ],
+        [
+          1,
+          45,
+          "INSGuitarNylon_StringA_Vel03Pick_A2_01.ogg"
+        ],
+        [
+          2,
+          51,
+          "INSGuitarNylon_StringD_Vel03Pick_Ds3_01.ogg"
+        ],
+        [
+          3,
+          57,
+          "INSGuitarNylon_StringG_Vel03Pick_A3_01.ogg"
+        ],
+        [
+          4,
+          62,
+          "INSGuitarNylon_StringB_Vel03Pick_D4_01.ogg"
+        ],
+        [
+          5,
+          64,
+          "INSGuitarNylon_StringHighE_Vel03Pick_E4_01.ogg"
+        ]
+      ],
+      "pred": [
+        41,
+        45,
+        51,
+        57,
+        62,
+        64
+      ],
+      "bp": [
+        41,
+        45,
+        51,
+        57,
+        62,
+        64
+      ],
+      "uncertain": [
+        41,
+        57
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "41": 16.370417786534517,
+        "45": 8.19263853226677,
+        "51": 20.663003087453788,
+        "57": 5.474073934252067,
+        "62": 21.188164561819697,
+        "64": 17.507409184979885
+      },
+      "onset_abs_error": {
+        "41": 0.003174603174603191,
+        "45": 0.007165532879818581,
+        "51": 0.018866213151927436,
+        "57": 0.018956916099773236,
+        "62": 0.033015873015873054,
+        "64": 0.14975056689342403
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 2
+    },
+    {
+      "id": "22",
+      "name": "nylon",
+      "truth": [
+        48,
+        50,
+        60,
+        63,
+        69
+      ],
+      "sources": [
+        [
+          1,
+          48,
+          "INSGuitarNylon_StringA_Vel03Pick_C3_01.ogg"
+        ],
+        [
+          2,
+          50,
+          "INSGuitarNylon_StringD_Vel03Pick_D3_01.ogg"
+        ],
+        [
+          3,
+          60,
+          "INSGuitarNylon_StringG_Vel03Pick_C4_01.ogg"
+        ],
+        [
+          4,
+          63,
+          "INSGuitarNylon_StringB_Vel03Pick_Ds4_01.ogg"
+        ],
+        [
+          5,
+          69,
+          "INSGuitarNylon_StringHighE_Vel03Pick_A4_01.ogg"
+        ]
+      ],
+      "pred": [
+        48,
+        50,
+        60,
+        63
+      ],
+      "bp": [
+        48,
+        50,
+        60,
+        63
+      ],
+      "uncertain": [
+        60,
+        63
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "48": 8.319738129296711,
+        "50": 6.990935874116414,
+        "60": 9.498257241578578,
+        "63": 16.81620661343766
+      },
+      "onset_abs_error": {
+        "48": 0.015555555555555572,
+        "50": 0.013424036281179136,
+        "60": 0.0043083900226757454,
+        "63": 0.02335600907029481
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 3
+    },
+    {
+      "id": "23",
+      "name": "nylon",
+      "truth": [
+        47,
+        53,
+        58,
+        62,
+        67
+      ],
+      "sources": [
+        [
+          1,
+          47,
+          "INSGuitarNylon_StringA_Vel03Pick_B2_01.ogg"
+        ],
+        [
+          2,
+          53,
+          "INSGuitarNylon_StringD_Vel03Pick_F3_01.ogg"
+        ],
+        [
+          3,
+          58,
+          "INSGuitarNylon_StringG_Vel03Pick_As3_01.ogg"
+        ],
+        [
+          4,
+          62,
+          "INSGuitarNylon_StringB_Vel03Pick_D4_01.ogg"
+        ],
+        [
+          5,
+          67,
+          "INSGuitarNylon_StringHighE_Vel03Pick_G4_01.ogg"
+        ]
+      ],
+      "pred": [
+        47,
+        58,
+        62,
+        67
+      ],
+      "bp": [
+        43,
+        47,
+        58,
+        62,
+        65,
+        67
+      ],
+      "uncertain": [
+        62,
+        67
+      ],
+      "playable": true,
+      "si_sdr_gain": {
+        "47": 13.81894991260667,
+        "58": 11.595847610099788,
+        "62": 15.653423077961225,
+        "67": 17.05059051903574
+      },
+      "onset_abs_error": {
+        "47": 0.029931972789115635,
+        "58": 0.02312925170068028,
+        "62": 0.016825396825396827,
+        "67": 0.011700680272108854
+      },
+      "harmonic_fp": 0,
+      "raw_duplicate_events": 2
+    }
+  ],
+  "fixture_manifest": {
+    "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/a35af6ccc89efbb119778d41d12db03ecafb3889",
+    "license": "CC0-1.0",
+    "sha256": {
+      "nylon/INSGuitarNylon_StringA_Vel03Pick_A2_01.ogg": "815a66f75e3bd10a031c29d9596cd145340b1a1c5b245be1d7e8b8051425404c",
+      "nylon/INSGuitarNylon_StringA_Vel03Pick_B2_01.ogg": "1b3ea9d3783ae77be4d6dddf7d9936e6329abe0e329eda963c698434c811c590",
+      "nylon/INSGuitarNylon_StringA_Vel03Pick_C3_01.ogg": "b0976d11d62960c75a93b148e5359791b1c85e26913acf1f3e0f459da218ef29",
+      "nylon/INSGuitarNylon_StringA_Vel03Pick_F3_01.ogg": "39b15a035fbbafe759e409d4167ba835b6de3673a8a9574ecebe5f8d453f8669",
+      "nylon/INSGuitarNylon_StringB_Vel03Pick_A4_01.ogg": "6ea066e578a08ab0ca8b18dd10a5dff79c6ccd48e2850b2062dc3d834bd45baf",
+      "nylon/INSGuitarNylon_StringB_Vel03Pick_B3_01.ogg": "fd7c44812f96b61c67686ed045d7463ea880610e59a2006d8f1de38e438be676",
+      "nylon/INSGuitarNylon_StringB_Vel03Pick_C4_01.ogg": "1cb42adbc0475a862ebb90b31eabffac9c6262a3f8c287834f6efdc6aa0f2b8d",
+      "nylon/INSGuitarNylon_StringB_Vel03Pick_D4_01.ogg": "3eb8c93299a935a9d205d867ee3b7da813274c5104c1ef33bf4f5d8f5de8c954",
+      "nylon/INSGuitarNylon_StringB_Vel03Pick_Ds4_01.ogg": "6b152ee385e9735218109c17040a6cc80b4e481c62663ed96f9dd13e990d78ab",
+      "nylon/INSGuitarNylon_StringB_Vel03Pick_F4_01.ogg": "b016e12e8f19b5176f5ea7f8e06ffaf5fc10211289381b0f446d1105ea117391",
+      "nylon/INSGuitarNylon_StringB_Vel03Pick_Fs4_01.ogg": "cb83d753b702c85451648dc9bcc979096163a822ffb3116d93d1236da93b1c4f",
+      "nylon/INSGuitarNylon_StringD_Vel03Pick_A3_01.ogg": "e0cff62a417d4a5d05e904fe34d0eb67a162019e1d4f11cf44d6cc5fae227d8c",
+      "nylon/INSGuitarNylon_StringD_Vel03Pick_D3_01.ogg": "eb2633044c0482bcce2a40f2b5f1c2e45eb655c4d38942212e614853d2195ff8",
+      "nylon/INSGuitarNylon_StringD_Vel03Pick_Ds3_01.ogg": "f149014dfbdc88bc34efee38dc7ae8944e059dbdc5c255bff3cd4f20a97fc029",
+      "nylon/INSGuitarNylon_StringD_Vel03Pick_F3_01.ogg": "a532471f609c47c090470f341797bda43f6d10ebd00f99dcd72ca86959af2195",
+      "nylon/INSGuitarNylon_StringD_Vel03Pick_Gs3_01.ogg": "83fc45cab8450ec23688f014b683446ad760af24d57f4deefeeccee8b967e4fb",
+      "nylon/INSGuitarNylon_StringG_Vel03Pick_A3_01.ogg": "5e5efb42203746d1567b2db1d28601cde139f56c688f0c47092cc60e6fd91d56",
+      "nylon/INSGuitarNylon_StringG_Vel03Pick_As3_01.ogg": "4cd38703211898061e503d90f7ba10e5299cac22823b5c8c3cbbb05f19cc6b1d",
+      "nylon/INSGuitarNylon_StringG_Vel03Pick_B3_01.ogg": "52edc161188c0d955b23ecd5cadd284d1007259689d4972180a369f9fe0b674e",
+      "nylon/INSGuitarNylon_StringG_Vel03Pick_C4_01.ogg": "d6b967477eff0ea3ebcd3ef181fd3f90b5efee30a31ccbe460499f6c196d6b64",
+      "nylon/INSGuitarNylon_StringG_Vel03Pick_Cs4_01.ogg": "e667a878b704d446b285d345d87f387c5ad80f7b7fb90c8f225d297b34d83911",
+      "nylon/INSGuitarNylon_StringG_Vel03Pick_E4_01.ogg": "ad0c98c32b1e1b63604d41bac05252d526573e490e442ca51cab5dc2937f6d94",
+      "nylon/INSGuitarNylon_StringHighE_Vel03Pick_A4_01.ogg": "54ab152bc340461c2d9e3dec7528add4a1ca97f047e858abe8efdaacb8b62fc5",
+      "nylon/INSGuitarNylon_StringHighE_Vel03Pick_E4_01.ogg": "611560c02d33f4cb2e8ddb043993ceba62e5426c225829569829c9bd92b19541",
+      "nylon/INSGuitarNylon_StringHighE_Vel03Pick_G4_01.ogg": "f3ce46abfb06371204eeffd5a9539803fea877125976a9351fd8174c172d25e2",
+      "nylon/INSGuitarNylon_StringHighE_Vel03Pick_Gs4_01.ogg": "3624a87c7887977487ac5e3926474c3fd0c4c34ec147a895972a4b17c0bcd597",
+      "nylon/INSGuitarNylon_StringLowE_Vel03Pick_A2_01.ogg": "fce78c8a682cd1f895a8e8277e60db41527a159abdfdd0b23b6d80cdcfeae5c2",
+      "nylon/INSGuitarNylon_StringLowE_Vel03Pick_As2_01.ogg": "d2f1f79b4372f070053cc235400b2f4bf586ad287140cd59fda33a5e29ba1303",
+      "nylon/INSGuitarNylon_StringLowE_Vel03Pick_B2_01.ogg": "23f3cdc054b893b32956b3bf7407819402ec85096ce808aba68343b21d1627fa",
+      "nylon/INSGuitarNylon_StringLowE_Vel03Pick_F2_01.ogg": "e0785cfabc2721ea3eba14f7fec20a00e25f690650da6133b7895dabaffe1f01",
+      "nylon/INSGuitarNylon_StringLowE_Vel03Pick_Gs2_01.ogg": "c0332e28e92ad839aacc4e212227f9ecd6b1cff877b1d92a7dfe7de1abb38d57",
+      "steel/INSGuitarSteel_StringA_Vel03_A2_01.ogg": "6aa682d42a29953c16b04e0abc55286346fda6426dca59ce442ec9b1c0dc1bd2",
+      "steel/INSGuitarSteel_StringA_Vel03_B2_01.ogg": "a97289b4f3a260e1582b31bd7d3236871469d28f8ce08979dcaa97e53b09ed72",
+      "steel/INSGuitarSteel_StringA_Vel03_C3_01.ogg": "eb64d234fcd1b62ec602999a4c78c1159154520bf9e579ef398a24e28e0244b8",
+      "steel/INSGuitarSteel_StringA_Vel03_Ds3_01.ogg": "2ddfa491e21f6f90171dc5edbe6abc98dc06a3653e114e0797b9b3a44b6f50b8",
+      "steel/INSGuitarSteel_StringA_Vel03_E3_01.ogg": "1df0fd495a5f8f760915dc1acd3ef20a83e65c47c6237a5a7ae7d2dc9e37370c",
+      "steel/INSGuitarSteel_StringA_Vel03_F3_01.ogg": "3c81fe90e4e0e0b0e258ed1eba1df4089f2e07589688cd77836262381ebe6aef",
+      "steel/INSGuitarSteel_StringA_Vel03_Fs3_01.ogg": "f80aaddee14646d46819bfb96787f7c30587b57482553172a66135a5042225a1",
+      "steel/INSGuitarSteel_StringB_Vel03_B3_01.ogg": "9263de3b0b4c95009b82c897fae6cf0099b35dfb81d1c9f430bf1c2621ae704e",
+      "steel/INSGuitarSteel_StringB_Vel03_Cs4_01.ogg": "48774d4cc315f75de1be946bfb728337e0151cfed2512294b4a7ebd576a39151",
+      "steel/INSGuitarSteel_StringB_Vel03_D4_01.ogg": "b2b0c240ed1d608f7f5877a7ee720871ca42801a414e54dafde1be2105c24534",
+      "steel/INSGuitarSteel_StringB_Vel03_Ds4_01.ogg": "4b85fe4faed76759b1b2804c8cb2929175f746efd69e671f019a2783c4009d66",
+      "steel/INSGuitarSteel_StringB_Vel03_F4_01.ogg": "f3c3fe3fa9f61d9549dbbfd2847ad2cc8e8d012bf1aabd64dc252f9b306dee52",
+      "steel/INSGuitarSteel_StringB_Vel03_Fs4_01.ogg": "5cd9d03364a69429fef6380f212dbe73a96e6977ec543634002ef95ff738a5f5",
+      "steel/INSGuitarSteel_StringB_Vel03_Gs4_01.ogg": "a9b3e02e502fc1211b8063d0f29d5638b91f2e1fbd520f4a6b1c88e1bdcb59a3",
+      "steel/INSGuitarSteel_StringD_Vel03_B3_01.ogg": "f1d3d5d536c17d626ba8699dd4aeccbfa5eb162260a08575a37aa885df6c4ccd",
+      "steel/INSGuitarSteel_StringD_Vel03_D3_01.ogg": "1bd9fd5dd3f4b5dafa62be47e7104b17c5291e66e455543024777ebdcbf90420",
+      "steel/INSGuitarSteel_StringD_Vel03_E3_01.ogg": "e25637f0bc8445818c2826719446ace99db749526977744cb29731cddd2a8b53",
+      "steel/INSGuitarSteel_StringD_Vel03_F3_01.ogg": "91ad288c6180b160801654e58c857de2c6406ccab7cf769d4ec3ba3366200b5c",
+      "steel/INSGuitarSteel_StringD_Vel03_Gs3_01.ogg": "d609b348686d40d6a4336e96aaaca1c472946807652a205fc5a0cb9447572f30",
+      "steel/INSGuitarSteel_StringG_Vel03_As3_01.ogg": "bd6b7fbd6ec8fec49a3265148e5837f2e2d95e5dbe0ba115039ce37318723255",
+      "steel/INSGuitarSteel_StringG_Vel03_D4_01.ogg": "c67ddc1c9d2b9066e164d0202ffd5800930d5bfcaef08aff9d50626376383041",
+      "steel/INSGuitarSteel_StringG_Vel03_E4_01.ogg": "a3b54efb8d98a024418024fa35a2ab125ae2781e6a6aeb1fa1a88baacad1da88",
+      "steel/INSGuitarSteel_StringG_Vel03_G3_01.ogg": "de3de7b7e87c07b47f23ce92162aca96c239f5ea8e01fbff2c236a21ab611893",
+      "steel/INSGuitarSteel_StringHighE_Vel03_As4_01.ogg": "2496f3e024e93e8868a63421e87c9b6be15cb587b60478618b4d27e6ae9566bf",
+      "steel/INSGuitarSteel_StringHighE_Vel03_B4_01.ogg": "fc3b460f1bca99d6ee0613b999dc3742d2133e853057a4669c01022b2c2f9ca6",
+      "steel/INSGuitarSteel_StringHighE_Vel03_Cs5_01.ogg": "17d682912a3b4e055fdb5403b107773e13fd0d27c4052a111f53c66497daa414",
+      "steel/INSGuitarSteel_StringHighE_Vel03_E4_01.ogg": "e78e82ac2b97a6cffeadcffaf0978de9f40754e760e5560952ca1a43645f0d2d",
+      "steel/INSGuitarSteel_StringHighE_Vel03_F4_01.ogg": "4a61cf3ad8bd1942090e80107e31a39b6e57cb75e28d2e8a1b667645f0cca7e9",
+      "steel/INSGuitarSteel_StringHighE_Vel03_G4_01.ogg": "10cc7ce31aa61137f53afd3387c41b263b2472a3a711ae52cea95e50ab796b63",
+      "steel/INSGuitarSteel_StringLowE_Vel03_As2_01.ogg": "4e14b5cdf475f647cd8b1a761a00c469736433d226ddef35dacf0f2d83dd5d2b",
+      "steel/INSGuitarSteel_StringLowE_Vel03_C3_01.ogg": "098a55c6601f8be213c21750044bc561f34e80dbe4c20aecb2052f25689f6a67",
+      "steel/INSGuitarSteel_StringLowE_Vel03_E2_01.ogg": "96fde5b81e2d8e2d4bb69f509ba7f19d6b46f59de351552c21ea49a0c9711962",
+      "steel/INSGuitarSteel_StringLowE_Vel03_F2_01.ogg": "cff9412be04af7b4cc58a9c74404215a43e463a688725ee7319a82c147e3e76d",
+      "steel/INSGuitarSteel_StringLowE_Vel03_G2_01.ogg": "de54855122d6a2eba9a16592a629e35ecb0b417e31633c37775378fdb9037176"
+    }
+  },
+  "held_out_sample_hash_overlap": 0,
+  "evaluation_notes": {
+    "source": "CC0 isolated Meta guitar notes digitally mixed; not joint live chords",
+    "model_selection": "30 observed Meta mixes train, 24 observed FreePats validation; held-out velocity recordings and new voicings",
+    "raw_duplicate_events": 64,
+    "harmonic_fp_bp": 23,
+    "harmonic_fp_joint": 6,
+    "playable_21_of_24": 21,
+    "exact_and_playable": 10,
+    "onset_50ms": {
+      "tp": 81,
+      "fp": 17,
+      "fn": 24,
+      "exact": 6,
+      "exact_playable": 6
+    },
+    "onset_100ms": {
+      "tp": 87,
+      "fp": 11,
+      "fn": 18,
+      "exact": 8,
+      "exact_playable": 8
+    },
+    "conditional_si_sdr_gain": {
+      "n": 92,
+      "median_db": 13.589769541624664,
+      "minimum_db": -1.7959746381358486,
+      "improved": 91
+    },
+    "uncertain_cases": 21,
+    "missed_notes_flagged": 5
+  }
+}

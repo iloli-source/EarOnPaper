@@ -37,7 +37,7 @@ from collections.abc import Sequence
 
 from earpipe.contracts import QuantizedNote
 from earpipe.services.notate.jianpu import to_jianpu
-from earpipe.services.notate.tab import TUNING_GUITAR, TabNote, assign_frets
+from earpipe.services.notate.tab import TUNING_GUITAR, TabNote, assign_frets, assign_frets_playable
 
 
 def staff_to_jianpu(notes: Sequence[QuantizedNote], key_tonic_pc: int) -> str:
@@ -65,6 +65,7 @@ def staff_to_jianpu(notes: Sequence[QuantizedNote], key_tonic_pc: int) -> str:
 def staff_to_tab_frets(
     notes: Sequence[QuantizedNote],
     tuning: Sequence[int] = TUNING_GUITAR,
+    *, strict_playability: bool = False, bpm: float = 120.0,
 ) -> list[TabNote]:
     """五線(QuantizedNote列)をギターTABの弦・フレット割当(TabNote列)に変換する。
 
@@ -88,6 +89,10 @@ def staff_to_tab_frets(
     # tuning は将来の割当エンジン差し替え用の予約引数。現行 assign_frets は
     # 標準6弦固定のため、非標準 tuning が渡された場合でも標準6弦で割り当てる。
     # ここで握りつぶさず、呼び出し側が把握できるよう戻り値はそのまま返す。
+    if strict_playability:
+        if tuple(tuning) != TUNING_GUITAR:
+            raise ValueError("厳密TABは標準調弦のみ対応")
+        return assign_frets_playable(notes, bpm=bpm)
     del tuning  # 現行エンジンは未使用(将来委譲予定)。lint 明示のため明記。
     return assign_frets(notes)
 
