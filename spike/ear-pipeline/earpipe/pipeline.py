@@ -150,6 +150,7 @@ def transcribe_file(
     analyses: list[tuple[str, str]] | None = None,
     emits: list[tuple[str, str, dict]] | None = None,
     tab_optional: bool = False,
+    faithful_staff: bool = False,
 ) -> dict:
     """音声ファイルを採譜する。engine: auto(既定・#64) / mono(pYIN単音) / poly(basic-pitch多声)。
 
@@ -170,6 +171,16 @@ def transcribe_file(
     将来課題。
     戻り値: engine / n_events / n_notes / bpm / notes。
     """
+    if faithful_staff and (not out_musicxml or chords_on_staff or key_tonic
+                           or (out_midi and timing != "raw")):
+        raise ValueError(
+            "Faithful staff requires MusicXML; chord labels, key override and "
+            "grid MIDI are not yet supported (raw MIDI remains available)"
+        )
+    if faithful_staff and time_signature and time_signature not in (
+        "2/4", "3/4", "4/4", "5/4", "6/4", "7/4",
+    ):
+        raise ValueError("Faithful staff requires a supported quarter-note meter")
     in_path_orig = in_path
 
     # ステム分離(F-003): --stem 指定時は先に音源を4ステム分離し、指定ステムだけを
@@ -331,7 +342,7 @@ def transcribe_file(
         base_title = title or Path(in_path_orig).stem
         # ステム分離時はどの楽器の譜面か分かるようステム名を併記する
         effective_title = f"{base_title} ({stem_used})" if stem_used else base_title
-        score = to_score(
+        score = None if faithful_staff else to_score(
             notes, bpm, title=effective_title,
             beats_per_measure=beats_per_measure,
             time_signature=time_signature,
@@ -371,7 +382,17 @@ def transcribe_file(
                 "n_spans": sum(1 for c in staff_spans if c.name != "N.C."),
             }
         if out_musicxml:
-            write_musicxml(score, out_musicxml)  # 譜面は常に格子側(楽譜=量子化表現)
+            if faithful_staff:
+                from earpipe.services.notate.faithful_staff import write_faithful_musicxml
+                from earpipe.services.rhythm.meter import estimate_meter
+
+                meter = int(time_signature.split("/")[0]) if time_signature else (
+                    beats_per_measure or estimate_meter(notes)
+                )
+                write_faithful_musicxml(notes, out_musicxml, bpm=bpm,
+                                       title=effective_title, beats_per_measure=meter)
+            else:
+                write_musicxml(score, out_musicxml)  # 旧表示用の簡略化モード
         if out_midi:
             # C3二重表現(Issue #38): MIDIエクスポートは grid(格子) / raw(実タイミング) を選択可能
             if timing == "raw":
@@ -398,6 +419,7 @@ def transcribe_file(
                 [round(s.start_sec, 3), s.bpm] for s in estimate_tempo_map(events)
             ],
             "timing": timing,
+            "staff_mode": "faithful" if faithful_staff else "legacy_visual",
             "notes": notes,
         }
         if engine_choice is not None:
@@ -629,6 +651,8 @@ def main(argv: list[str] | None = None) -> int:
     pt.add_argument("input", help="入力音声(wav/mp3等)")
     pt.add_argument("-o", "--output", help="MusicXML出力先(既定: 入力名.musicxml)")
     pt.add_argument("--midi", help="MIDI出力先(任意)")
+    pt.add_argument("--faithful-staff", action="store_true",
+                    help="音高・開始拍・音価を変更しない実験的多声五線譜MusicXML")
     pt.add_argument("--pdf", help="五線譜PDF出力先(任意。ADR-004: Verovio)")
     pt.add_argument("--tab", help="ギターTAB譜PDF出力先(任意。6弦標準EADGBE・NF-045)")
     pt.add_argument("--tab-plain", dest="tab_plain", help="押さえ図なしTAB(コードネームのみ)の出力先(任意)")
@@ -813,6 +837,7 @@ def main(argv: list[str] | None = None) -> int:
         chord_diagrams=args.chord_diagrams,
         tab_monophonic=args.tab_mono,
         tab_optional=args.tab_optional,
+        faithful_staff=args.faithful_staff,
         bpm_override=args.bpm,
         bpm_range=bpm_range,
         time_signature=time_signature,

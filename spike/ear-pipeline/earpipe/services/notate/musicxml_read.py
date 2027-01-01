@@ -33,6 +33,17 @@ def notes_from_musicxml(path: str | Path) -> tuple[list[QuantizedNote], float]:
     p = Path(path)
     if not p.is_file():
         raise FileNotFoundError(f"MusicXML が見つかりません: {p}")
+    # EarOnPaper's explicit faithful staff writer emits visible persistent
+    # voice/tie events. Read those directly rather than flatten then stripTies.
+    import xml.etree.ElementTree as ET
+    from earpipe.services.notate.faithful_staff import is_faithful_staff, read_faithful_staff
+
+    try:
+        root = ET.parse(p).getroot()
+    except (ET.ParseError, OSError):
+        root = None  # preserve existing music21 path (e.g. compressed .mxl)
+    if root is not None and is_faithful_staff(root):
+        return read_faithful_staff(root)
     try:
         score = music21.converter.parse(str(p))
     except Exception as e:  # music21 の多様な例外を単一の入力エラーへ畳む
