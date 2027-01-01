@@ -207,3 +207,22 @@ test('運指解を発見できない場合、全形式モードは五線譜を�
   assert.equal(result.tabUrl, null)
   assert.match(result.tabWarning, /beat 1/)
 }))
+
+test('厳密TAB MusicXMLはGP5を経由せず選択楽器の採譜済み譜面から出力する', withMain(async (main) => {
+  const input = main.makeInput('ギター 練習.wav')
+  await separate(main, input)
+  const guitar = await transcribeStem(main, input, 'guitar')
+  await transcribeStem(main, input, 'piano')
+  const output = path.join(main.workDir, '楽譜 TAB.musicxml')
+  main.dialog.savePath = output
+  const pending = main.invoke('export-extra', input, 'tabxml', null, '楽譜 TAB.musicxml', 'guitar')
+  await new Promise((resolve) => setImmediate(resolve))
+  const proc = main.spawned.at(-1)
+  assert.ok(proc.args.includes('render'))
+  assert.equal(proc.args[proc.args.indexOf('--from-musicxml') + 1], guitar.paths.musicxml)
+  assert.equal(proc.args[proc.args.indexOf('--format') + 1], `tabxml=${output}`)
+  assert.ok(!proc.args.some(a => a.includes('gp5')))
+  proc.succeed()
+  assert.equal(await pending, output)
+  assert.ok(fs.statSync(output).size > 0)
+}))

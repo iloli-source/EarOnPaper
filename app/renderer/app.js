@@ -599,7 +599,7 @@ document.getElementById('btn-export-analysis').addEventListener('click', async (
 })
 
 // 詳細(音楽家向け)エクスポート(#129): 簡譜/リードシート/GP5/度数/Nashville
-const EXTRA_EXTS = { jianpu: 'txt', leadsheet: 'txt', gp5: 'gp5', roman: 'txt', nashville: 'txt' }
+const EXTRA_EXTS = { jianpu: 'txt', leadsheet: 'txt', tabxml: 'musicxml', gp5: 'gp5', roman: 'txt', nashville: 'txt' }
 document.querySelectorAll('#extra-export-buttons .btn-export-extra').forEach((btn) => {
   const statusEl = btn.querySelector('.btn-export-status')
   const setStatus = (cls, text) => {

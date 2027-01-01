@@ -783,6 +783,7 @@ const EXTRA_OUTPUTS = {
   leadsheet: { kind: 'format', ext: 'txt' },
   abc: { kind: 'format', ext: 'txt' },
   lilypond: { kind: 'format', ext: 'txt' },
+  tabxml: { kind: 'format', ext: 'musicxml' },
   gp5: { kind: 'format', ext: 'gp5' },
   ust: { kind: 'format', ext: 'ust' },
   movable_do: { kind: 'analysis', ext: 'txt' },
