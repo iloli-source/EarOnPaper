@@ -207,3 +207,74 @@ test('運指解を発見できない場合、全形式モードは五線譜を�
   assert.equal(result.tabUrl, null)
   assert.match(result.tabWarning, /beat 1/)
 }))
+
+test('厳密TAB MusicXMLはGP5を経由せず選択楽器の採譜済み譜面から出力する', withMain(async (main) => {
+  const input = main.makeInput('ギター 練習.wav')
+  await separate(main, input)
+  const guitar = await transcribeStem(main, input, 'guitar')
+  await transcribeStem(main, input, 'piano')
+  const output = path.join(main.workDir, '楽譜 TAB.musicxml')
+  main.dialog.savePath = output
+  const pending = main.invoke('export-extra', input, 'tabxml', null, '楽譜 TAB.musicxml', 'guitar')
+  await new Promise((resolve) => setImmediate(resolve))
+  const proc = main.spawned.at(-1)
+  assert.ok(proc.args.includes('render'))
+  assert.equal(proc.args[proc.args.indexOf('--from-musicxml') + 1], guitar.paths.musicxml)
+  assert.equal(proc.args[proc.args.indexOf('--format') + 1], `tabxml=${output}`)
+  assert.ok(!proc.args.some(a => a.includes('gp5')))
+  proc.succeed()
+  assert.equal(await pending, output)
+  assert.ok(fs.statSync(output).size > 0)
+}))
+
+test('faithful opt-in uses separate cached XML, grid MIDI, and GP5-free render', withMain(async (main) => {
+  const input = main.makeInput('original exercise.wav')
+  await separate(main, input)
+  const legacy = await transcribeStem(main, input, 'guitar')
+  const pending = main.invoke('transcribe-stem', input, 'guitar', 'Exercise',
+    { faithfulStaff: true }, 'faithful')
+  const p = main.spawned.at(-1)
+  assert.ok(p.args.includes('--faithful-staff'))
+  assert.equal(p.args[p.args.indexOf('--timing') + 1], 'grid')
+  p.succeed({ n_notes: 3, engine: 'fake', staff_mode: 'faithful', timing: 'grid' })
+  const faithful = await pending
+  assert.equal(faithful.staffMode, 'faithful')
+  assert.equal(faithful.midiTiming, 'grid')
+  assert.notEqual(faithful.paths.musicxml, legacy.paths.musicxml)
+  for (const [opt, expected] of [[true, faithful], [false, legacy]]) {
+    const output = path.join(main.workDir, `tab-${opt}.musicxml`)
+    main.dialog.savePath = output
+    const save = main.invoke('export-extra', input, 'tabxml', null, 'tab.musicxml', 'guitar', opt)
+    await new Promise(resolve => setImmediate(resolve))
+    const render = main.spawned.at(-1)
+    assert.ok(render.args.includes('render'))
+    assert.equal(render.args[render.args.indexOf('--from-musicxml') + 1], expected.paths.musicxml)
+    assert.ok(!render.args.some(a => a.includes('gp5')))
+    render.succeed()
+    assert.equal(await save, output)
+  }
+}))
+
+test('faithful export cannot silently fall back to legacy or fresh whole mix', withMain(async (main) => {
+  const input = main.makeInput()
+  await separate(main, input)
+  await transcribeStem(main, input, 'guitar')
+  const spawnCount = main.spawned.length
+  main.dialog.savePath = path.join(main.workDir, 'tab.musicxml')
+  await assert.rejects(main.invoke('export-extra', input, 'tabxml', null,
+    'tab.musicxml', 'guitar', true), /忠実五線譜が見つかりません/)
+  assert.equal(main.spawned.length, spawnCount)
+}))
+
+test('faithful mode rejects key override and unconfirmed engine output', withMain(async (main) => {
+  const input = main.makeInput()
+  await separate(main, input)
+  const spawnCount = main.spawned.length
+  await assert.rejects(main.invoke('transcribe-stem', input, 'guitar', 'Exercise',
+    { faithfulStaff: true, keyTonic: 'C' }, 'key'), /キー上書きは未対応/)
+  assert.equal(main.spawned.length, spawnCount)
+  const pending = main.invoke('transcribe-stem', input, 'guitar', 'Exercise',
+    { faithfulStaff: true }, 'unsupported')
+  main.spawned.at(-1).succeed({ n_notes: 3, engine: 'fake' })
+  await assert.rejects(pending, /生成を確認できません/)
+}))

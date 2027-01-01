@@ -317,6 +317,8 @@ async function startFlow(filePath, fileName) {
   pendingFlow = { filePath, flowId }
   document.getElementById('mode-file').textContent = currentTitle
   resetModeScreen()
+  // 新規入力では明示的な再選択が必要。実験モードを前の曲から持ち越さない。
+  document.getElementById('mode-faithful-staff').checked = false
   showState('mode')
 }
 
@@ -327,7 +329,15 @@ async function proceedFlow(outputMode) {
   pendingFlow = null
   if (flowId !== flowGeneration || currentInput !== filePath) return
   currentOutputMode = outputMode
-  currentOverrides = { ...currentOverrides, tabMonophonic: document.getElementById('mode-tab-mono').checked }
+  currentOverrides = { ...currentOverrides,
+    faithfulStaff: document.getElementById('mode-faithful-staff').checked,
+    tabMonophonic: document.getElementById('mode-tab-mono').checked }
+  document.getElementById('opt-faithful-staff').checked = currentOverrides.faithfulStaff
+  if (currentOverrides.faithfulStaff) {
+    currentOverrides.keyTonic = null
+    document.getElementById('opt-key').value = ''
+  }
+  updateFaithfulKeyControls()
   document.getElementById('opt-tab-mono').checked = currentOverrides.tabMonophonic
 
   document.getElementById('processing-file').textContent = currentTitle
@@ -522,6 +532,10 @@ function showInstrumentResult(result) {
   document.getElementById('stat-bpm').textContent =
     result.bpm ? `${Math.round(result.bpm)} BPM${bpmNote}` : '—'
   document.getElementById('stat-engine').textContent = result.engine ?? '—'
+  const faithfulNotice = document.getElementById('faithful-notice')
+  faithfulNotice.hidden = result.staffMode !== 'faithful'
+  faithfulNotice.textContent = '忠実五線譜（実験版）：採譜後の格子化済み音符を保持します。採譜精度・TAB運指の成功を保証しません。'
+    + (result.midiTiming === 'grid' ? ' MIDIは五線譜と同じ格子タイミングです。' : '')
   const tabWarning = document.getElementById('tab-warning')
   tabWarning.hidden = !(result.tabWarning || result.tabArrangement)
   tabWarning.textContent = result.tabWarning
@@ -599,7 +613,7 @@ document.getElementById('btn-export-analysis').addEventListener('click', async (
 })
 
 // 詳細(音楽家向け)エクスポート(#129): 簡譜/リードシート/GP5/度数/Nashville
-const EXTRA_EXTS = { jianpu: 'txt', leadsheet: 'txt', gp5: 'gp5', roman: 'txt', nashville: 'txt' }
+const EXTRA_EXTS = { jianpu: 'txt', leadsheet: 'txt', tabxml: 'musicxml', gp5: 'gp5', roman: 'txt', nashville: 'txt' }
 document.querySelectorAll('#extra-export-buttons .btn-export-extra').forEach((btn) => {
   const statusEl = btn.querySelector('.btn-export-status')
   const setStatus = (cls, text) => {
@@ -614,7 +628,9 @@ document.querySelectorAll('#extra-export-buttons .btn-export-extra').forEach((bt
     btn.disabled = true
     setStatus('is-busy', '生成中…')
     try {
-      const saved = await window.earpipe.exportExtra(currentInput, key, null, name, currentInstrument)
+      const r = currentResult()
+      const saved = await window.earpipe.exportExtra(currentInput, key, null, name, currentInstrument,
+        r?.staffMode === 'faithful')
       // saved=null は保存ダイアログのキャンセル(正常系・無表示に戻す)
       setStatus(saved ? 'is-done' : null, saved ? '✓ 保存' : '')
     } catch {
@@ -633,6 +649,16 @@ document.getElementById('btn-export-midi').addEventListener('click', async () =>
   await window.earpipe.saveFile(r.paths.midi, 'mid', name)
 })
 
+// 忠実モードとキー上書きの組合せはCLI未対応。UIでも組合せを避ける。
+function updateFaithfulKeyControls() {
+  const enabled = document.getElementById('opt-faithful-staff').checked
+  const key = document.getElementById('opt-key')
+  if (enabled) key.value = ''
+  key.disabled = enabled
+  document.getElementById('opt-mode').disabled = enabled
+}
+document.getElementById('opt-faithful-staff').addEventListener('change', updateFaithfulKeyControls)
+
 // 詳細設定(任意)を読む。未選択は null（自動）。
 function readOverrides() {
   return {
@@ -640,6 +666,7 @@ function readOverrides() {
     beat: document.getElementById('opt-beat').value || null,
     keyTonic: document.getElementById('opt-key').value || null,
     keyMode: document.getElementById('opt-mode').value || 'major',
+    faithfulStaff: document.getElementById('opt-faithful-staff').checked,
     tabMonophonic: document.getElementById('opt-tab-mono').checked,
   }
 }
@@ -665,6 +692,9 @@ document.getElementById('btn-retry').addEventListener('click', () => {
   currentInput = null
   currentInstrument = null
   currentOverrides = {}
+  document.getElementById('mode-faithful-staff').checked = false
+  document.getElementById('opt-faithful-staff').checked = false
+  updateFaithfulKeyControls()
   document.getElementById('mode-tab-mono').checked = false
   document.getElementById('opt-tab-mono').checked = false
   currentOutputMode = 'full'

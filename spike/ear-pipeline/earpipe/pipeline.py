@@ -171,11 +171,10 @@ def transcribe_file(
     将来課題。
     戻り値: engine / n_events / n_notes / bpm / notes。
     """
-    if faithful_staff and (not out_musicxml or chords_on_staff or key_tonic
-                           or (out_midi and timing != "raw")):
+    if faithful_staff and (not out_musicxml or chords_on_staff or key_tonic):
         raise ValueError(
-            "Faithful staff requires MusicXML; chord labels, key override and "
-            "grid MIDI are not yet supported (raw MIDI remains available)"
+            "Faithful staff requires MusicXML; chord labels and key override "
+            "are not yet supported"
         )
     if faithful_staff and time_signature and time_signature not in (
         "2/4", "3/4", "4/4", "5/4", "6/4", "7/4",
@@ -397,6 +396,10 @@ def transcribe_file(
             # C3二重表現(Issue #38): MIDIエクスポートは grid(格子) / raw(実タイミング) を選択可能
             if timing == "raw":
                 write_midi_raw(notes, out_midi, bpm=bpm)
+            elif faithful_staff:
+                from earpipe.services.notate.faithful_midi import write_faithful_grid_midi
+
+                write_faithful_grid_midi(notes, out_midi, bpm=bpm)
             else:
                 write_midi(score, out_midi)
 
@@ -790,6 +793,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     prr.add_argument("--from-musicxml", dest="from_musicxml", required=True,
                      help="入力MusicXML(採譜済み中間物)")
+    prr.add_argument("--faithful-midi", help="忠実五線譜MusicXMLから格子MIDIを生成（同音重複保持）")
     prr.add_argument("--format", dest="formats", action="append", metavar="KEY[=PATH]",
                      default=None, help="追加の出力形式(jianpu/leadsheet/ust/abc/lilypond/gp5)")
     prr.add_argument("--analysis", dest="analyses", action="append", metavar="KEY[=PATH]",
@@ -881,6 +885,14 @@ def _run_render(args) -> int:
     title = args.title or Path(args.from_musicxml).stem
 
     result: dict = {"source_musicxml": str(args.from_musicxml), "bpm": bpm}
+    if args.faithful_midi:
+        import xml.etree.ElementTree as ET
+        from earpipe.services.notate.faithful_staff import is_faithful_staff
+        from earpipe.services.notate.faithful_midi import write_faithful_grid_midi
+
+        if not is_faithful_staff(ET.parse(args.from_musicxml).getroot()):
+            raise ValueError("Faithful MIDI requires faithful staff MusicXML; legacy staff may alter events")
+        result["faithful_midi"] = str(write_faithful_grid_midi(notes, args.faithful_midi, bpm=bpm))
     if formats:
         ctx = DispatchContext(
             notes=notes, bpm=bpm, title=title,
