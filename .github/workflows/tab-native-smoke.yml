@@ -34,9 +34,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install native Cairo (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          brew install cairo
+          echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix cairo)/lib:$(brew --prefix)/lib" >> "$GITHUB_ENV"
+      - name: Install native Cairo (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:MSYSTEM = 'UCRT64'
+          & 'C:\msys64\usr\bin\bash.exe' -lc 'pacman -Sy --needed --noconfirm mingw-w64-ucrt-x86_64-cairo'
+          if ($LASTEXITCODE -ne 0) { throw "Cairo installation failed: $LASTEXITCODE" }
+          if (!(Test-Path 'C:\msys64\ucrt64\bin\libcairo-2.dll')) { throw 'Cairo DLL not found' }
+          'CAIROCFFI_DLL_DIRECTORIES=C:\msys64\ucrt64\bin' >> $env:GITHUB_ENV
       - name: Install Python dependencies
         working-directory: spike/ear-pipeline
         run: python -m pip install -r requirements.txt
+      - name: Verify native Cairo library load
+        run: python -c "import cairocffi; print(cairocffi.cairo_version_string())"
       - name: Native engine contract (no Guitar Pro)
         working-directory: spike/ear-pipeline
         run: python -m pytest tests/test_tab_musicxml.py tests/test_tab_playability.py tests/test_faithful_staff.py tests/test_faithful_midi.py -q
