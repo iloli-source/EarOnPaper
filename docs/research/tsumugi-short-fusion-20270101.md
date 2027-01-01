@@ -40,3 +40,20 @@ PYTHONPATH=. python bench/bench_tsumugi_guitarml_fusion.py --base "$BENCH_FIXTUR
 ```
 
 Ruff passed; six diagnostic assertions passed (synthetic isolated transient/constant signal, missing boundary context, conflict/add test). Aggregate results in `tsumugi-short-fusion-results-20270101.json`. Independent data/transfer still required; no product changes.
+
+## Fixed output failure-category audit (#157)
+
+Retrospective scoring of the same outputs using full-duration reference (excluding right-censored long notes), fixed 100ms onset and existing offset tolerance. One-to-one event matching over the entire clip; no per-note multiple credit. This classifies **emitted events**, not unobserved neural onset activations, and never uses truth for inference.
+
+| Category | Dev 8 recordings (7 short) | Transfer 4 recordings (5 short) | Total |
+|---|---:|---:|---:|
+| Tsumugi onset+offset correct | 0 | 0 | 0 |
+| Tsumugi onset correct, offset wrong | 0 | 1 | 1 |
+| Short guitar-ml candidate blocked by overlap/near onset | 0 | 0 | 0 |
+| Short guitar-ml candidate available | 0 | 1 | 1 |
+| Other emitted onset candidate (other model or non-short guitar-ml) | 2 | 0 | 2 |
+| No emitted onset in any compared output | 5 | 3 | 8 |
+
+Of 12 genuine short notes, eight have no matched emitted onset in Tsumugi or the five other tested event outputs. Two have a candidate from another model or a non-short guitar-ml event, one is the previously identified short rescue, and one has a correct onset but wrong offset. A purely duration-correction strategy cannot recover the missing onsets. The current overlap veto did not block a matched short guitar-ml candidate among these 12, so relaxing it alone is not evidence of improvement; independently recorded same-pitch restrikes, different strings and negative controls still needed. To locate whether the eight missing attacks were lost before or during decoding, capture raw frame/onset posterior logs and align after inference, without providing ground truth to the model.
+
+`docs/research/short-failure-categories-20270101.json` contains only the aggregate. Reproduce with `bench/bench_short_failure_categories.py` using the same arguments as the fusion bench. No product change or new inference.
