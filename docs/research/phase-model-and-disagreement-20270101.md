@@ -70,3 +70,21 @@ New independently held-out [Shinyguitar archtop](https://github.com/sfzinstrumen
 **Not an improvement suitable for adoption.** Exact matches increase, but soft fusion suppresses real bass notes: every miss is MIDI 40, 42 or 45, not a harmonic of any lower permissible fundamental (standard tuning lowest E2/MIDI40). This is clear domain shift: reject automatic deletion based on a conflicting model probability. In retrospective FSBS both soft models still miss both candidate-generation-missing targets, and total FN rises from SoundShed 2 to 6. No recovery of missing notes outside union. The fix is not completed. Preserve this negative result, not an unrestricted threshold sweep.
 
 Reproduce via bench_soft_posterior_fusion.py --root <working directory> --exe <external event wrapper> --post-exe <external posterior wrapper> with the same local verified CC0 sample dependencies and BP environment. Dataset manifest and individual cases in soft-posterior-results-20270101.json. No audio or third-party AGPL code/weights committed.
+
+## Physical veto guard (fixed rules, new Gretsch holdout)
+
+Frozen, deliberately no-learning comparison: standard guitar E2 is MIDI40, so no integer harmonic of an allowed lower note can be below MIDI52. Preserve BP candidates <52 in otherwise common/SoundShed sets; alternatively only suppress disputed notes when both models agree on an integer-harmonic-compatible lower note. Retain such disputed notes as explicitly ambiguous for review. These are conservative diagnostics, not theorems that a detected bass note is real; subharmonics, intermodulation, detuning, noise and mixed instruments remain possible.
+
+New independent [Black And Green Guitars Gretsch](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars/tree/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c), license CC0, 63 distinct isolated ordinary picked samples (SFZ pitch_keycenter, not octave-up filenames), zero SHA overlap with six preceding sets. 24 digital mixtures/70 true pitches, new random seed 675817; 2 clips have five or six simultaneous true pitches. No labels provided to detectors.
+
+| Method | TP/FP/FN | Exact /24 | All true /24 | Harmonic FP |
+|---|---:|---:|---:|---:|
+| BP | 65/21/5 | 11 | 19 | 17 |
+| SoundShed | 69/7/1 | 17 | 23 | 6 |
+| Union | 69/27/1 | 9 | 23 | 22 |
+| Intersection | 65/1/5 | 19 | 19 | 1 |
+| Guarded common | 65/2/5 | 18 | 19 | 1 |
+| Guarded SoundShed | 69/8/1 | 16 | 23 | 6 |
+| Parent veto | 67/7/3 | 16 | 21 | 2 |
+
+No new reliable improvement: bass guard adds one false pitch (MIDI46) and saves no new true notes in this domain. Parent veto reduces harmonic-position FP from 6 to 2 vs SoundShed; it also loses two additional true pitches and adds four nonharmonic FP. 22 disputed harmonic-position candidates, of which 2 are genuine notes and 20 false; automatically discarding all is not safe. The two five/six-note cases are not solved exactly by any rule; the shared missing high note MIDI71 is entirely absent from the union. SoundShed has the best true-note recall, still not adequate proof of arbitrary mixed chord recognition. Intersection's higher exact score hides missing true notes. No threshold retuning on exposed holdouts, no integration or merger. This completes this round of isolated-note mixture tests; the next decisive validation needs independently annotated live simultaneous guitar diagnostic audio and comparison of genuinely different models. Reproduction: bench_physical_veto.py --root <working directory> --exe <external event wrapper>, with local BP environment; results and exact source manifest in physical-veto-results-20270101.json. No audio or external vendor code/weights committed.
