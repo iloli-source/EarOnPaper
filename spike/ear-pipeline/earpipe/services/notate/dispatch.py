@@ -27,6 +27,7 @@ from earpipe.services.notate.chord import estimate_chords
 from earpipe.services.notate.engrave import render_svg_pages
 from earpipe.services.notate.format_registry import OutputFormat, get_format
 from earpipe.services.notate.guitarpro_export import write_guitarpro
+from earpipe.services.notate.guitarpro_exact import write_guitarpro_exact
 from earpipe.services.notate.tab_musicxml import write_tab_musicxml
 from earpipe.services.notate.jianpu import to_jianpu
 from earpipe.services.notate.leadsheet import to_leadsheet
@@ -120,6 +121,19 @@ def _adapt_gp5(ctx: DispatchContext, out_path: str | Path) -> Path:
     return write_guitarpro(ctx.notes, out_path, bpm=ctx.bpm, title=ctx.title)
 
 
+def _adapt_gp5strict(ctx: DispatchContext, out_path: str | Path) -> Path:
+    if ctx.time_signature is not None and ctx.time_signature != "4/4":
+        raise ValueError("厳密GP5は4/4拍子のみ対応")
+    if ctx.musicxml_path is not None:
+        import xml.etree.ElementTree as ET
+
+        times = ET.parse(ctx.musicxml_path).getroot().findall(".//attributes/time")
+        if any((t.findtext("beats"), t.findtext("beat-type")) != ("4", "4")
+               for t in times):
+            raise ValueError("厳密GP5は4/4拍子のみ対応")
+    return write_guitarpro_exact(ctx.notes, out_path, bpm=ctx.bpm, title=ctx.title)
+
+
 # key -> adapter。登録簿の非レガシー形式のみ(レガシーは pipeline の専用オプション)。
 _ADAPTERS: dict[str, Callable[[DispatchContext, "str | Path"], Path]] = {
     "jianpu": _adapt_jianpu,
@@ -128,6 +142,7 @@ _ADAPTERS: dict[str, Callable[[DispatchContext, "str | Path"], Path]] = {
     "abc": _adapt_abc,
     "lilypond": _adapt_lilypond,
     "tabxml": _adapt_tabxml,
+    "gp5strict": _adapt_gp5strict,
     "gp5": _adapt_gp5,  # #113 修正後に結線
 }
 

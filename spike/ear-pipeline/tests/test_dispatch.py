@@ -29,7 +29,7 @@ def _ctx() -> DispatchContext:
     return DispatchContext(notes=_NOTES, bpm=120.0, title="test")
 
 
-@pytest.mark.parametrize("key", ["jianpu", "leadsheet", "ust", "abc", "gp5", "tabxml"])
+@pytest.mark.parametrize("key", ["jianpu", "leadsheet", "ust", "abc", "gp5", "gp5strict", "tabxml"])
 def test_dispatch_generates_nonempty_file(key, tmp_path):
     # Arrange
     out = tmp_path / f"{key}.out"
@@ -74,4 +74,4 @@ def test_default_out_path_uses_registry_ext(tmp_path):
 
 def test_dispatchable_keys_are_stable():
     # Assert: 現在の対応形式(gp5 は #113 修正後に結線)
-    assert dispatchable_keys() == ["abc", "gp5", "jianpu", "leadsheet", "lilypond", "tabxml", "ust"]
+    assert dispatchable_keys() == ["abc", "gp5", "gp5strict", "jianpu", "leadsheet", "lilypond", "tabxml", "ust"]
