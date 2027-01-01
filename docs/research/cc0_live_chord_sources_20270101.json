@@ -1,0 +1,95 @@
+[
+  {
+    "id": 8470,
+    "source": "https://freesound.org/people/SpeedY/sounds/8470/",
+    "public_preview": "https://cdn.freesound.org/previews/8/8470_6479-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "e4c9cd44238d2377decd34bbc0f5338d74db2da5f761e456cf2a500de37b3ce7",
+    "truth": [
+      48,
+      52,
+      55
+    ],
+    "voicing_basis": "standard open chord and explicitly stated string subset; full C expected conventional voicing"
+  },
+  {
+    "id": 8471,
+    "source": "https://freesound.org/people/SpeedY/sounds/8471/",
+    "public_preview": "https://cdn.freesound.org/previews/8/8471_6479-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "40c58ed62e8536e6ef5939460e5ddb52e2dd8bb2b70a73b2123606dc184c7293",
+    "truth": [
+      55,
+      60,
+      64
+    ],
+    "voicing_basis": "standard open chord and explicitly stated string subset; full C expected conventional voicing"
+  },
+  {
+    "id": 8501,
+    "source": "https://freesound.org/people/SpeedY/sounds/8501/",
+    "public_preview": "https://cdn.freesound.org/previews/8/8501_6479-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "5277ad23628091cacf0b376c3547d53b23fa66471f7c78c734674aab67ad1b22",
+    "truth": [
+      43,
+      47,
+      50
+    ],
+    "voicing_basis": "standard open chord and explicitly stated string subset; full C expected conventional voicing"
+  },
+  {
+    "id": 8498,
+    "source": "https://freesound.org/people/SpeedY/sounds/8498/",
+    "public_preview": "https://cdn.freesound.org/previews/8/8498_6479-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "f4459e10af344db9d8906e45e39771c0e0e24b85d11088f7a99221d60b31b454",
+    "truth": [
+      55,
+      59,
+      67
+    ],
+    "voicing_basis": "standard open chord and explicitly stated string subset; full C expected conventional voicing"
+  },
+  {
+    "id": 8494,
+    "source": "https://freesound.org/people/SpeedY/sounds/8494/",
+    "public_preview": "https://cdn.freesound.org/previews/8/8494_6479-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "39db390f1296d7aa29f9202351305a64ec8690d03d1d4c67c551b207c9d80dff",
+    "truth": [
+      55,
+      59,
+      64
+    ],
+    "voicing_basis": "standard open chord and explicitly stated string subset; full C expected conventional voicing"
+  },
+  {
+    "id": 8460,
+    "source": "https://freesound.org/people/SpeedY/sounds/8460/",
+    "public_preview": "https://cdn.freesound.org/previews/8/8460_6479-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "de5a71657ca6a3c90c0d6946e45e424baeaf45e08985f79852ceebb2c3847fbb",
+    "truth": [
+      57,
+      62,
+      64
+    ],
+    "voicing_basis": "standard open chord and explicitly stated string subset; full C expected conventional voicing"
+  },
+  {
+    "id": 8468,
+    "source": "https://freesound.org/people/SpeedY/sounds/8468/",
+    "public_preview": "https://cdn.freesound.org/previews/8/8468_6479-hq.mp3",
+    "license": "CC0-1.0",
+    "sha256": "be3d0a1a2b3f405b66717af235c0805896eb111dbd836c41da455a2614fa520b",
+    "truth": [
+      48,
+      52,
+      55,
+      60,
+      64
+    ],
+    "voicing_basis": "standard open chord and explicitly stated string subset; full C expected conventional voicing"
+  }
+]

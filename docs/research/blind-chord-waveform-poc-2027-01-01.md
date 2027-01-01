@@ -131,3 +131,18 @@ The independent recorded-sample NNLS predictions were converted into note events
 
 ### Live single-chord data candidate
 Freesound SpeedY [CC0 C thick strings](https://freesound.org/people/SpeedY/sounds/8470/), [C thin](https://freesound.org/people/SpeedY/sounds/8471/), [G thick](https://freesound.org/people/SpeedY/sounds/8501/), [G2 thin](https://freesound.org/people/SpeedY/sounds/8498/), [E minor thin](https://freesound.org/people/SpeedY/sounds/8494/), [Asus4 thin](https://freesound.org/people/SpeedY/sounds/8460/), [C full](https://freesound.org/people/SpeedY/sounds/8468/). Each is a single isolated basic chord performance with strings described (full C conventional voicing inferred). Retrieve only the publicly served preview URLs from the official pages; do not bypass the sign-in required for original files. Pitch reference is inferred from author's string description and standard open tuning, not independently recorded stems. No songs or protected music.
+
+### Simultaneous live strum diagnostic — CC0 public previews (10:48 JST)
+7 author-described isolated open chord recordings, selecting first substantial attack and fixed 2.0 s window without pitch inspection. 6 explicitly described string-subset examples + full C expected conventional voicing. Ground truth is inferred from author labels rather than independent per-string stems, so the apparent errors could include reference disagreement, sympathetic strings or noisy/MP3 preview artifacts; this is not a gold-standard benchmark. Source manifest records exact public URL, hash, CC0. No tuning to this set.
+| Method | TP | FP | FN | F1 | Exact | All true |
+|---|---:|---:|---:|---:|---:|---:|
+| BP raw | 19 | 12 | 4 | .704 | 2/7 | 4/7 |
+| BP full postfilter | 19 | 9 | 4 | .745 | 2/7 | 4/7 |
+| Original fusion | 18 | 5 | 5 | .783 | 1/7 | 3/7 |
+| Diverse fusion | 19 | 7 | 4 | .776 | 2/7 | 4/7 |
+| Calibrated NNLS | 18 | 9 | 5 | .720 | 1/7 | 3/7 |
+| Meta-calibrated vote | 19 | 7 | 4 | .776 | 2/7 | 4/7 |
+
+On 6 explicit string-subset references, BP raw/filtered, diverse and vote all exact2/6, original fusion and NNLS exact1/6. The C thick-string reference C3/E3/G3 and G thick G2/B2/D3 were correctly identified by diverse fusion; additional live chord conditions fail. The user’s actual guitar recording with exact pressed string/fret labels and isolated per-note references is now the next meaningful evidence gate. Blind waveform identity does not imply arbitrary real recording accuracy. No product integration or merge.
+
+Reproduction for live sources: `python bench/fetch_live_cc0_chords.py --manifest docs/research/cc0_live_chord_sources_20270101.json --source-dir /tmp/live-source` (run from correct working directory, adjust relative manifest path). Then `bench_cc0_live_chords.py` and `bench_cc0_live_vote.py` with the existing calibration and model result directories. Detailed case-level diagnostic metrics and metadata: `docs/research/blind-chord-poc-results-20270101.json`. No audio files committed.
