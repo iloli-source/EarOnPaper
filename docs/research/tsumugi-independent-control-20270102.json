@@ -1,0 +1,315 @@
+{
+  "chord-score": {
+    "clips": 12,
+    "exact": 7,
+    "class_tp": 29,
+    "class_fp": 0,
+    "class_fn": 7,
+    "coarse_class_f1": 0.8923076923076924,
+    "scope": "no event timing truth; fixed 12 chord class clips only, source/checkpoint pinned, CPU compatible environment not exact upstream Torch lock",
+    "rows": [
+      {
+        "id": "clip01",
+        "expected": [
+          0,
+          4,
+          7
+        ],
+        "predicted": [
+          0,
+          4,
+          7
+        ],
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "event_count": 4,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip02",
+        "expected": [
+          0,
+          4,
+          7
+        ],
+        "predicted": [
+          0,
+          4,
+          7
+        ],
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "event_count": 17,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip03",
+        "expected": [
+          0,
+          4,
+          7
+        ],
+        "predicted": [
+          4,
+          7
+        ],
+        "missing": [
+          0
+        ],
+        "extra": [],
+        "exact": false,
+        "event_count": 2,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip04",
+        "expected": [
+          4,
+          8,
+          11
+        ],
+        "predicted": [
+          4,
+          11
+        ],
+        "missing": [
+          8
+        ],
+        "extra": [],
+        "exact": false,
+        "event_count": 5,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip05",
+        "expected": [
+          4,
+          8,
+          11
+        ],
+        "predicted": [
+          8,
+          11
+        ],
+        "missing": [
+          4
+        ],
+        "extra": [],
+        "exact": false,
+        "event_count": 2,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip06",
+        "expected": [
+          4,
+          8,
+          11
+        ],
+        "predicted": [],
+        "missing": [
+          4,
+          8,
+          11
+        ],
+        "extra": [],
+        "exact": false,
+        "event_count": 0,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip07",
+        "expected": [
+          0,
+          4,
+          9
+        ],
+        "predicted": [
+          0,
+          9
+        ],
+        "missing": [
+          4
+        ],
+        "extra": [],
+        "exact": false,
+        "event_count": 2,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip08",
+        "expected": [
+          0,
+          4,
+          9
+        ],
+        "predicted": [
+          0,
+          4,
+          9
+        ],
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "event_count": 28,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip09",
+        "expected": [
+          0,
+          4,
+          9
+        ],
+        "predicted": [
+          0,
+          4,
+          9
+        ],
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "event_count": 3,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip10",
+        "expected": [
+          4,
+          7,
+          11
+        ],
+        "predicted": [
+          4,
+          7,
+          11
+        ],
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "event_count": 5,
+        "early_onsets": 0
+      },
+      {
+        "id": "clip11",
+        "expected": [
+          4,
+          7,
+          11
+        ],
+        "predicted": [
+          4,
+          7,
+          11
+        ],
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "event_count": 22,
+        "early_onsets": 5
+      },
+      {
+        "id": "clip12",
+        "expected": [
+          4,
+          7,
+          11
+        ],
+        "predicted": [
+          4,
+          7,
+          11
+        ],
+        "missing": [],
+        "extra": [],
+        "exact": true,
+        "event_count": 23,
+        "early_onsets": 0
+      }
+    ]
+  },
+  "full-track-score": {
+    "raw_count": 911,
+    "events": 907,
+    "outside_strict_range": 0,
+    "maximum_concurrent_grid_notes": 5,
+    "end_seconds": 182.31588541666667,
+    "strict_pass": false,
+    "strict_error": "No playable TAB fingering found at beat 85.8125 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed.",
+    "agreements": {
+      "bp": {
+        "onset_matches": 877,
+        "offset_matches": 484,
+        "onset_agreement_f1": 0.7173824130879346,
+        "offset_agreement_f1": 0.39591002044989776
+      },
+      "sound": {
+        "onset_matches": 804,
+        "offset_matches": 317,
+        "onset_agreement_f1": 0.798014888337469,
+        "offset_agreement_f1": 0.31464019851116626
+      },
+      "medium": {
+        "onset_matches": 893,
+        "offset_matches": 725,
+        "onset_agreement_f1": 0.9770240700218819,
+        "offset_agreement_f1": 0.7932166301969366
+      },
+      "jit": {
+        "onset_matches": 626,
+        "offset_matches": 266,
+        "onset_agreement_f1": 0.7377725397760754,
+        "offset_agreement_f1": 0.3134944018856806
+      },
+      "consensus": {
+        "onset_matches": 852,
+        "offset_matches": 363,
+        "onset_agreement_f1": 0.9589195272931907,
+        "offset_agreement_f1": 0.4085537422622397
+      }
+    },
+    "scope": "no aligned reference; agreement and strict validity only"
+  },
+  "full-track-physical": {
+    "first_failure_beat": 85.8125,
+    "active": 2,
+    "unique": 2,
+    "snapshot": false,
+    "snapshot_error": "No playable TAB fingering found at beat 0 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed.",
+    "full_wide": false,
+    "full_wide_error": "No playable TAB fingering found at beat 85.8125 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+  },
+  "source": {
+    "repo": "https://github.com/anime-song/tsumugi",
+    "commit": "f97690a37ee22d6bad0074bd0723cf6587758002",
+    "license": "MIT source; 39 selected Git blob SHA1 checked",
+    "weight_repo": "https://huggingface.co/anime-song/instrument_agnostic_amt",
+    "weight_revision": "c6ee8a22626cd7185031ee71ce7cea27ec862781",
+    "weight_name": "best_model_guitar_v1_5.pth",
+    "weight_license": "MIT as declared in official model card",
+    "weight_sha256": "59c8335517d1faf7d735fef29e061181d87b96385f2e9a08332791e2b64affd4",
+    "weight_bytes": 57152017,
+    "safe_weights_only_load": true,
+    "artifact_gate_local": true,
+    "device": "cpu",
+    "dependencies": {
+      "torch": "2.11.0+cpu",
+      "torchaudio": "2.11.0+cpu",
+      "einops": "0.8.2",
+      "tqdm": "4.67.1",
+      "pretty-midi": "0.2.11",
+      "numpy": "2.4.6",
+      "scipy": "1.18.0"
+    },
+    "environment_caveat": "upstream torch2.13 CUDA lock differs; this is CPU-compatible fixed-core run, not exact environment reproduction"
+  },
+  "full_track_inference": {
+    "windows": 45,
+    "decoded_intervals": 1037,
+    "boundary_no_onset": 5,
+    "boundary_no_offset": 128,
+    "output_notes": 911
+  }
+}
