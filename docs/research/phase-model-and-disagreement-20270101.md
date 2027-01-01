@@ -52,3 +52,21 @@ Independent [FSBS Fender clean bridge small bank](https://freepats.zenvoid.org/E
 | Resolver recall threshold .35 | 87/17/2 | 9 | 22 | 19 |
 
 Static playability checks simultaneous pitch set only, not original fret/string identity, timing or waveform. Pitches missing from candidate-generation union: B3 in sample 16, E4 in sample 20. The exact resolver loses four more true notes; the recall resolver loses none from the union but introduces three more false pitches than SoundShed alone. False pitches on simplified harmonic positions: BP 17, SoundShed 13, union 22, intersection 8, resolver exact 8, resolver recall 16. Thus SoundShed is the strongest recall-oriented single predictor on this new domain and is a useful independent source of hypotheses, but the trained disagreement classifier is **not** a reliable improvement. Do not adopt as replacement. Neither "union" nor "intersection" proves correct final transcription. Existing issue #147/#149 remains unresolved, including same-pitch retriggers and other nonharmonic errors. Need independently annotated jointly played guitar, not further tuning exposed diagnostic clips.
+
+## Full pre-threshold posterior fusion (new archtop holdout)
+
+The two missing FSBS true pitches do have pre-threshold SoundShed responses (B3 case16 sounding max .779 / attack max .890; E4 case20 sounding max .810 / attack max .495). Test raw per-note time probability features rather than only the discrete candidate union. Separate external AGPL diagnostic wrapper exposes per-note sounding and start probabilities at 128-sample intervals (CSV time seconds then pairs sounding/attack for MIDI 40–76, no vendor sources or weights included). Regularized logistic model on all 37 pitches, with maximum, quantile, sustained fraction, onset window, lower harmonic timing correlation and discrete BP/SoundShed flags. Fit 54 old Meta mixes, choose thresholds .85 (exact) and .65 (recall constraint) on 48 old FreePats/Emily clips. No correct target pitches supplied at inference. FSBS is retrospective only, not a fresh test.
+
+New independently held-out [Shinyguitar archtop](https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/57243cca85277dbcc120ce17c6178032f93c80f3) CC0, microphone recorded isolated samples, 41 exact SFZ root note files, 24 new feasible mixed chord sets, 80 true notes. All 41 source SHA-256 values disjoint from Meta, FreePats, Emily, FSBS. No actual songs downloaded. Digital mixtures with exact generated ground truth, not jointly played strings.
+
+| Method | TP/FP/FN | Exact /24 | All true /24 | Harmonic FP |
+|---|---:|---:|---:|---:|
+| Basic Pitch | 80/38/0 | 4 | 24 | 36 |
+| SoundShed | 67/38/13 | 4 | 13 | 29 |
+| Union | 80/57/0 | 1 | 24 | 46 |
+| Soft exact .85 | 64/12/16 | 9 | 11 | 12 |
+| Soft recall .65 | 68/21/12 | 9 | 14 | 20 |
+
+**Not an improvement suitable for adoption.** Exact matches increase, but soft fusion suppresses real bass notes: every miss is MIDI 40, 42 or 45, not a harmonic of any lower permissible fundamental (standard tuning lowest E2/MIDI40). This is clear domain shift: reject automatic deletion based on a conflicting model probability. In retrospective FSBS both soft models still miss both candidate-generation-missing targets, and total FN rises from SoundShed 2 to 6. No recovery of missing notes outside union. The fix is not completed. Preserve this negative result, not an unrestricted threshold sweep.
+
+Reproduce via bench_soft_posterior_fusion.py --root <working directory> --exe <external event wrapper> --post-exe <external posterior wrapper> with the same local verified CC0 sample dependencies and BP environment. Dataset manifest and individual cases in soft-posterior-results-20270101.json. No audio or third-party AGPL code/weights committed.
