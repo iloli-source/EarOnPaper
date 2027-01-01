@@ -1,0 +1,351 @@
+{
+  "clip_count": 12,
+  "exact": 11,
+  "class_tp": 36,
+  "class_fp": 1,
+  "class_fn": 0,
+  "coarse_class_precision": 0.972972972972973,
+  "coarse_class_recall": 1.0,
+  "coarse_class_f1": 0.9863013698630136,
+  "clips_with_early_onsets": 1,
+  "rows": [
+    {
+      "id": "clip01",
+      "label": "C",
+      "expected": [
+        0,
+        4,
+        7
+      ],
+      "exercise_index": 1,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/C/C_acoustic_guitar_fender_fa_series_test_1.wav",
+      "sha256": "83f5e9c2c840bcda06353c8dfeb1bf2a5a61c038461668daaea48a1bab65e3b5",
+      "duration": 5.926530612244898,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        0,
+        4,
+        7
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 9,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip02",
+      "label": "C",
+      "expected": [
+        0,
+        4,
+        7
+      ],
+      "exercise_index": 3,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/C/C_acoustic_guitar_fender_fa_series_test_3.wav",
+      "sha256": "128cda1a89454a34444f011f72cd3b4c1b6092e184c466256cfb07943e5eb4c5",
+      "duration": 5.56734693877551,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        0,
+        4,
+        7
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 58,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip03",
+      "label": "C",
+      "expected": [
+        0,
+        4,
+        7
+      ],
+      "exercise_index": 4,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/C/C_acoustic_guitar_fender_fa_series_test_4.wav",
+      "sha256": "bf79152e42fca2c64e180bb8b6aa1525e2eb2a9eaec29e98ad849372bbc14122",
+      "duration": 5.667120181405895,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        0,
+        4,
+        7
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 18,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip04",
+      "label": "E",
+      "expected": [
+        4,
+        8,
+        11
+      ],
+      "exercise_index": 1,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/E/E_acoustic_guitar_fender_fa_series_test_1.wav",
+      "sha256": "efe44f47ce172561f750fe420d63c4cbdf6b77cf699cb3209568b75a642a7a54",
+      "duration": 5.77015873015873,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        4,
+        8,
+        11
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 11,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip05",
+      "label": "E",
+      "expected": [
+        4,
+        8,
+        11
+      ],
+      "exercise_index": 3,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/E/E_acoustic_guitar_fender_fa_series_test_3.wav",
+      "sha256": "7f94602167022db424c7875249738bc1581a1f6e38564d5b5f93ecb3789851db",
+      "duration": 5.886621315192744,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        4,
+        6,
+        8,
+        11
+      ],
+      "missing": [],
+      "extra": [
+        6
+      ],
+      "exact": false,
+      "note_count": 17,
+      "extra_event_count": 1,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip06",
+      "label": "E",
+      "expected": [
+        4,
+        8,
+        11
+      ],
+      "exercise_index": 4,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/E/E_acoustic_guitar_fender_fa_series_test_4.wav",
+      "sha256": "446551411ec6626341515d97d40af2a32c045244dd05894677cad6658cf7b696",
+      "duration": 5.42766439909297,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        4,
+        8,
+        11
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 17,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip07",
+      "label": "Am",
+      "expected": [
+        0,
+        4,
+        9
+      ],
+      "exercise_index": 1,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/Am/Am_acoustic_guitar_fender_fa_series_test_1.wav",
+      "sha256": "fc98327e06363f8bbea338dc5d22bf7a3a5353326742f7610a60f65a0bdadb06",
+      "duration": 5.726984126984127,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        0,
+        4,
+        9
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 13,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip08",
+      "label": "Am",
+      "expected": [
+        0,
+        4,
+        9
+      ],
+      "exercise_index": 3,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/Am/Am_acoustic_guitar_fender_fa_series_test_3.wav",
+      "sha256": "8ae226bfa9086683ca7415d55c31ed2a5532759ecc4e9dc1257f63bd2738073c",
+      "duration": 5.886621315192744,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        0,
+        4,
+        9
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 29,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip09",
+      "label": "Am",
+      "expected": [
+        0,
+        4,
+        9
+      ],
+      "exercise_index": 4,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/Am/Am_acoustic_guitar_fender_fa_series_test_4.wav",
+      "sha256": "d8a0cb965070e990dfebe7df56668bdb9733feae71eec1d6aa44afec52796047",
+      "duration": 5.42766439909297,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        0,
+        4,
+        9
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 9,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip10",
+      "label": "Em",
+      "expected": [
+        4,
+        7,
+        11
+      ],
+      "exercise_index": 1,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/Em/Em_acoustic_guitar_fender_fa_series_test_1.wav",
+      "sha256": "da7ce8ed45d49f3b48a64394a4f49a87d8c34115599046aa4e94ebf02ca6efe2",
+      "duration": 5.726984126984127,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        4,
+        7,
+        11
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 13,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    },
+    {
+      "id": "clip11",
+      "label": "Em",
+      "expected": [
+        4,
+        7,
+        11
+      ],
+      "exercise_index": 3,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/Em/Em_acoustic_guitar_fender_fa_series_test_3.wav",
+      "sha256": "beeacd6c40252c58102f9b59cbfc0de74f326f3cb82d4eb61caef0ba5c67b136",
+      "duration": 5.9464852607709755,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        4,
+        7,
+        11
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 55,
+      "extra_event_count": 0,
+      "early_onset_count": 4
+    },
+    {
+      "id": "clip12",
+      "label": "Em",
+      "expected": [
+        4,
+        7,
+        11
+      ],
+      "exercise_index": 4,
+      "url": "https://huggingface.co/datasets/severyn-k/isolated-guitar-chords/resolve/ac30d5525823957548b5d677cf223174e9ff3b27/data/Test/Em/Em_acoustic_guitar_fender_fa_series_test_4.wav",
+      "sha256": "3d7b027896f1463de2e5746a23d1c977d1530d721e529268598346bf6c8fe9c0",
+      "duration": 6.126077097505669,
+      "sr": 44100,
+      "channels": 1,
+      "sample_width": 2,
+      "predicted": [
+        4,
+        7,
+        11
+      ],
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "note_count": 36,
+      "extra_event_count": 0,
+      "early_onset_count": 0
+    }
+  ],
+  "source_license": "CC BY 4.0; severyn-k/isolated-guitar-chords dataset card",
+  "source_revision": "ac30d5525823957548b5d677cf223174e9ff3b27",
+  "scope": "coarse whole-file pitch-class union only; not exact pitch/onset/offset/TAB; distinct performer training overlap unknown",
+  "model": {
+    "name": "Basic Pitch 0.4.0 TFLite",
+    "sha256": "3db297d54af8e01c6e5618245c956b1d71b6a2b978cb2dedb527173186552676",
+    "onset": 0.5,
+    "frame": 0.3,
+    "min_confidence": 0.15,
+    "min_duration_sec": 0.05
+  }
+}
