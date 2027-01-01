@@ -1,15 +1,15 @@
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
-import xml.etree.ElementTree as ET
 
 import pytest
-from lxml import etree
 import verovio
+from lxml import etree
 
 from earpipe.contracts import QuantizedNote
+from earpipe.services.notate.musicxml_read import notes_from_musicxml
 from earpipe.services.notate.tab_musicxml import write_tab_musicxml
 from earpipe.services.notate.tab_playability import UnplayableTabError
-from earpipe.services.notate.musicxml_read import notes_from_musicxml
 
 
 def q(m, s, d):
@@ -79,6 +79,7 @@ def test_musicxml_xsd_and_verovio_tab_render(tmp_path):
             n.findtext("notations/technical/fret"),
         )
         for n in doc.findall(".//note")
+        if n.find("pitch") is not None
     }
     assert ("E", "2", "6", "0") in pairs
     assert ("E", "4", "1", "0") in pairs
@@ -95,6 +96,7 @@ def test_invalid_input_leaves_old_file_untouched(tmp_path):
 
 def test_pipeline_note_to_tabxml(simple_wav, tmp_path, capsys):
     import json
+
     from earpipe.pipeline import main
 
     wav, _, _ = simple_wav
@@ -134,3 +136,24 @@ def test_dispatch_respects_explicit_meter(tmp_path):
             DispatchContext(notes, 120, "test", time_signature="6/8"),
             tmp_path / "six.musicxml",
         )
+
+
+def test_multi_measure_interleaved_ties_and_empty_strings(tmp_path):
+    # Long simultaneous notes, unequal releases, short retrigger and gap;
+    # two voices interleave across measures. This is a diagnostic exercise.
+    notes = [
+        q(40, 0.0625, 7.5625),
+        q(64, 0.125, 6.125),
+        q(59, 8.125, 7.0),
+        q(52, 8.25, 5.125),
+        q(64, 16.125, 0.125),
+        q(64, 17.0, 6.625),
+        q(40, 16.0, 7.5),
+    ]
+    path = write_tab_musicxml(notes, tmp_path / "long.musicxml")
+    back, bpm = notes_from_musicxml(path)
+    sig = lambda ns: Counter(
+        (n.midi, round(n.start_beats, 6), round(n.dur_beats, 6)) for n in ns
+    )
+    assert sig(back) == sig(notes)
+    assert bpm == 120

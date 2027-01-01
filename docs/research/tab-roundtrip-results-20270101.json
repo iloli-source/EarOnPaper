@@ -1,0 +1,992 @@
+{
+  "before_fresh": [
+    {
+      "source": "P1_chords_Set1_min",
+      "duration": 40.0,
+      "raw": {
+        "ref": 31,
+        "pred": 31,
+        "tp50": 28,
+        "short": 0,
+        "short_tp50": 0,
+        "intersection": 9849,
+        "union": 11065
+      },
+      "oracle": {
+        "input": {
+          "ref": 31,
+          "pred": 31,
+          "tp50": 31,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 10248,
+          "union": 10294
+        },
+        "exported": true,
+        "exact": false,
+        "render_exact": false,
+        "re_render_max_difference": 0.735115463204888,
+        "output": {
+          "ref": 31,
+          "pred": 141,
+          "tp50": 3,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 7405,
+          "union": 12543
+        },
+        "reference_render_rmse": 0.18360087423089783
+      },
+      "consensus": {
+        "input": {
+          "ref": 31,
+          "pred": 31,
+          "tp50": 28,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 9847,
+          "union": 11067
+        },
+        "exported": true,
+        "exact": false,
+        "render_exact": false,
+        "re_render_max_difference": 0.7738551576263732,
+        "output": {
+          "ref": 31,
+          "pred": 121,
+          "tp50": 1,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 8131,
+          "union": 12181
+        },
+        "reference_render_rmse": 0.19527532025170796
+      }
+    },
+    {
+      "source": "P1_chords_Set2_Maj7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 41,
+        "pred": 40,
+        "tp50": 34,
+        "short": 2,
+        "short_tp50": 0,
+        "intersection": 12930,
+        "union": 14429
+      },
+      "oracle": {
+        "input": {
+          "ref": 41,
+          "pred": 41,
+          "tp50": 41,
+          "short": 2,
+          "short_tp50": 2,
+          "intersection": 13692,
+          "union": 13755
+        },
+        "exported": true,
+        "exact": false,
+        "render_exact": false,
+        "re_render_max_difference": 0.8707527220816553,
+        "output": {
+          "ref": 41,
+          "pred": 181,
+          "tp50": 10,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 10052,
+          "union": 16823
+        },
+        "reference_render_rmse": 0.20696869887433872
+      },
+      "consensus": {
+        "input": {
+          "ref": 41,
+          "pred": 40,
+          "tp50": 34,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 12928,
+          "union": 14440
+        },
+        "exported": true,
+        "exact": false,
+        "render_exact": false,
+        "re_render_max_difference": 0.8832394233883549,
+        "output": {
+          "ref": 41,
+          "pred": 176,
+          "tp50": 7,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 9601,
+          "union": 17345
+        },
+        "reference_render_rmse": 0.21411428143315508
+      }
+    },
+    {
+      "source": "P1_chords_Set2_m7b5",
+      "duration": 40.0,
+      "raw": {
+        "ref": 45,
+        "pred": 40,
+        "tp50": 40,
+        "short": 1,
+        "short_tp50": 0,
+        "intersection": 13850,
+        "union": 14366
+      },
+      "oracle": {
+        "input": {
+          "ref": 45,
+          "pred": 45,
+          "tp50": 45,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 14065,
+          "union": 14131
+        },
+        "exported": false,
+        "error": "No playable TAB fingering found at beat 56.125 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+      },
+      "consensus": {
+        "input": {
+          "ref": 45,
+          "pred": 40,
+          "tp50": 40,
+          "short": 1,
+          "short_tp50": 0,
+          "intersection": 13845,
+          "union": 14378
+        },
+        "exported": true,
+        "exact": false,
+        "render_exact": false,
+        "re_render_max_difference": 0.9645214156463798,
+        "output": {
+          "ref": 45,
+          "pred": 153,
+          "tp50": 7,
+          "short": 1,
+          "short_tp50": 0,
+          "intersection": 10232,
+          "union": 17093
+        },
+        "reference_render_rmse": 0.23724020110859376
+      }
+    },
+    {
+      "source": "P1_chords_Set3_maj",
+      "duration": 40.0,
+      "raw": {
+        "ref": 34,
+        "pred": 32,
+        "tp50": 27,
+        "short": 3,
+        "short_tp50": 1,
+        "intersection": 10202,
+        "union": 10819
+      },
+      "oracle": {
+        "input": {
+          "ref": 34,
+          "pred": 34,
+          "tp50": 34,
+          "short": 3,
+          "short_tp50": 3,
+          "intersection": 10617,
+          "union": 10665
+        },
+        "exported": true,
+        "exact": false,
+        "render_exact": false,
+        "re_render_max_difference": 0.7815807599292615,
+        "output": {
+          "ref": 34,
+          "pred": 113,
+          "tp50": 9,
+          "short": 3,
+          "short_tp50": 0,
+          "intersection": 5894,
+          "union": 14376
+        },
+        "reference_render_rmse": 0.18412098132753166
+      },
+      "consensus": {
+        "input": {
+          "ref": 34,
+          "pred": 32,
+          "tp50": 27,
+          "short": 3,
+          "short_tp50": 1,
+          "intersection": 10202,
+          "union": 10817
+        },
+        "exported": true,
+        "exact": false,
+        "render_exact": false,
+        "re_render_max_difference": 0.733659240279709,
+        "output": {
+          "ref": 34,
+          "pred": 100,
+          "tp50": 10,
+          "short": 3,
+          "short_tp50": 0,
+          "intersection": 7072,
+          "union": 12592
+        },
+        "reference_render_rmse": 0.19041792852306144
+      }
+    }
+  ],
+  "after_fresh": [
+    {
+      "source": "P1_chords_Set1_min",
+      "duration": 40.0,
+      "raw": {
+        "ref": 31,
+        "pred": 31,
+        "tp50": 28,
+        "short": 0,
+        "short_tp50": 0,
+        "intersection": 9849,
+        "union": 11065
+      },
+      "oracle": {
+        "input": {
+          "ref": 31,
+          "pred": 31,
+          "tp50": 31,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 10248,
+          "union": 10294
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 31,
+          "pred": 31,
+          "tp50": 31,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 10248,
+          "union": 10294
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 31,
+          "pred": 31,
+          "tp50": 28,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 9847,
+          "union": 11067
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 31,
+          "pred": 31,
+          "tp50": 28,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 9847,
+          "union": 11067
+        },
+        "reference_render_rmse": 0.20206170508993246
+      }
+    },
+    {
+      "source": "P1_chords_Set2_Maj7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 41,
+        "pred": 40,
+        "tp50": 34,
+        "short": 2,
+        "short_tp50": 0,
+        "intersection": 12930,
+        "union": 14429
+      },
+      "oracle": {
+        "input": {
+          "ref": 41,
+          "pred": 41,
+          "tp50": 41,
+          "short": 2,
+          "short_tp50": 2,
+          "intersection": 13692,
+          "union": 13755
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 41,
+          "pred": 41,
+          "tp50": 41,
+          "short": 2,
+          "short_tp50": 2,
+          "intersection": 13692,
+          "union": 13755
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 41,
+          "pred": 40,
+          "tp50": 34,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 12928,
+          "union": 14440
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 41,
+          "pred": 40,
+          "tp50": 34,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 12928,
+          "union": 14440
+        },
+        "reference_render_rmse": 0.22840288676086323
+      }
+    },
+    {
+      "source": "P1_chords_Set2_m7b5",
+      "duration": 40.0,
+      "raw": {
+        "ref": 45,
+        "pred": 40,
+        "tp50": 40,
+        "short": 1,
+        "short_tp50": 0,
+        "intersection": 13850,
+        "union": 14366
+      },
+      "oracle": {
+        "input": {
+          "ref": 45,
+          "pred": 45,
+          "tp50": 45,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 14065,
+          "union": 14131
+        },
+        "exported": false,
+        "error": "No playable TAB fingering found at beat 56.125 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+      },
+      "consensus": {
+        "input": {
+          "ref": 45,
+          "pred": 40,
+          "tp50": 40,
+          "short": 1,
+          "short_tp50": 0,
+          "intersection": 13845,
+          "union": 14378
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 45,
+          "pred": 40,
+          "tp50": 40,
+          "short": 1,
+          "short_tp50": 0,
+          "intersection": 13845,
+          "union": 14378
+        },
+        "reference_render_rmse": 0.20158605753636552
+      }
+    },
+    {
+      "source": "P1_chords_Set3_maj",
+      "duration": 40.0,
+      "raw": {
+        "ref": 34,
+        "pred": 32,
+        "tp50": 27,
+        "short": 3,
+        "short_tp50": 1,
+        "intersection": 10202,
+        "union": 10819
+      },
+      "oracle": {
+        "input": {
+          "ref": 34,
+          "pred": 34,
+          "tp50": 34,
+          "short": 3,
+          "short_tp50": 3,
+          "intersection": 10617,
+          "union": 10665
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 34,
+          "pred": 34,
+          "tp50": 34,
+          "short": 3,
+          "short_tp50": 3,
+          "intersection": 10617,
+          "union": 10665
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 34,
+          "pred": 32,
+          "tp50": 27,
+          "short": 3,
+          "short_tp50": 1,
+          "intersection": 10202,
+          "union": 10817
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 34,
+          "pred": 32,
+          "tp50": 27,
+          "short": 3,
+          "short_tp50": 1,
+          "intersection": 10202,
+          "union": 10817
+        },
+        "reference_render_rmse": 0.19570122733492837
+      }
+    }
+  ],
+  "after_development": [
+    {
+      "source": "P1_chords_Set1_m7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 40,
+        "pred": 41,
+        "tp50": 37,
+        "short": 0,
+        "short_tp50": 0,
+        "intersection": 13389,
+        "union": 14327
+      },
+      "oracle": {
+        "input": {
+          "ref": 40,
+          "pred": 40,
+          "tp50": 40,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13475,
+          "union": 13537
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 40,
+          "pred": 40,
+          "tp50": 40,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13475,
+          "union": 13537
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 40,
+          "pred": 41,
+          "tp50": 36,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13393,
+          "union": 14340
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 40,
+          "pred": 41,
+          "tp50": 36,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13393,
+          "union": 14340
+        },
+        "reference_render_rmse": 0.22664730958441967
+      }
+    },
+    {
+      "source": "P1_chords_Set1_Maj7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 42,
+        "pred": 40,
+        "tp50": 39,
+        "short": 3,
+        "short_tp50": 0,
+        "intersection": 12639,
+        "union": 13943
+      },
+      "oracle": {
+        "input": {
+          "ref": 42,
+          "pred": 42,
+          "tp50": 42,
+          "short": 3,
+          "short_tp50": 3,
+          "intersection": 12825,
+          "union": 12890
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 42,
+          "pred": 42,
+          "tp50": 42,
+          "short": 3,
+          "short_tp50": 3,
+          "intersection": 12825,
+          "union": 12890
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 42,
+          "pred": 40,
+          "tp50": 36,
+          "short": 3,
+          "short_tp50": 0,
+          "intersection": 12640,
+          "union": 13960
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 42,
+          "pred": 40,
+          "tp50": 36,
+          "short": 3,
+          "short_tp50": 0,
+          "intersection": 12640,
+          "union": 13960
+        },
+        "reference_render_rmse": 0.2316048709825512
+      }
+    },
+    {
+      "source": "P1_chords_Drop3_Maj7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 45,
+        "pred": 40,
+        "tp50": 33,
+        "short": 4,
+        "short_tp50": 0,
+        "intersection": 13319,
+        "union": 14147
+      },
+      "oracle": {
+        "input": {
+          "ref": 45,
+          "pred": 45,
+          "tp50": 45,
+          "short": 4,
+          "short_tp50": 4,
+          "intersection": 13812,
+          "union": 13886
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 45,
+          "pred": 45,
+          "tp50": 45,
+          "short": 4,
+          "short_tp50": 4,
+          "intersection": 13812,
+          "union": 13886
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 45,
+          "pred": 40,
+          "tp50": 33,
+          "short": 4,
+          "short_tp50": 0,
+          "intersection": 13312,
+          "union": 14150
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 45,
+          "pred": 40,
+          "tp50": 33,
+          "short": 4,
+          "short_tp50": 0,
+          "intersection": 13312,
+          "union": 14150
+        },
+        "reference_render_rmse": 0.22618223726218406
+      }
+    },
+    {
+      "source": "P1_chords_Drop3_m7b5",
+      "duration": 40.0,
+      "raw": {
+        "ref": 40,
+        "pred": 41,
+        "tp50": 36,
+        "short": 0,
+        "short_tp50": 0,
+        "intersection": 13549,
+        "union": 14108
+      },
+      "oracle": {
+        "input": {
+          "ref": 40,
+          "pred": 40,
+          "tp50": 40,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13578,
+          "union": 13639
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 40,
+          "pred": 40,
+          "tp50": 40,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13578,
+          "union": 13639
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 40,
+          "pred": 41,
+          "tp50": 35,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13548,
+          "union": 14111
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 40,
+          "pred": 41,
+          "tp50": 35,
+          "short": 0,
+          "short_tp50": 0,
+          "intersection": 13548,
+          "union": 14111
+        },
+        "reference_render_rmse": 0.20364550953295635
+      }
+    },
+    {
+      "source": "P2_chords_Set1_m7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 43,
+        "pred": 44,
+        "tp50": 26,
+        "short": 1,
+        "short_tp50": 1,
+        "intersection": 13067,
+        "union": 14316
+      },
+      "oracle": {
+        "input": {
+          "ref": 43,
+          "pred": 43,
+          "tp50": 43,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 13242,
+          "union": 13304
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 43,
+          "pred": 43,
+          "tp50": 43,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 13242,
+          "union": 13304
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 43,
+          "pred": 44,
+          "tp50": 22,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 13055,
+          "union": 14326
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 43,
+          "pred": 44,
+          "tp50": 22,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 13055,
+          "union": 14326
+        },
+        "reference_render_rmse": 0.2157390651289283
+      }
+    },
+    {
+      "source": "P2_chords_Set1_Maj7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 44,
+        "pred": 42,
+        "tp50": 38,
+        "short": 2,
+        "short_tp50": 0,
+        "intersection": 11831,
+        "union": 13118
+      },
+      "oracle": {
+        "input": {
+          "ref": 44,
+          "pred": 44,
+          "tp50": 44,
+          "short": 2,
+          "short_tp50": 2,
+          "intersection": 11979,
+          "union": 12047
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 44,
+          "pred": 44,
+          "tp50": 44,
+          "short": 2,
+          "short_tp50": 2,
+          "intersection": 11979,
+          "union": 12047
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 44,
+          "pred": 42,
+          "tp50": 36,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 11823,
+          "union": 13126
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 44,
+          "pred": 42,
+          "tp50": 36,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 11823,
+          "union": 13126
+        },
+        "reference_render_rmse": 0.21909512867490227
+      }
+    },
+    {
+      "source": "P2_chords_Drop3_Maj7",
+      "duration": 40.0,
+      "raw": {
+        "ref": 42,
+        "pred": 41,
+        "tp50": 27,
+        "short": 1,
+        "short_tp50": 0,
+        "intersection": 13169,
+        "union": 14526
+      },
+      "oracle": {
+        "input": {
+          "ref": 42,
+          "pred": 42,
+          "tp50": 42,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 13698,
+          "union": 13760
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 42,
+          "pred": 42,
+          "tp50": 42,
+          "short": 1,
+          "short_tp50": 1,
+          "intersection": 13698,
+          "union": 13760
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 42,
+          "pred": 41,
+          "tp50": 27,
+          "short": 1,
+          "short_tp50": 0,
+          "intersection": 13159,
+          "union": 14520
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 42,
+          "pred": 41,
+          "tp50": 27,
+          "short": 1,
+          "short_tp50": 0,
+          "intersection": 13159,
+          "union": 14520
+        },
+        "reference_render_rmse": 0.22410984610637377
+      }
+    },
+    {
+      "source": "P2_chords_Drop3_m7b5",
+      "duration": 40.0,
+      "raw": {
+        "ref": 43,
+        "pred": 40,
+        "tp50": 26,
+        "short": 2,
+        "short_tp50": 0,
+        "intersection": 13744,
+        "union": 14620
+      },
+      "oracle": {
+        "input": {
+          "ref": 43,
+          "pred": 43,
+          "tp50": 43,
+          "short": 2,
+          "short_tp50": 2,
+          "intersection": 13926,
+          "union": 13984
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 43,
+          "pred": 43,
+          "tp50": 43,
+          "short": 2,
+          "short_tp50": 2,
+          "intersection": 13926,
+          "union": 13984
+        },
+        "reference_render_rmse": 0.0
+      },
+      "consensus": {
+        "input": {
+          "ref": 43,
+          "pred": 40,
+          "tp50": 26,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 13734,
+          "union": 14622
+        },
+        "exported": true,
+        "exact": true,
+        "render_exact": true,
+        "re_render_max_difference": 0.0,
+        "output": {
+          "ref": 43,
+          "pred": 40,
+          "tp50": 26,
+          "short": 2,
+          "short_tp50": 0,
+          "intersection": 13734,
+          "union": 14622
+        },
+        "reference_render_rmse": 0.214155699382084
+      }
+    }
+  ]
+}

@@ -8,14 +8,14 @@ application is not guaranteed. No copyrighted score or recording is bundled.
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
 import math
-from functools import lru_cache
 import os
-from pathlib import Path
 import tempfile
-from typing import Sequence
 import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from collections.abc import Sequence
+from functools import lru_cache
+from pathlib import Path
 
 from earpipe.contracts import QuantizedNote
 from earpipe.services.notate.tab import TUNING_GUITAR, assign_frets_playable
@@ -43,7 +43,7 @@ _VALUES = sorted(
     },
     reverse=True,
 )
-_STEP_PC = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
+_STEP_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 _PITCHES = (
     ("C", 0),
     ("C", 1),
@@ -136,10 +136,21 @@ def _note(measure, midi, string, fret, finger, part, stop, start):
 
 
 def _forward(measure, length, voice):
+    # Explicit invisible rests preserve full measure length in independent
+    # notation readers that otherwise ignore a trailing <forward>.
     if length:
-        node = _el(measure, "forward")
-        _el(node, "duration", length)
-        _el(node, "voice", voice)
+        for ticks, kind, dotted, triplet in _duration_parts(length):
+            node = _el(measure, "note", **{"print-object": "no"})
+            _el(node, "rest")
+            _el(node, "duration", ticks)
+            _el(node, "voice", voice)
+            _el(node, "type", kind)
+            if dotted:
+                _el(node, "dot")
+            if triplet:
+                tm = _el(node, "time-modification")
+                _el(tm, "actual-notes", 3)
+                _el(tm, "normal-notes", 2)
 
 
 def _readback(path: Path, bar: int):
@@ -165,6 +176,11 @@ def _readback(path: Path, bar: int):
                 )
             elif el.tag == "note":
                 d = int(el.findtext("duration"))
+                if el.find("rest") is not None:
+                    cursor += d
+                    if not (mi * bar <= cursor <= (mi + 1) * bar):
+                        raise ValueError("TAB rest cursor outside measure")
+                    continue
                 string = int(el.findtext("notations/technical/string"))
                 fret = int(el.findtext("notations/technical/fret"))
                 finger = int(el.findtext("notations/technical/fingering", "0"))
@@ -280,9 +296,8 @@ def write_tab_musicxml(
             _el(met, "beat-unit", "quarter")
             _el(met, "per-minute", bpm)
             _el(dr, "sound", tempo=bpm)
-        voices = sorted(sections[mi].items())
-        if not voices:
-            _forward(m, bar, 1)
+        # A string keeps its voice across every measure including rests.
+        voices = [(string, sections[mi].get(string, [])) for string in range(1, 7)]
         for vi, (string, parts) in enumerate(voices):
             if vi:
                 _el(_el(m, "backup"), "duration", bar)
