@@ -113,3 +113,21 @@ Independent recorded-take NNLS waveform separation on 94 correctly recognized pi
 
 ### Third independent recorded guitar transfer (running)
 [FreePats Spanish classical guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html) recorded in 2008, CC0 public-domain dedication, FLAC archive 2019-06-18, SHA-256 `903916921a21662d2237ade7f0e98e55de93cb7b86da219e4e10f4ad385b8f5e`. Extracted only isolated note samples and metadata (no songs), exact named pitch files without pitch shifting; recording is not per-string and only pitch-set inference is scored. Test fixtures generated from these notes, include new random diagnostic voicings. Now that Meta results are exposed, use Meta 20 mixes for learning and 10 grouped validation (each voicing kept on one side across both timbres). Calibrate a new lightweight fusion with raw/filtered BP votes, previous fusion votes and independent recorded-note templates. FreePats is not used in calibration or model fitting. Compare against all frozen methods on the identical new inputs. Script `bench_freepats_transfer.py`. True simultaneous live guitar recordings remain a separate necessary validation.
+
+### Third guitar (10:46 JST): independent CC0 FreePats note mixes, 24 clips / 90 pitches
+| Method | TP | FP | FN | F1 | Exact | All true |
+|---|---:|---:|---:|---:|---:|---:|
+| BP raw | 89 | 29 | 1 | .856 | 2/24 | 23/24 |
+| BP full postfilter | 85 | 14 | 5 | .899 | 8/24 | 20/24 |
+| Original fusion | 77 | 0 | 13 | .922 | 13/24 | 13/24 |
+| Diverse fusion | 80 | 0 | 10 | .941 | 15/24 | 15/24 |
+| Calibrated NNLS | 88 | 37 | 2 | .819 | 4/24 | 22/24 |
+| New Meta-calibrated voting fusion | 86 | 15 | 4 | .901 | 9/24 | 21/24 |
+
+Meta validation for new voting fusion 6/10 exact, F1 .928, threshold .70 selected before FreePats testing. New diverse fusion exact-set wins in this domain, but still drops 10 true pitches. Voting fusion retains more true pitches at a cost of false positives. The original design goal is BOTH exact set and high recall, not choosing a score that hides one failure. All tests are mixtures of real recorded individual notes, not actual simultaneous chords; no retuning on the FreePats test.
+
+### End-to-end timing and playable TAB diagnostic
+The independent recorded-sample NNLS predictions were converted into note events from their own estimated WAV envelopes (12 ms RMS window, 10% attack/4% tail thresholds; reference envelopes used only for evaluation), snapped to a fixed 120 BPM diagnostic grid (no tempo inference), and passed to strict MusicXML TAB. On 30 Meta mixes: pitch + onset ±50 ms TP93 FP25 FN15, F1 .823, exact pitch/onset 11/30. 24/30 yield strict playable TAB MusicXML; six rejected rather than inventing unplayable fingerings or modifying source pitches/durations. Exact pitch/onset and playable both 11/30. Acoustic envelope duration is not a verified musical note duration, and these clips contain only one chord/strummed event, not full passages. `bench_waveform_to_playable_tab.py`.
+
+### Live single-chord data candidate
+Freesound SpeedY [CC0 C thick strings](https://freesound.org/people/SpeedY/sounds/8470/), [C thin](https://freesound.org/people/SpeedY/sounds/8471/), [G thick](https://freesound.org/people/SpeedY/sounds/8501/), [G2 thin](https://freesound.org/people/SpeedY/sounds/8498/), [E minor thin](https://freesound.org/people/SpeedY/sounds/8494/), [Asus4 thin](https://freesound.org/people/SpeedY/sounds/8460/), [C full](https://freesound.org/people/SpeedY/sounds/8468/). Each is a single isolated basic chord performance with strings described (full C conventional voicing inferred). Retrieve only the publicly served preview URLs from the official pages; do not bypass the sign-in required for original files. Pitch reference is inferred from author's string description and standard open tuning, not independently recorded stems. No songs or protected music.
