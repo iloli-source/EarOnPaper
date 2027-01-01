@@ -16,16 +16,17 @@ from basic_pitch import ICASSP_2022_MODEL_PATH
 from basic_pitch.inference import predict
 
 if __name__ == "__main__":
-    folder, output = map(Path, sys.argv[1:])
+    folder, output = map(Path, sys.argv[1:3])
+    duration = float(sys.argv[3]) if len(sys.argv) > 3 else 3.75
     model = str(Path(str(ICASSP_2022_MODEL_PATH)).parent / "nmp.tflite")
     out = {}
     for f in sorted(folder.glob("*.wav")):
         _, _, events = predict(str(f), model, onset_threshold=0.5, frame_threshold=0.3)
         out[f.stem] = sorted(
             [
-                [int(p), float(on), min(3.75, float(off))]
+                [int(p), float(on), min(duration, float(off))]
                 for on, off, p, amplitude, _ in events
-                if off - on >= 0.05 and amplitude >= 0.15 and on < 3.75
+                if off - on >= 0.05 and amplitude >= 0.15 and on < duration
             ]
         )
         output.write_text(json.dumps(out, indent=2))
