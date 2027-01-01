@@ -159,3 +159,34 @@ def test_explicit_melody_arrangement_is_reported(tmp_path: Path):
     import pypdf
     text = " ".join(p.extract_text() for p in pypdf.PdfReader(str(out)).pages)
     assert "Melody arrangement" in text
+
+
+def test_release_aware_shift_cost_is_opt_in():
+    from earpipe.services.notate.tab_playability import solve_playable
+
+    # Original symbolic exercise; the prior high note is held until beat 4.
+    # The alternative uses the quieter time before beat 3 to move the hand.
+    notes = [note(0, .5, 49), note(1, 1, 53), note(2, .25, 60),
+             note(3, 1, 77), note(4, .5, 79)]
+    old = solve_playable(notes, bpm=120)
+    explicit_old = solve_playable(notes, bpm=120, release_aware=False)
+    new = solve_playable(notes, bpm=120, release_aware=True)
+    assert old == explicit_old
+    assert [a.position for a in old] == [9, 10, 10, 10, 12]
+    assert [a.position for a in new] == [9, 10, 10, 12, 12]
+    assert all(TUNING_GUITAR[a.string] + a.fret == n.midi
+               for n, a in zip(notes, new))
+    assert [a.note_id for a in new] == list(range(len(notes)))
+
+
+def test_release_aware_time_distinguishes_sustain_from_rest_and_open_strings():
+    from earpipe.services.notate.tab_playability import _movement_seconds, _State
+
+    notes = [note(0, 1, 49)]
+    fretted = _State(((0, 0, 9, 1),), 9, 0, (), None)
+    assert _movement_seconds(fretted, notes, 1, 0, 120, False) == .5
+    assert _movement_seconds(fretted, notes, 1, 0, 120, True) == 0
+    assert _movement_seconds(fretted, notes, 2, 0, 120, True) == .5
+    assert _movement_seconds(fretted, notes, 2, 0, 60, True) == 1
+    opened = _State(((0, 0, 0, 0),), 9, 0, (), None)
+    assert _movement_seconds(opened, [note(0, 2, 40)], 1, 0, 120, True) == .5

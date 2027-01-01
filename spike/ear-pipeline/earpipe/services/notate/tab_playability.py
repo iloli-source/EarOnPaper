@@ -160,8 +160,25 @@ def _anchor_options(shape: Sequence[Placement], previous: int,
         yield from range(low, high + 1)
 
 
+def _movement_seconds(state: _State, notes: Sequence[QuantizedNote],
+                      beat: float, previous_beat: float | None,
+                      bpm: float, release_aware: bool) -> float:
+    """Time between onsets, or conservative free time after the last fretted release.
+
+    Movement is still a soft cost, not a measured human speed limit.
+    """
+    if previous_beat is None:
+        return 1.0
+    start = previous_beat
+    if release_aware:
+        start = max([start] + [notes[i].start_beats + notes[i].dur_beats
+                              for i, _, fret, _ in state.active if fret > 0])
+    return max(0.0, beat - start) * 60.0 / bpm
+
+
 def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
-                   beam_width: int = BEAM_WIDTH) -> list[Fingering]:
+                   beam_width: int = BEAM_WIDTH,
+                   release_aware: bool = False) -> list[Fingering]:
     """Search valid fingerings in beat order without deleting/transposing notes.
 
     At each onset, previous notes whose durations have not ended retain their
@@ -169,6 +186,10 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
     feasible conventional shapes, open strings and modest finger stretches.
     A bounded beam is approximate: failure means no solution was found, not
     mathematical impossibility. Never falls back to an invalid fingering.
+
+    Experimental release_aware mode charges shifts against the available time
+    after a previously fretted note is released, not its full onset interval.
+    Default is unchanged pending independent human ergonomic evaluation.
     """
     if not isfinite(bpm) or bpm <= 0 or not isinstance(beam_width, int) or beam_width <= 0:
         raise ValueError("bpm and beam width must be positive")
@@ -190,15 +211,16 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
         next_states: dict[tuple[tuple[Placement, ...], int], _State] = {}
         # Released notes cannot constrain the next hand shape. Merge equivalent
         # histories and cache enumerations for identical retained fingerings.
-        prior: dict[tuple[tuple[Placement, ...], int], _State] = {}
+        prior: dict[tuple[tuple[Placement, ...], int, float], _State] = {}
         for state in states:
             held = tuple(p for p in state.active
                          if notes[p[0]].start_beats + notes[p[0]].dur_beats > beat + EPS)
-            key = (held, state.pos)
+            elapsed = _movement_seconds(state, notes, beat, previous_beat, bpm, release_aware)
+            key = (held, state.pos, elapsed)
             if key not in prior or state.cost < prior[key].cost:
                 prior[key] = state
         shapes: dict[tuple[Placement, ...], list[tuple[tuple[Placement, ...], float]]] = {}
-        for (held, _), state in prior.items():
+        for (held, _, elapsed), state in prior.items():
             if len(held) + len(new_ids) > len(TUNING):
                 continue
             if held not in shapes:
@@ -211,7 +233,6 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
                 for pos in _anchor_options(shape, state.pos,
                                            any(f > 0 for _, _, f, _ in held)):
                     # Short inter-onset intervals penalize large hand jumps.
-                    elapsed = (beat - previous_beat) * 60.0 / bpm if previous_beat is not None else 1.0
                     movement = abs(pos - state.pos) if previous_beat is not None else 0
                     cost = (state.cost + movement * (1.0 + 0.2 / max(0.12, elapsed))
                             + effort + 0.025 * pos
