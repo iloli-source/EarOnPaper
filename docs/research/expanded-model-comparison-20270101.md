@@ -1,0 +1,58 @@
+# Expanded research and diagnostic comparison — 2027-01-01 evening
+
+Preliminary, **not a production adoption decision**. Follow-up to #155 and draft #156. WAV-only pitch/event inference on the same existing 12 real Guitar-TECHS isolated basic chord exercise recordings (8 development, 4 previously examined transfer recordings, 40 seconds each); no reference MIDI was supplied to inference. References are used after inference only. No songs, audio, checkpoints or upstream implementation files are included in this commit. Some candidates were trained on Guitar-TECHS (not independent). Tsumugi's exact training set is not confirmed. These are diagnostic results, not claims of generalization to full music.
+
+The reported onset F1 uses exact MIDI pitch and ±100 ms onset; onset+offset adds max(50 ms, 20% duration) tolerance; reference notes with durations ≥50 ms and MIDI pitches 40–88. True short notes are 50–199 ms before test clipping. Boundary-censored long notes are not short-note successes. Strict TAB tests use our solver (4-finger, reach, held-note/string constraints) without silent note dropping; this establishes feasibility for predictions, not correctness of the original player's fingering. Native string/fret accuracy is separate.
+
+## Completed identical 40s tests
+
+| Candidate | Dev onset / onset+offset F1 | Transfer onset / onset+offset F1 | Harmonic-overlap true notes | True short onset+offset | Strict TAB |
+|---|---|---|---|---|---|
+| Previous four-model consensus | 95.81 / 84.43% | 95.24 / 90.48% | 24/25 | 0/12 | 12/12 |
+| **Tsumugi guitar v1.5** | **97.77 / 87.67%** | **95.59 / 92.20%** | 23/25 | 0/12 | 12/12 |
+| ClassicPitch V2 large | 91.98 / 75.34% | 91.58 / 83.50% | 23/25 | 0/12 | 10/12 |
+| guitar-ml v9 INT8, author event extraction 6-frame | 91.14 / 74.29% | 80.47 / 61.81% | 25/25 | 0/12 | 12/12 |
+| guitar-ml v9 INT8, documented 2-frame stabilizer diagnostic | 91.19 / 74.43% | 80.58 / 62.03% | 25/25 | **1/12** | 12/12 |
+| AutoTranscriber v2.2 (actually piano) | 71.12 / 33.54% | 62.20 / 24.13% | 17/25 | 0/12 | 0/12 |
+
+Tsumugi development TP/FP/FN=329/5/10; transfer=141/3/10. Full uncensored-reference onset F1 97.19%/94.63% (default consensus 95.24%/94.28%; rejected context splice 96.05%/95.02%). Two harmonic-overlap notes lost vs 24/25 baseline one lost; one onset match for a true short note lasted 2.72 seconds instead of 148 ms. Not yet eligible to replace the consensus. [Official code](https://github.com/anime-song/tsumugi) (source SHA f97690a37ee22d6bad0074bd0723cf6587758002) and [model weights](https://huggingface.co/anime-song/instrument_agnostic_amt) declare MIT; guitar v1.5 pinned checkpoint SHA256 59c8335517d1faf7d735fef29e061181d87b96385f2e9a08332791e2b64affd4. Interval decoder based on Transkun neural semi-CRF, five harmonics, 23.22ms hop, no score input; one slot per MIDI pitch, not two simultaneous strings of the exact same pitch. CPU 63–78s/40s, 14m06 total under shared load. Default frozen before scoring; do not increase note bias until separately tested.
+
+guitar-ml v9 is genuinely additional evidence, not an overall winner. In one transfer chord exercise the reference short event lasted 62.5ms, predicted 80ms; neither Basic Pitch, SoundShed, Harmonica nor JIT-MPE returned a matching event. The two-frame run returns 9 candidate events of 50–199ms not matching the consensus: only 1 short correct, 4 false pitch events, 4 actually long right-censored references. Use as review flag, not auto-add. Default mode has 78 potential false retriggers. Author native string/fret onset F1 90.0% dev/80.5% transfer (6-frame); the strict solver feasibility uses revoicing. [Author's December 18 report](https://blog.mgechev.com/2026/12/18/sota-realtime-guitar-tablature/) and [MIT code](https://github.com/mgechev/guitar-ml) verified; public ONNX weights fetched from author-hosted demo asset URLs without accessing any demo music. Weight-specific license not established. Trained on Guitar-TECHS. CPU1 ~10–13s per 40s waveform. Exact source event rule and fixed two-frame diagnostic evaluated; no threshold fitting.
+
+ClassicPitch code/weights CC BY-NC 4.0, research only; [paper](https://ismir2026program.ismir.net/poster_280.html), [code](https://github.com/yannik-venohr/classic-pitch). One short onset match predicted 3.46s instead of ~148ms. AutoTranscriber current [repository](https://github.com/GuyueHermit/AutoTranscriber) v2.2 source-only (no license identified); not suitable for the guitar test.
+
+## Other measured candidates — subset or modified method, do not rank directly against 12x40s
+
+- **Dettato 2.0.0**: [code](https://github.com/kobimusic/dettato), pinned [transcriber](https://huggingface.co/kobimusic/dettato/tree/a0d1e354d282c4ed458b83b287065587979b053e) and [repairer](https://huggingface.co/kobimusic/dettato-evidence/tree/5633f28ee330a48bc31bdd3f9f98bb1a71206141) both Apache-2.0 as declared. Actual 8s smoke: 8 refs, raw 8TP/3FP/0FN F1 .8421/.7368, after repair 8TP/2FP/0FN F1 .8889/.8889 but strict TAB infeasible. Full-context consensus cropped to same 8s .9412/.8235, feasible; contexts differ. No genuine short or harmonic-overlap examples in the prefix. Initial full and short attempts killed exit137 during memory pressure; separate CPU1 retry succeeded in 111s. First 40s and stress clip (real short and harmonics) in progress, not claimed complete. Pitch/evidence subpipeline only, not instrument grouper/drum.
+- **Music2Note V17 24M Fast**: [MIT code](https://github.com/codjjj/music2note), [CC BY-NC-SA research weights](https://huggingface.co/codjjj/music2note-v17); actual 5s smoke 6TP/1FP/0FN, .9231/.6154, overlap1/1, no real short refs, string6/6 for matches, feasible. 40s three OOM attempts, smaller 172-frame context and serial frontend used, no full claim. Training overlaps Guitar-TECHS.
+- **Eren cascaded HCQT+Mel**: [code](https://github.com/ErenReyhanlioglu/Guitar-Transcription) / fold1 weights declared MIT. Two predeclared 3.75s real chord clips: 8 refs, TAB-derived onset .111 and offset 0, auxiliary .267/.133; native exact string/pitch/onset1/8. Full batch OOM, paused.
+- **Snapping Matters adaptation**: [paper](https://arxiv.org/abs/2606.11903) aligns training annotations, not a WAV-only transcriber. Applied self-written one-to-one pitch-specific assignment to predicted events and BP onset posterior maps, not reference MIDI. 12 real clips, dev at stricter 50ms onset F1 .7844→.8263, offset .6796→.7246; 100ms onset .9581→.9491, offset .8443→.8353, TAB8/8→7/8. Transfer 50ms .8776→.9252, offset .8299→.8844, 100ms unchanged; harmonic24/25, correctly timed short0/12. Greedy and global matching identical, not adopted.
+- **Riley GAPS CRNN**, a separate older guitar AMT model, not TART: four full transfer clips .8993/.7986, overlap4/5, short duration0/5, strict TAB0/4. One dev clip .9474/.7105 TAB0/1. No overall improvement. Remaining dev paused.
+- **Sound-Script** [repository](https://github.com/AbhishMB/Sound-Script): actual single-stem CREPE+spectral gate on four fixed 3.75s prefixes, 7TP/3FP/7FN onset .5833, offset .0833 vs cropped consensus .9286/.8571. Emits one concurrent note, reference contains two to five, so fails same-guitar polyphony; full 40s timed out, no stem separation needed with isolated guitar.
+
+## Literature/availability audit
+
+English and Simplified/Traditional Chinese search, GitHub, arXiv, ISMIR, journals and model cards. Grok also reported 139 source references and identified guitar-ml; independently verified author blog and repository, individual X link not independently accessible, do not count as verified post. No claim that all paywalled papers / worldwide sources were exhaustively covered.
+
+| Candidate | Mode / limitation | Decision |
+|---|---|---|
+| [Noise2Fret](https://arxiv.org/abs/2608.30854) | Released Aux Loss checkpoints linked to Zenodo 23361924 but network returns HTTP 403; newest event version no public checkpoint located. Prior evaluation selects nonempty reference-labelled windows; reference token values only set random shape, not proof of blind timing. | Not runnable from current environment |
+| [TART](https://arxiv.org/abs/2609.11904) | Audio-to-MIDI, technique, string-fret, notation; no official checkpoint/code confirmed; training includes Guitar-TECHS. | No original model test |
+| [Audio2Tab](https://github.com/JackJamesLoth/Audio2Tab) | ICASSP 2027 submitted, 30s max, public Drive model safetensors size 772MB, explicit reuse license not found; author offers inference/benchmarking. True-onset/tempo-assisted protocol cannot be compared to blind. | Download/inference pending adequate RAM; research only |
+| [MuScriptor](https://arxiv.org/abs/2607.08168) | Open code, weights gated CC BY-NC with additional terms. Cannot represent two identical instrument/pitch notes concurrently. | No terms accepted, no run |
+| [TUTTI](https://arxiv.org/abs/2609.00640) | Chinese university WAV-to-score, MIT code, NC dataset, no trained checkpoint found, training required. | No inference |
+| [AMT-CMT](https://doi.org/10.1016/j.eswa.2026.133435) | Jan 1 journal, uses audio and structured score dual modality; no runnable blind guitar checkpoint verified. | Not blind candidate |
+| [MUSE](https://github.com/zmdld11/MUSE) | Chinese integrated pipeline, coarse preview uses BP; proprietary deployment weights not included. Upstream ia-amt/Tsumugi tested separately. | No full MUSE test |
+| [Taiwan Hsu et al.](https://arxiv.org/abs/2607.26440) / [code](https://github.com/MusicGuitarTab/GuitarTab) | MIDI→TAB, no trained checkpoint or license located, local training required. Pitch-validity masking already encompassed by strict solver. | No inference |
+| [Velocity Prediction](https://arxiv.org/abs/2606.24912) | Author demo, no weights/training code and no real velocity reference. | Not runnable |
+| [SCISSOR](https://arxiv.org/abs/2609.33265) | Score-conditioned orchestral instrument stems, not blind guitar notes. | Not applicable |
+| DAFE-MSGAT/SpectTrans, Guangdong harmonic-convolution/Sing2Song | Institution-reported piano and singing methods, no usable guitar pretrained weights verified. | Not applicable/blocked |
+
+Earlier SoundShed, Harmonica, Basic Pitch, JIT-MPE, Harkn, NoteSep and other comparisons remain documented in prior research. NoteSep is score-informed, not a substitute for detecting missing notes. No technique verified to recover arbitrary overlapping note waveforms exactly.
+
+## Next decisions
+
+1. Compare Tsumugi as a fifth independent prediction source with frozen prior models. Preserve original candidates and confidence; do not silently discard or insert notes. Guitar-ml short evidence is a review candidate, not a general solution. Verify separately recorded short/weak and repeated-note basic exercises, true note duration and 5–6-note voicings, false positives and string feasibility. Compare pre/post Dettato repair; memory-bound jobs sequential, no false full-test claims.
+2. Cross-platform product: canonical timed score events, direct TAB MusicXML, independent alphaTab playback; GP5 optional. Existing app's Linux unit run 38/38 covers OS-style path utilities and lifecycle, not native Mac/Windows end-to-end. Test identical original diagnostic WAV via native Electron on both OS, Japanese/space-containing filenames, same event export/playback and strict TAB. No commercial Guitar Pro application required; don't declare native validation complete before real OS verification.
+
+Aggregate metrics in `expanded-model-comparison-results-20270101.json`. No copyrighted music, third-party source or weight assets committed. This research report is interim while further trials run.
