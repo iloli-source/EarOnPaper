@@ -38,7 +38,8 @@ def notes_from_musicxml(path: str | Path) -> tuple[list[QuantizedNote], float]:
     except Exception as e:  # music21 の多様な例外を単一の入力エラーへ畳む
         raise ValueError(f"MusicXML を解析できません: {p} ({e})") from e
 
-    flat = score.flatten()
+    # Tie fragments are continuations of one note, not separate attacks.
+    flat = score.stripTies().flatten()
     bpm = _DEFAULT_BPM
     marks = list(flat.getElementsByClass(music21.tempo.MetronomeMark))
     if marks and marks[0].number:

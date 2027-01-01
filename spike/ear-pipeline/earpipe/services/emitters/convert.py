@@ -25,6 +25,7 @@ from earpipe.services.notate.convert import (
     tab_to_staff,
 )
 from earpipe.services.notate.spelling import estimate_key
+from earpipe.services.notate.tab_playability import UnplayableTabError
 
 KEY = "convert"
 EXT = "txt"
@@ -41,7 +42,14 @@ def emit(ctx: EmitContext, out_path: Path) -> Path:
     tonic_pc = key.tonic.pitchClass
 
     jianpu = staff_to_jianpu(notes, tonic_pc)
-    tabs = staff_to_tab_frets(notes)
+    tabs = []
+    error = None
+    try:
+        if tuning_name != "guitar":
+            raise UnplayableTabError("標準調弦 guitar のみ対応")
+        tabs = staff_to_tab_frets(notes, strict_playability=True, bpm=ctx.bpm)
+    except UnplayableTabError as exc:
+        error = str(exc)
     restored = tab_to_staff(tabs)
 
     dropped = len(notes) - len(tabs)
@@ -55,10 +63,11 @@ def emit(ctx: EmitContext, out_path: Path) -> Path:
         "## 簡譜 (staff->jianpu, 不可逆)",
         jianpu,
         "",
-        f"## TAB (staff->tab, dropped={dropped})",
+        (f"## TAB (演奏可能な運指未検出: {error}; TAB未出力)" if error
+         else f"## TAB (staff->tab, strict_model_validated, dropped={dropped})"),
         *[
             f"  string={t.string_index} fret={t.fret} "
-            f"octave_shift={t.octave_shift} "
+            f"octave_shift={t.octave_shift} finger={t.finger} "
             f"start_beats={t.start_beats} dur_beats={t.dur_beats}"
             for t in tabs
         ],

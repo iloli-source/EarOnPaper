@@ -466,6 +466,8 @@ def transcribe_file(
                 bpm=bpm,
                 title=effective_title,
                 musicxml_path=Path(out_musicxml) if out_musicxml else None,
+                beats_per_measure=beats_per_measure,
+                time_signature=time_signature,
             )
             outputs = []
             for key, fmt_out in formats:

@@ -150,15 +150,24 @@ FORMAT_REGISTRY: tuple[OutputFormat, ...] = (
         status="approx",
     ),
     OutputFormat(
+        key="tabxml",
+        label="Playable Guitar TAB MusicXML",
+        ext="musicxml",
+        kind="tablature",
+        lossy=True,
+        lossy_note="標準調弦・厳密運指。量子化音高/音価を保持し、連続奏法・原演奏の運指は非保証。アプリ間の表示は試験段階",
+        producer="tab_musicxml.write_tab_musicxml",
+        status="experimental",
+    ),
+    OutputFormat(
         key="gp5",
         label="Guitar Pro 5",
         ext="gp5",
         kind="tablature",
         lossy=True,
-        lossy_note="タブ/フレットは保つがベンド・ポルタメント等の連続変化は近似"
-        "(研究2.3のGP MIDI往復失敗に留意)",
+        lossy_note="旧近似方式。音の省略・移調・音価変更・弦の重複があり得る。厳密TABはtabxmlを使用",
         producer="guitarpro_export.write_guitarpro",
-        status="stable",
+        status="approx",
     ),
     OutputFormat(
         key="ust",

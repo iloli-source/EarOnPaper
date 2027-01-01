@@ -59,3 +59,12 @@ def test_emit_empty_notes_still_writes(tmp_path: Path):
 
     # Assert
     assert out_path.read_text(encoding="utf-8").strip() != ""
+
+
+def test_emit_unplayable_has_no_fake_tab(tmp_path):
+    ctx=EmitContext(notes=[QuantizedNote(0,1,30,.9)],bpm=120,title='range')
+    out=emit(ctx,tmp_path/'report.txt')
+    text=out.read_text()
+    assert 'TAB未出力' in text
+    assert 'string=' not in text
+    assert 'midi=' not in text
