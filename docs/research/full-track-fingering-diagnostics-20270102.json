@@ -518,5 +518,30 @@
         "seconds": 2.189
       }
     ]
+  },
+  "advanced_export_probe": {
+    "scope": "Exploratory isolated advanced profile, not strict/default product. Fixed 120BPM diagnostic grid, 3/4 meter; exact candidate pitches/start/duration, not correct score or player comfort. No raw data published.",
+    "input": 907,
+    "output": 907,
+    "exact": 907,
+    "missing": 0,
+    "extra": 0,
+    "file_bytes": 1173118,
+    "independent_music21_exact": 907,
+    "independent_music21_missing": 0,
+    "independent_music21_extra": 0,
+    "verovio_loaded": true,
+    "verovio_pages": 8,
+    "verovio_first_last_svg_bytes": [
+      445026,
+      341245
+    ],
+    "alphatab_independent_midi": {
+      "expected": 907,
+      "actual": 907,
+      "exact": 907,
+      "missing": 0,
+      "extra": 0
+    }
   }
 }
