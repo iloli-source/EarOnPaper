@@ -18,8 +18,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from earpipe.contracts import QuantizedNote
-from earpipe.services.notate.tab import TUNING_GUITAR, assign_frets_playable
-from earpipe.services.notate.tab_playability import UnplayableTabError
+from earpipe.services.notate.tab import assign_frets_playable
+from earpipe.services.notate.tab_playability import BEAM_WIDTH, DEFAULT_SETUP, GuitarSetup, UnplayableTabError
 
 DIVISIONS = 960
 # Exact normal/dotted/triplet durations, from whole to 64th notes.
@@ -153,7 +153,7 @@ def _forward(measure, length, voice):
                 _el(tm, "normal-notes", 2)
 
 
-def _readback(path: Path, bar: int):
+def _readback(path: Path, bar: int, *, setup: GuitarSetup = DEFAULT_SETUP):
     """Independent XML cursor/tie parser verifies physical note identity and timing."""
     root = ET.parse(path).getroot()
     tuning = {}
@@ -163,7 +163,8 @@ def _readback(path: Path, bar: int):
             + _STEP_PC[s.findtext("tuning-step")]
         )
         tuning[7 - int(s.attrib["line"])] = p + int(s.findtext("tuning-alter", "0"))
-    if tuning != dict(zip(range(6, 0, -1), TUNING_GUITAR)):
+    capo = int(root.findtext(".//staff-details/capo", "0"))
+    if tuning != dict(zip(range(6, 0, -1), setup.tuning)) or capo != setup.capo:
         raise ValueError("incorrect TAB staff tuning")
     open_ties = {}
     out = Counter()
@@ -190,7 +191,8 @@ def _readback(path: Path, bar: int):
                     + _STEP_PC[pitch.findtext("step")]
                     + int(pitch.findtext("alter", "0"))
                 )
-                if midi != tuning[string] + fret or int(el.findtext("voice")) != string:
+                if (midi != tuning[string] + capo + fret or not 0 <= fret <= setup.relative_max_fret
+                        or int(el.findtext("voice")) != string):
                     raise ValueError("pitch and string/fret mismatch")
                 key = (string, fret, midi, finger)
                 ties = {t.attrib["type"] for t in el.findall("tie")}
@@ -221,6 +223,8 @@ def write_tab_musicxml(
     bpm: float = 120.0,
     title: str = "Guitar TAB",
     beats_per_measure: int = 4,
+    setup: GuitarSetup = DEFAULT_SETUP,
+    beam_width: int = BEAM_WIDTH,
 ) -> Path:
     """Write exact quantized pitches/timing/string/fret/finger, or fail before replacement."""
     if (
@@ -229,7 +233,7 @@ def write_tab_musicxml(
         or beats_per_measure not in (2, 3, 4, 5, 6, 7)
     ):
         raise ValueError("unsupported tempo or quarter-note meter")
-    tabs = assign_frets_playable(notes, bpm=bpm)
+    tabs = assign_frets_playable(notes, bpm=bpm, setup=setup, beam_width=beam_width)
     bar = beats_per_measure * DIVISIONS
     sections = defaultdict(lambda: defaultdict(list))
     expected = Counter()
@@ -239,7 +243,7 @@ def write_tab_musicxml(
         duration = _ticks(t.dur_beats)
         if duration <= 0:
             raise UnplayableTabError("zero duration")
-        midi = TUNING_GUITAR[t.string_index] + t.fret
+        midi = setup.sounding_tuning[t.string_index] + t.fret
         string = 6 - t.string_index
         finger = t.finger or 0
         end = start + duration
@@ -288,8 +292,10 @@ def write_tab_musicxml(
             _el(clef, "line", 5)
             sd = _el(a, "staff-details", **{"show-frets": "numbers"})
             _el(sd, "staff-lines", 6)
-            for i, midi in enumerate(TUNING_GUITAR, 1):
+            for i, midi in enumerate(setup.tuning, 1):
                 _pitch(_el(sd, "staff-tuning", line=i), midi, "tuning-")
+            if setup.capo:
+                _el(sd, "capo", setup.capo)
             dr = _el(m, "direction", placement="above")
             dt = _el(dr, "direction-type")
             met = _el(dt, "metronome")
@@ -317,7 +323,7 @@ def write_tab_musicxml(
     try:
         ET.indent(root)
         ET.ElementTree(root).write(temp, encoding="utf-8", xml_declaration=True)
-        if _readback(temp, bar) != expected:
+        if _readback(temp, bar, setup=setup) != expected:
             raise ValueError("TAB MusicXML round-trip verification failed")
         os.replace(temp, out)
     finally:
