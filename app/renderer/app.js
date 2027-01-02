@@ -629,8 +629,13 @@ document.querySelectorAll('#extra-export-buttons .btn-export-extra').forEach((bt
     setStatus('is-busy', '生成中…')
     try {
       const r = currentResult()
+      const setup = key === 'tabxml' ? {
+        tuning: document.getElementById('tabxml-tuning').value.split(',').map(x => /^\d+$/.test(x.trim()) ? Number(x) : NaN),
+        capo: document.getElementById('tabxml-capo').valueAsNumber,
+        maxFret: document.getElementById('tabxml-max-fret').valueAsNumber,
+      } : null
       const saved = await window.earpipe.exportExtra(currentInput, key, null, name, currentInstrument,
-        r?.staffMode === 'faithful')
+        r?.staffMode === 'faithful', setup)
       // saved=null は保存ダイアログのキャンセル(正常系・無表示に戻す)
       setStatus(saved ? 'is-done' : null, saved ? '✓ 保存' : '')
     } catch {
