@@ -29,6 +29,7 @@ from earpipe.services.notate.format_registry import OutputFormat, get_format
 from earpipe.services.notate.guitarpro_export import write_guitarpro
 from earpipe.services.notate.guitarpro_exact import write_guitarpro_exact
 from earpipe.services.notate.tab_musicxml import write_tab_musicxml
+from earpipe.services.notate.tab_playability import DEFAULT_SETUP, GuitarSetup
 from earpipe.services.notate.jianpu import to_jianpu
 from earpipe.services.notate.leadsheet import to_leadsheet
 from earpipe.services.notate.llm_export import to_llm_text
@@ -54,6 +55,7 @@ class DispatchContext:
     musicxml_path: Path | None = None
     beats_per_measure: int | None = None
     time_signature: str | None = None
+    guitar_setup: GuitarSetup = DEFAULT_SETUP
 
 
 def _tonic_pc(notes: list[QuantizedNote]) -> int:
@@ -113,7 +115,7 @@ def _adapt_tabxml(ctx: DispatchContext, out_path: str | Path) -> Path:
         if meters:
             meter = int(next(iter(meters))[0])
     return write_tab_musicxml(ctx.notes, out_path, bpm=ctx.bpm, title=ctx.title,
-                              beats_per_measure=meter or estimate_meter(ctx.notes))
+                              beats_per_measure=meter or estimate_meter(ctx.notes), setup=ctx.guitar_setup)
 
 
 def _adapt_gp5(ctx: DispatchContext, out_path: str | Path) -> Path:

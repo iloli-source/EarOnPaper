@@ -238,7 +238,23 @@ function ytDlpCandidates(env = process.env) {
   return cands
 }
 
+// Explicit configuration is only accepted for strict MusicXML exports.
+// argv elements are strings, never interpolated into a shell command.
+function guitarSetupArgs(setup) {
+  if (setup == null) return []
+  if (typeof setup !== 'object' || Array.isArray(setup)) throw new Error('不正なギター設定')
+  const { tuning, capo, maxFret } = setup
+  if (!Array.isArray(tuning) || tuning.length !== 6 ||
+      !tuning.every(n => Number.isInteger(n) && n >= 0 && n <= 127) ||
+      !Number.isInteger(capo) || !Number.isInteger(maxFret) ||
+      capo < 0 || maxFret < capo || maxFret > 24 ||
+      tuning.some(n => n + maxFret > 127)) throw new Error('不正なギター設定')
+  return ['--guitar-tuning', tuning.join(','), '--guitar-capo', String(capo),
+    '--guitar-max-fret', String(maxFret)]
+}
+
 module.exports = {
+  guitarSetupArgs,
   buildYtDlpRetryArgs,
   AUDIO_EXTENSIONS,
   OUTPUT_EXTENSIONS,

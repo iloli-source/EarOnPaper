@@ -1,6 +1,6 @@
 """Conservative, pitch-preserving guitar fingering search (#154).
 
-Only standard tuning and a four-fret hand window are modelled. A bounded
+An explicit six-string tuning/capo and a conservative four-fret hand window are modelled. A bounded
 beam searches simultaneous *and sustained* notes. Each surviving solution
 satisfies the finger/string constraints; lack of a solution is reported, not
 an invitation to widen the constraints or change the notes. This is a
@@ -31,6 +31,42 @@ class UnplayableTabError(ValueError):
 
 
 @dataclass(frozen=True)
+class GuitarSetup:
+    """Open pitches before capo, low string to high; physical fret limit.
+
+    A capo shortens the available relative fretboard. This config is passed
+    explicitly rather than mutating global tuning.
+    """
+    tuning: tuple[int, ...] = TUNING
+    capo: int = 0
+    max_fret: int = MAX_FRET
+
+    def __post_init__(self):
+        try:
+            object.__setattr__(self, "tuning", tuple(self.tuning))
+        except TypeError as exc:
+            raise ValueError("tuning must be a six-pitch sequence") from exc
+        def integer(v):
+            return isinstance(v, int) and not isinstance(v, bool)
+        if (len(self.tuning) != 6 or any(not integer(n) or not 0 <= n <= 127 for n in self.tuning)
+                or not integer(self.capo) or not integer(self.max_fret)
+                or not 0 <= self.capo <= self.max_fret <= 24
+                or any(n + self.max_fret > 127 for n in self.tuning)):
+            raise ValueError("invalid six-string tuning/capo/fret limit")
+
+    @property
+    def sounding_tuning(self) -> tuple[int, ...]:
+        return tuple(n + self.capo for n in self.tuning)
+
+    @property
+    def relative_max_fret(self) -> int:
+        return self.max_fret - self.capo
+
+
+DEFAULT_SETUP = GuitarSetup()
+
+
+@dataclass(frozen=True)
 class Fingering:
     note_id: int
     string: int
@@ -48,9 +84,9 @@ class _State:
     previous: _State | None
 
 
-def _positions(pitch: int) -> tuple[tuple[int, int], ...]:
-    return tuple((s, pitch - base) for s, base in enumerate(TUNING)
-                 if 0 <= pitch - base <= MAX_FRET)
+def _positions(pitch: int, setup: GuitarSetup = DEFAULT_SETUP) -> tuple[tuple[int, int], ...]:
+    return tuple((s, pitch - base) for s, base in enumerate(setup.sounding_tuning)
+                 if 0 <= pitch - base <= setup.relative_max_fret)
 
 
 def _barre_ok(fret: int, strings: Sequence[int],
@@ -107,10 +143,10 @@ def _fingerings(positions: Sequence[tuple[int, int, int]],
 
 
 def _shape_candidates(new_ids: Sequence[int], notes: Sequence[QuantizedNote],
-                      held: tuple[Placement, ...]):
+                      held: tuple[Placement, ...], setup: GuitarSetup = DEFAULT_SETUP):
     fixed = tuple((i, s, f) for i, s, f, _ in held)
     used = {s for _, s, _ in fixed}
-    options = {i: _positions(notes[i].midi) for i in new_ids}
+    options = {i: _positions(notes[i].midi, setup) for i in new_ids}
     order = sorted(new_ids, key=lambda i: (len(options[i]), i))
 
     def recurse(k: int, shape: tuple[tuple[int, int, int], ...], occupied: set[int]):
@@ -129,14 +165,14 @@ def _shape_candidates(new_ids: Sequence[int], notes: Sequence[QuantizedNote],
     yield from recurse(0, fixed, used)
 
 
-def _idiom(shape: Sequence[Placement]) -> float:
+def _idiom(shape: Sequence[Placement], setup: GuitarSetup = DEFAULT_SETUP) -> float:
     # Keep prior preference for root/fifth on adjacent strings.
     bonus = 0.0
     ordered = sorted(shape, key=lambda p: p[1])
     for a, b in combinations(ordered, 2):
         _, sa, fa, _ = a
         _, sb, fb, _ = b
-        interval = TUNING[sb] + fb - TUNING[sa] - fa
+        interval = setup.sounding_tuning[sb] + fb - setup.sounding_tuning[sa] - fa
         if sb - sa == 1 and interval == 7:
             bonus += 2.0
         elif sb - sa == 2 and interval == 12:
@@ -161,7 +197,7 @@ def _anchor_options(shape: Sequence[Placement], previous: int,
 
 
 def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
-                   beam_width: int = BEAM_WIDTH) -> list[Fingering]:
+                   beam_width: int = BEAM_WIDTH, setup: GuitarSetup = DEFAULT_SETUP) -> list[Fingering]:
     """Search valid fingerings in beat order without deleting/transposing notes.
 
     At each onset, previous notes whose durations have not ended retain their
@@ -177,9 +213,9 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
         if (not isfinite(n.start_beats) or not isfinite(n.dur_beats)
                 or n.start_beats < 0 or n.dur_beats <= 0):
             raise UnplayableTabError(f"Invalid timing at note {i}")
-        if not isinstance(n.midi, int) or not _positions(n.midi):
+        if not isinstance(n.midi, int) or not _positions(n.midi, setup):
             raise UnplayableTabError(
-                f"Pitch {n.midi} at beat {n.start_beats:g} is outside standard guitar range")
+                f"Pitch {n.midi} at beat {n.start_beats:g} is outside configured guitar range")
         groups.setdefault(round(n.start_beats, 6), []).append(i)
     if not groups:
         return []
@@ -199,12 +235,12 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
                 prior[key] = state
         shapes: dict[tuple[Placement, ...], list[tuple[tuple[Placement, ...], float]]] = {}
         for (held, _), state in prior.items():
-            if len(held) + len(new_ids) > len(TUNING):
+            if len(held) + len(new_ids) > len(setup.tuning):
                 continue
             if held not in shapes:
                 held_fingers = {i: finger for i, _, _, finger in held}
                 shapes[held] = [
-                    (shape, effort) for candidate in _shape_candidates(new_ids, notes, held)
+                    (shape, effort) for candidate in _shape_candidates(new_ids, notes, held, setup)
                     for shape, effort in _fingerings(candidate, held_fingers)
                 ]
             for shape, effort in shapes[held]:
@@ -218,7 +254,7 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
                             + 0.015 * sum(f for _, _, f, _ in shape)
                             + 0.04 * sum(abs(f - (pos + finger - 1))
                                          for _, _, f, finger in shape if f)
-                            - _idiom(shape))
+                            - _idiom(shape, setup))
                     key = (shape, pos)
                     old = next_states.get(key)
                     if old is None or cost < old.cost:
@@ -228,7 +264,7 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
         if not next_states:
             raise UnplayableTabError(
                 f"No playable TAB fingering found at beat {beat:g} "
-                "(standard tuning, four fingers, four-fret window, sustained-note constraints); "
+                "(configured tuning/capo, four fingers, four-fret window, sustained-note constraints); "
                 "source pitches and durations were not changed.")
         states = sorted(next_states.values(), key=lambda s: (s.cost, s.pos, s.active))[:beam_width]
         previous_beat = beat
@@ -239,18 +275,18 @@ def solve_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0,
         result.extend(best.added)
         best = best.previous
     result.sort(key=lambda r: r.note_id)
-    _verify_result(notes, result)
+    _verify_result(notes, result, setup=setup)
     return result
 
-def _verify_result(notes: Sequence[QuantizedNote], result: Sequence[Fingering]) -> None:
+def _verify_result(notes: Sequence[QuantizedNote], result: Sequence[Fingering], *, setup: GuitarSetup = DEFAULT_SETUP) -> None:
     """Fail closed with an independent event sweep before publishing a TAB."""
     if [r.note_id for r in result] != list(range(len(notes))):
         raise RuntimeError("TAB solver lost or duplicated a note")
     groups: dict[float, list[Fingering]] = {}
     for a in result:
         n = notes[a.note_id]
-        if (not 0 <= a.string < len(TUNING) or not 0 <= a.fret <= MAX_FRET
-                or TUNING[a.string] + a.fret != n.midi
+        if (not 0 <= a.string < len(setup.tuning) or not 0 <= a.fret <= setup.relative_max_fret
+                or setup.sounding_tuning[a.string] + a.fret != n.midi
                 or (a.fret == 0 and a.finger != 0)
                 or (a.fret > 0 and not 1 <= a.finger <= 4)):
             raise RuntimeError("TAB solver produced an invalid note/finger")

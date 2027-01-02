@@ -286,3 +286,32 @@ test('faithful mode rejects key override and unconfirmed engine output', withMai
   main.spawned.at(-1).succeed({ n_notes: 3, engine: 'fake' })
   await assert.rejects(pending, /生成を確認できません/)
 }))
+
+test('TAB MusicXML passes explicit setup to the GP5-free render process', withMain(async (main) => {
+  const input = main.makeInput('original exercise.wav')
+  await separate(main, input)
+  const guitar = await transcribeStem(main, input, 'guitar')
+  const output = path.join(main.workDir, 'TAB setup.musicxml')
+  main.dialog.savePath = output
+  const setup = { tuning: [38, 45, 50, 55, 59, 64], capo: 2, maxFret: 22 }
+  const pending = main.invoke('export-extra', input, 'tabxml', null, 'TAB setup.musicxml', 'guitar', false, setup)
+  await new Promise(resolve => setImmediate(resolve))
+  const proc = main.spawned.at(-1)
+  assert.equal(proc.args[proc.args.indexOf('--from-musicxml') + 1], guitar.paths.musicxml)
+  assert.equal(proc.args[proc.args.indexOf('--guitar-tuning') + 1], '38,45,50,55,59,64')
+  assert.equal(proc.args[proc.args.indexOf('--guitar-capo') + 1], '2')
+  assert.equal(proc.args[proc.args.indexOf('--guitar-max-fret') + 1], '22')
+  assert.ok(!proc.args.some(a => a.includes('gp5')))
+  proc.succeed()
+  assert.equal(await pending, output)
+}))
+
+test('invalid or inappropriate setup fails before spawning', withMain(async (main) => {
+  const input = main.makeInput()
+  const count = main.spawned.length
+  await assert.rejects(main.invoke('export-extra', input, 'tabxml', null, 'bad.musicxml', 'guitar', false,
+    { tuning: [40,45], capo: 2, maxFret: 19 }), /不正なギター設定/)
+  await assert.rejects(main.invoke('export-extra', input, 'gp5', null, 'bad.gp5', 'guitar', false,
+    { tuning: [40,45,50,55,59,64], capo: 2, maxFret: 19 }), /TAB MusicXML専用/)
+  assert.equal(main.spawned.length, count)
+}))
