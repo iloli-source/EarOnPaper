@@ -186,6 +186,12 @@
             <!-- 音楽家向け 詳細エクスポート(#129): CLIの--format/--analysisをGUIへ露出 -->
             <div class="extra-export-title">音楽家向け形式</div>
             <div class="extra-export-caption">理論系の追加フォーマット。クリックで生成して保存できます</div>
+            <fieldset class="opt-hint">
+              <legend>TAB MusicXML専用設定（PDF・GP5には反映しません）</legend>
+              <label>カポ <input id="tabxml-capo" type="number" min="0" max="24" step="1" value="0"></label>
+              <label>開放弦 MIDI（低音→高音） <input id="tabxml-tuning" type="text" value="40,45,50,55,59,64" maxlength="30"></label>
+              <label>物理フレット上限 <input id="tabxml-max-fret" type="number" min="0" max="24" step="1" value="19"></label>
+            </fieldset>
             <div class="export-buttons" id="extra-export-buttons">
               <button class="btn-export btn-export-extra" data-extra="jianpu" title="数字譜(1〜7で音高を表すテキスト)">
                 <span class="btn-export-icon">🔢</span><span class="btn-export-label">簡譜</span><span class="btn-export-status"></span>
