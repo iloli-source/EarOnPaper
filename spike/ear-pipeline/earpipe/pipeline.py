@@ -48,7 +48,7 @@ from earpipe.services.notate import (
     write_tab_pdf,
 )
 from earpipe.services.notate.chord import estimate_chords
-from earpipe.services.notate.tab_playability import UnplayableTabError
+from earpipe.services.notate.tab_playability import DEFAULT_SETUP, GuitarSetup, UnplayableTabError
 from earpipe.services.notate.chordchart import render_chordchart_pdf
 from earpipe.services.emitters import (
     EmitContext,
@@ -151,6 +151,7 @@ def transcribe_file(
     emits: list[tuple[str, str, dict]] | None = None,
     tab_optional: bool = False,
     faithful_staff: bool = False,
+    guitar_setup: GuitarSetup = DEFAULT_SETUP,
 ) -> dict:
     """音声ファイルを採譜する。engine: auto(既定・#64) / mono(pYIN単音) / poly(basic-pitch多声)。
 
@@ -171,6 +172,7 @@ def transcribe_file(
     将来課題。
     戻り値: engine / n_events / n_notes / bpm / notes。
     """
+    _validate_guitar_setup_outputs(guitar_setup, formats, bool(out_tab or out_tab_plain or out_chordchart))
     if faithful_staff and (not out_musicxml or chords_on_staff or key_tonic):
         raise ValueError(
             "Faithful staff requires MusicXML; chord labels and key override "
@@ -493,6 +495,7 @@ def transcribe_file(
                 musicxml_path=Path(out_musicxml) if out_musicxml else None,
                 beats_per_measure=beats_per_measure,
                 time_signature=time_signature,
+                guitar_setup=guitar_setup,
             )
             outputs = []
             for key, fmt_out in formats:
@@ -647,10 +650,36 @@ def _parse_emit_specs(
     return parsed
 
 
+def _add_guitar_setup_args(parser):
+    parser.add_argument("--guitar-capo", type=int, default=0, help="TAB MusicXMLのカポ位置（既定0）")
+    parser.add_argument("--guitar-tuning", default="40,45,50,55,59,64",
+                        help="TAB MusicXMLのカポ前の開放6弦 MIDI 音高（低音→高音、カンマ区切り）")
+    parser.add_argument("--guitar-max-fret", type=int, default=19,
+                        help="TAB MusicXMLの物理フレット上限（既定19、最大24）")
+
+
+def _guitar_setup_from_args(args) -> GuitarSetup:
+    try:
+        pitches = tuple(int(p.strip()) for p in args.guitar_tuning.split(","))
+        return GuitarSetup(tuning=pitches, capo=args.guitar_capo, max_fret=args.guitar_max_fret)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("不正なギター設定: カポ、6弦調弦、フレット上限を確認してください") from exc
+
+
+def _validate_guitar_setup_outputs(setup, formats, other_guitar_output=False):
+    if setup == DEFAULT_SETUP:
+        return
+    keys = {key for key, *_ in (formats or [])}
+    if ("tabxml" not in keys or keys.intersection({"gp5", "gp5strict"})
+            or other_guitar_output):
+        raise ValueError("カポ・調弦指定は厳密TAB MusicXML専用です。GP5、TAB PDF、コード譜と同時には出力できません")
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="earpipe — 採譜エンジン spike v0")
     sub = p.add_subparsers(dest="command", required=True)
     pt = sub.add_parser("transcribe", help="音声ファイルを五線譜MusicXMLに採譜")
+    _add_guitar_setup_args(pt)
     pt.add_argument("input", help="入力音声(wav/mp3等)")
     pt.add_argument("-o", "--output", help="MusicXML出力先(既定: 入力名.musicxml)")
     pt.add_argument("--midi", help="MIDI出力先(任意)")
@@ -791,6 +820,7 @@ def main(argv: list[str] | None = None) -> int:
         "render",
         help="採譜済みMusicXMLから追加形式/解析を生成(再採譜なし・#116)",
     )
+    _add_guitar_setup_args(prr)
     prr.add_argument("--from-musicxml", dest="from_musicxml", required=True,
                      help="入力MusicXML(採譜済み中間物)")
     prr.add_argument("--faithful-midi", help="忠実五線譜MusicXMLから格子MIDIを生成（同音重複保持）")
@@ -842,6 +872,7 @@ def main(argv: list[str] | None = None) -> int:
         tab_monophonic=args.tab_mono,
         tab_optional=args.tab_optional,
         faithful_staff=args.faithful_staff,
+        guitar_setup=_guitar_setup_from_args(args),
         bpm_override=args.bpm,
         bpm_range=bpm_range,
         time_signature=time_signature,
@@ -875,11 +906,13 @@ def _run_render(args) -> int:
     """
     from earpipe.services.notate.musicxml_read import notes_from_musicxml
 
+    guitar_setup = _guitar_setup_from_args(args)
+    formats = _parse_format_specs(args.formats, args.from_musicxml)
+    _validate_guitar_setup_outputs(guitar_setup, formats)
     notes, bpm = notes_from_musicxml(args.from_musicxml)
     if args.bpm is not None:
         bpm = _apply_bpm_override(bpm, args.bpm, None)
     base = args.from_musicxml
-    formats = _parse_format_specs(args.formats, base)
     analyses = _parse_analysis_specs(args.analyses, base)
     emits = _parse_emit_specs(args.emits, base)
     title = args.title or Path(args.from_musicxml).stem
@@ -897,6 +930,7 @@ def _run_render(args) -> int:
         ctx = DispatchContext(
             notes=notes, bpm=bpm, title=title,
             musicxml_path=Path(args.from_musicxml),
+            guitar_setup=guitar_setup,
         )
         result["formats"] = [
             {"key": key, "path": str(dispatch_format(key, ctx, out)[0])}
