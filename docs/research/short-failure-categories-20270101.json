@@ -1,0 +1,17 @@
+{
+  "techs-continuous": {
+    "true_short": 7,
+    "categories": {
+      "no_other_emitted_onset": 5,
+      "other_emitted_candidate": 2
+    }
+  },
+  "techs-fusion-fresh": {
+    "true_short": 5,
+    "categories": {
+      "no_other_emitted_onset": 3,
+      "base_onset_wrong_offset": 1,
+      "short_candidate_available": 1
+    }
+  }
+}

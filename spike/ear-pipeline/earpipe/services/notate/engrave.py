@@ -7,6 +7,7 @@
 
 import io
 import re
+import sys
 from pathlib import Path
 
 # デフォルトのレンダリングオプション。A4縦・余白は控えめ（一次画面=五線のデフォルト表示に準拠）
@@ -149,14 +150,24 @@ def plain_harm_svg(svg: str) -> str:
 # cairosvgは候補リストのフォールバックをせず先頭の実在フォントで全グリフを描画するため、
 # Hiragino Sans先頭だと日本語は出るが韓国語(Hangul)が豆腐化する。JP/KR/CN/ラテンを網羅する
 # Arial Unicode MS(macOS標準・pan-Unicode)を先頭に置く。
+# Linux CIにはfonts-noto-cjkを導入し、Cairoが実在するNotoを最初に選ぶ。
+# macOS/Windowsの従来順序は維持する。
 _CJK_FONT_STACK = "Arial Unicode MS, Hiragino Sans, Hiragino Kaku Gothic ProN, Noto Sans CJK JP, sans-serif"
+
+
+def _cjk_font_stack() -> str:
+    if sys.platform.startswith("linux"):
+        # CairoSVG only passes the first family to Cairo's toy font API.
+        # Noto Sans CJK JP covers both Japanese and Hangul.
+        return "Noto Sans CJK JP, " + _CJK_FONT_STACK.replace("Noto Sans CJK JP, ", "")
+    return _CJK_FONT_STACK
 
 
 def cjk_safe_header_svg(svg: str) -> str:
     """譜面ヘッダー(タイトル等)のテキストにCJK対応フォントを明示する。"""
 
     def _fix_head_block(m: re.Match[str]) -> str:
-        return m.group(0).replace("<text ", f'<text font-family="{_CJK_FONT_STACK}" ')
+        return m.group(0).replace("<text ", f'<text font-family="{_cjk_font_stack()}" ')
 
     return re.sub(
         r'<g[^>]*class="pgHead[^"]*"[^>]*>.*?</g>',

@@ -1,0 +1,168 @@
+{
+  "partial-score-alignment-aggregate": {
+    "scope": "first 4 full score bars (12 common beat attacks), 24 score-aligned candidates incl 3 uncertain F0 rise, 21 note-specific F0-rise supported, no complete performance truth; exploratory onset matches, not FP/FN or offset accuracy",
+    "source": "historic Antich y Tena edition plate A.y.T.360, official Boije pp12-14, 1903 registry; track A mono22.05kHz, score interpretation guitar transposition verified; independent source review without prediction",
+    "models": {
+      "bp": {
+        "score24_50ms": 23,
+        "score24_100ms": 23,
+        "supported21_50ms": 20,
+        "supported21_100ms": 20
+      },
+      "sound": {
+        "score24_50ms": 20,
+        "score24_100ms": 22,
+        "supported21_50ms": 17,
+        "supported21_100ms": 19
+      },
+      "medium": {
+        "score24_50ms": 24,
+        "score24_100ms": 24,
+        "supported21_50ms": 21,
+        "supported21_100ms": 21
+      },
+      "jit": {
+        "score24_50ms": 14,
+        "score24_100ms": 14,
+        "supported21_50ms": 13,
+        "supported21_100ms": 13
+      },
+      "consensus": {
+        "score24_50ms": 23,
+        "score24_100ms": 23,
+        "supported21_50ms": 20,
+        "supported21_100ms": 20
+      },
+      "tsumugi": {
+        "score24_50ms": 24,
+        "score24_100ms": 24,
+        "supported21_50ms": 21,
+        "supported21_100ms": 21
+      }
+    }
+  },
+  "alphatab-staff-summary": {
+    "legacy": {
+      "input": 1482,
+      "note_on": 1480,
+      "note_off": 1480,
+      "onset_pitch_exact": {
+        "matched": 1480,
+        "missing": 2,
+        "extra": 0
+      },
+      "offset_pitch_exact": {
+        "matched": 980,
+        "missing": 502,
+        "extra": 500
+      },
+      "decoded_midi_notes": 1480,
+      "decoded_duration_seconds": 182.28553200000002,
+      "decoded_pitch_start_end_exact": {
+        "matched": 953,
+        "missing": 529,
+        "extra": 527
+      }
+    },
+    "faithful": {
+      "input": 1482,
+      "note_on": 1482,
+      "note_off": 1482,
+      "onset_pitch_exact": {
+        "matched": 1482,
+        "missing": 0,
+        "extra": 0
+      },
+      "offset_pitch_exact": {
+        "matched": 1482,
+        "missing": 0,
+        "extra": 0
+      },
+      "decoded_midi_notes": 1482,
+      "decoded_duration_seconds": 182.28553200000002,
+      "decoded_pitch_start_end_exact": {
+        "matched": 1427,
+        "missing": 55,
+        "extra": 55
+      }
+    }
+  },
+  "faithful-midi-roundtrip-summary": {
+    "expected": 1482,
+    "decoded": 1482,
+    "matched": 1482,
+    "missing": 0,
+    "extra": 0,
+    "channels": [
+      0,
+      1
+    ],
+    "end_sec": 182.285851,
+    "preview_duration_sec": 183.28585034013605,
+    "preview_rms": 0.16826687054966258,
+    "nonfinite": 0,
+    "scope": "grid-note replay integrity, not comparison against true recorded notes or timbre"
+  },
+  "staff-audit-stages": {
+    "input_vs_in_memory": {
+      "pitch": {
+        "missing": 0,
+        "extra": 0
+      },
+      "pitch_onset": {
+        "missing": 0,
+        "extra": 0
+      },
+      "pitch_onset_duration": {
+        "missing": 525,
+        "extra": 525
+      }
+    },
+    "in_memory_vs_xml": {
+      "pitch": {
+        "missing": 2,
+        "extra": 0
+      },
+      "pitch_onset": {
+        "missing": 2,
+        "extra": 0
+      },
+      "pitch_onset_duration": {
+        "missing": 4,
+        "extra": 2
+      }
+    },
+    "input_vs_xml": {
+      "pitch": {
+        "missing": 2,
+        "extra": 0
+      },
+      "pitch_onset": {
+        "missing": 2,
+        "extra": 0
+      },
+      "pitch_onset_duration": {
+        "missing": 529,
+        "extra": 527
+      }
+    },
+    "counts": [
+      1482,
+      1482,
+      1480
+    ]
+  },
+  "independent_playback_pairing_diagnosis": {
+    "faithful_alphaTab_pitch_on_and_off_multisets_exact": true,
+    "decoded_paired_note_mismatches": 55,
+    "all_mismatches_have_source_same_pitch_overlap": true,
+    "original_alphaTab_channels": [
+      0,
+      2
+    ]
+  },
+  "historic_score_primary_sources": [
+    "https://boijefiles.musikverket.se/Boije_0828.pdf#page=12",
+    "https://www.boe.es/gazeta/dias/1903/06/06/pdfs/GMD-1903-157.pdf#page=9"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "source": {
+    "id": "track-A",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Francisco_T%C3%A1rrega_-_Gran_Vals.ogg",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Francisco_T%C3%A1rrega_-_Gran_Vals.ogg",
+    "license": "composition PD, performance CC0 1.0",
+    "composition_year": 1902,
+    "performance_year": 2024,
+    "sha1": "be15ff0c04fe37220b1a65bfb8c9be0b932f5f45",
+    "sha256": "4aaf0b14d7aa79f5e11500217ab3272997c8aff89dfb5695565b1356dfb846ec",
+    "bytes": 5166199
+  },
+  "fullsong-summary": {
+    "raw_midi_notes": 1482,
+    "raw_end_seconds": 182.3011164,
+    "staff_readback_notes": 1480,
+    "staff_bpm": 105.0,
+    "guitar_range": [
+      40,
+      83
+    ],
+    "out_of_range_notes": 35,
+    "out_of_range_pitch_counts": {
+      "85": 7,
+      "88": 12,
+      "86": 4,
+      "87": 11,
+      "89": 1
+    },
+    "max_concurrent_staff_notes": 6,
+    "onset_groups_gt_6": 0,
+    "strict_tab_published": false,
+    "range_filter_only_diagnostic": "No playable TAB fingering found at beat 7 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+  },
+  "model-comparison-summary": {
+    "scope": "no aligned truth; counts, physical validity, inter-model agreement only; frozen consensus uses prior range 40-88 and >=50ms, fixed diagnostic 120bpm 31.25ms grid, separate from app tempo estimation",
+    "models": {
+      "medium": {
+        "raw_count": 929,
+        "full_duration_filter": {
+          "events": 921,
+          "outside_strict_range": 0,
+          "maximum_concurrent_grid_notes": 6,
+          "strict_pass": false,
+          "strict_error": "No playable TAB fingering found at beat 15.1875 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+        },
+        "prior_frozen_range_count": 921
+      },
+      "sound": {
+        "raw_count": 1128,
+        "full_duration_filter": {
+          "events": 1108,
+          "outside_strict_range": 0,
+          "maximum_concurrent_grid_notes": 7,
+          "strict_pass": false,
+          "strict_error": "No playable TAB fingering found at beat 24.1875 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+        },
+        "prior_frozen_range_count": 1108
+      },
+      "bp": {
+        "raw_count": 1539,
+        "full_duration_filter": {
+          "events": 1539,
+          "outside_strict_range": 20,
+          "maximum_concurrent_grid_notes": 7,
+          "strict_pass": false,
+          "strict_error": "Pitch 85 at beat 349.875 is outside standard guitar range"
+        },
+        "prior_frozen_range_count": 1538
+      },
+      "jit": {
+        "raw_count": 791,
+        "full_duration_filter": {
+          "events": 791,
+          "outside_strict_range": 5,
+          "maximum_concurrent_grid_notes": 7,
+          "strict_pass": false,
+          "strict_error": "Pitch 85 at beat 24.25 is outside standard guitar range"
+        },
+        "prior_frozen_range_count": 790
+      },
+      "consensus": {
+        "events": 872,
+        "outside_strict_range": 0,
+        "maximum_concurrent_grid_notes": 7,
+        "strict_pass": false,
+        "strict_error": "No playable TAB fingering found at beat 3.0625 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+      }
+    },
+    "agreements": {
+      "medium__sound": {
+        "onset_matches": 808,
+        "offset_matches": 364,
+        "onset_agreement_f1": 0.7964514539181863,
+        "offset_agreement_f1": 0.35879743716116314
+      },
+      "medium__bp": {
+        "onset_matches": 887,
+        "offset_matches": 507,
+        "onset_agreement_f1": 0.7214314762098414,
+        "offset_agreement_f1": 0.4123627490849939
+      },
+      "medium__jit": {
+        "onset_matches": 621,
+        "offset_matches": 278,
+        "onset_agreement_f1": 0.7258912916423145,
+        "offset_agreement_f1": 0.3249561659848042
+      },
+      "medium__consensus": {
+        "onset_matches": 860,
+        "offset_matches": 424,
+        "onset_agreement_f1": 0.9592861126603458,
+        "offset_agreement_f1": 0.47295036252091466
+      },
+      "sound__bp": {
+        "onset_matches": 930,
+        "offset_matches": 461,
+        "onset_agreement_f1": 0.7029478458049887,
+        "offset_agreement_f1": 0.34845049130763417
+      },
+      "sound__jit": {
+        "onset_matches": 565,
+        "offset_matches": 123,
+        "onset_agreement_f1": 0.59536354056902,
+        "offset_agreement_f1": 0.12961011591148577
+      },
+      "sound__consensus": {
+        "onset_matches": 807,
+        "offset_matches": 807,
+        "onset_agreement_f1": 0.8151515151515152,
+        "offset_agreement_f1": 0.8151515151515152
+      },
+      "bp__jit": {
+        "onset_matches": 659,
+        "offset_matches": 203,
+        "onset_agreement_f1": 0.5661512027491409,
+        "offset_agreement_f1": 0.17439862542955326
+      },
+      "bp__consensus": {
+        "onset_matches": 868,
+        "offset_matches": 415,
+        "onset_agreement_f1": 0.7203319502074689,
+        "offset_agreement_f1": 0.34439834024896265
+      },
+      "jit__consensus": {
+        "onset_matches": 628,
+        "offset_matches": 147,
+        "onset_agreement_f1": 0.7557160048134778,
+        "offset_agreement_f1": 0.17689530685920576
+      }
+    }
+  },
+  "physical-diagnosis": {
+    "sound": {
+      "first_failure_beat": 24.1875,
+      "active_count": 4,
+      "unique_pitch_count": 4,
+      "snapshot_feasible": true,
+      "wide_solver_pass": false,
+      "wide_solver_error": "No playable TAB fingering found at beat 24.1875 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+    },
+    "medium": {
+      "first_failure_beat": 15.1875,
+      "active_count": 6,
+      "unique_pitch_count": 6,
+      "snapshot_feasible": false,
+      "wide_solver_pass": false,
+      "wide_solver_error": "No playable TAB fingering found at beat 15.1875 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+    },
+    "consensus": {
+      "first_failure_beat": 3.0625,
+      "active_count": 5,
+      "unique_pitch_count": 3,
+      "snapshot_feasible": false,
+      "wide_solver_pass": false,
+      "wide_solver_error": "No playable TAB fingering found at beat 3.0625 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+    }
+  },
+  "duplicate-diagnosis": {
+    "same_pitch_overlapping_event_pairs": 208,
+    "fixed_50ms_duplicate_merge_diagnostic": {
+      "input": 872,
+      "output": 872,
+      "not_adopted": true,
+      "strict_pass": false,
+      "error": "No playable TAB fingering found at beat 3.0625 (standard tuning, four fingers, four-fret window, sustained-note constraints); source pitches and durations were not changed."
+    }
+  },
+  "production_cli": {
+    "duration_seconds": 182.315828,
+    "events": 1499,
+    "notes": 1482,
+    "bpm": 105,
+    "grid_per_beat": 3,
+    "engine": "poly / normal",
+    "staff_xml_tie_start_or_untied": 1480,
+    "strict_exit": 1,
+    "strict_first_error": "Pitch 85 at beat 20.6667 outside standard guitar range"
+  }
+}
