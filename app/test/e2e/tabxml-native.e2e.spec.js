@@ -25,6 +25,19 @@ test('native Electron IPC exports strict TAB MusicXML without Guitar Pro', async
     expect(xml).toMatch(/<string>\d+<\/string>/)
     expect(xml).toMatch(/<fret>\d+<\/fret>/)
     expect(xml).toMatch(/<duration>\d+<\/duration>/)
+    // Exercise the actual renderer -> preload -> IPC -> Python argument path
+    // with a distinct setup; do not reuse the default XML.
+    const custom = path.join(dir, 'ギター カポ2.musicxml')
+    await expect(win.locator('#tabxml-capo')).toHaveValue('0')
+    await expect(win.locator('#tabxml-tuning')).toHaveValue('40,45,50,55,59,64')
+    const configured = await win.evaluate(({ wav, custom }) =>
+      window.earpipe.exportExtra(wav, 'tabxml', custom, null, null, false,
+        { tuning: [38,45,50,55,59,64], capo: 2, maxFret: 22 }), { wav, custom })
+    expect(configured).toBe(custom)
+    const customXml = fs.readFileSync(custom, 'utf8')
+    expect(customXml).toMatch(/<capo>2<\/capo>/)
+    expect(customXml).toMatch(/<staff-tuning line="1">\s*<tuning-step>D<\/tuning-step>/)
+    expect(customXml).toMatch(/<fret>\d+<\/fret>/)
     expect(fs.readdirSync(dir).some(name => name.endsWith('.gp5'))).toBe(false)
   } finally {
     if (app) await app.close()
