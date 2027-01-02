@@ -13,7 +13,7 @@
 |---|---|
 | Python（メインエンジン） | **3.12 以上**（3.14 推奨） |
 | Python（多声検出 Basic Pitch） | **3.12 専用** ※ |
-| OS | macOS / Linux（Windows は未検証） |
+| OS | macOS / Linux / Windows（厳格TAB MusicXMLのネイティブCI済み、全機能・配布版は未検証） |
 
 > ※ Basic Pitch は Python 3.14 未対応のため、3.12 の仮想環境を別途作成して subprocess 経由で呼び出します。多声検出（`--engine poly`）を使わない場合は不要です。
 
@@ -129,7 +129,34 @@ brew install yt-dlp ffmpeg
 **最初に音が鳴る位置まで自動で詰めてから採譜します**（ユーザー実測で精度向上を確認・2026-07-20）。
 カットした秒数は JSON の `trimmed_leading_sec` で報告します。音の頭を削らないよう 0.05 秒のマージンを残します。
 
-#### ギターTAB譜（出力プロファイル・NF-045）
+#### 厳格TAB MusicXMLと忠実五線譜
+
+GP5や商用Guitar Proアプリなしで、採譜済みMusicXMLから厳格なギターTAB MusicXMLを生成できます（[#169](https://github.com/iloli-source/EarOnPaper/pull/169)、[#171](https://github.com/iloli-source/EarOnPaper/pull/171)）。
+
+```bash
+# 既存のMusicXMLから、標準調弦で厳格TABを生成（再採譜なし）
+.venv/bin/python -m earpipe.pipeline render --from-musicxml 楽譜.musicxml --format tabxml=楽譜_tab.musicxml
+
+# カポ2での厳密TAB（開放弦はカポ前、物理フレット上限19）
+.venv/bin/python -m earpipe.pipeline render --from-musicxml 楽譜.musicxml --format tabxml=楽譜_tab.musicxml --guitar-capo 2 --guitar-max-fret 19
+
+# 明示的な変則調弦（低音→高音、MIDI音高）
+.venv/bin/python -m earpipe.pipeline render --from-musicxml 楽譜.musicxml --format tabxml=楽譜_tab.musicxml --guitar-tuning 38,45,50,55,59,64
+
+# 忠実五線譜モードで量子化済みの音符を保持
+.venv/bin/python -m earpipe.pipeline transcribe 音源.wav -o 楽譜.musicxml --faithful-staff --midi 楽譜.mid
+# 忠実五線譜MusicXMLから格子MIDIを再生成
+.venv/bin/python -m earpipe.pipeline render --from-musicxml 楽譜.musicxml --faithful-midi 楽譜.mid
+```
+
+Windowsでは上記 `.venv/bin/python` を `.venv\Scripts\python.exe` に読み替えてください。ネイティブCIはCairoの依存も検証しています（[ワークフロー](../../.github/workflows/tab-native-smoke.yml)）。
+
+- 厳格TABは各弦の重複、最大4指、フレット幅、保持音などの制約を検査し、割当不能ならエラーを返します。音を黙って省略・移調しません。従来の簡略化TAB/PDFとは別モードです。
+- カポ・調弦は既定値（カポ0、6弦標準EADGBE、物理上限19）を維持。非既定の設定は厳格TAB MusicXML専用で、GP5・旧TAB PDF・コード譜との同時出力は不可。自動認識ではありません。
+- GUIの「忠実五線譜（実験版）」を選ぶと格子MIDIと整合。キー上書き・コードラベルは非対応。旧表示は既定のまま。厳格TAB MusicXMLの出力時にカポ、開放弦MIDI、物理フレット上限を指定できます。
+- 固定入力のMusicXML/MIDI読み戻し1,482/1,482一致、[ネイティブCI](https://github.com/iloli-source/EarOnPaper/actions/runs/53244740589) はMac101/Windows100合格（Windowsのsymlinkテスト1件skip）、GP5不要。採譜の真値一致・実際の弦/指や全GUI操作・インストーラーの保証とは別です。
+
+#### 従来のギターTAB譜PDF（出力プロファイル・NF-045）
 
 - **運指割り当て**: ポジション（4フレット幅＋開放弦）単位の動的計画法で**手の移動が最小**になる弦・フレットを選ぶ（ローコード偏重を回避）
 - **音域外の音**: オクターブ折り返しで収め、折り返した音数を正直に報告（`n_octave_shifted`）
@@ -163,7 +190,11 @@ transcribe 音源 [オプション]
   --beat 4/4|3/4|2/4     拍子を指定（自動検出を上書き）
   --key TONIC            キーの主音を指定 例:C C# A（--mode と併用・自動検出を上書き）
   --mode major|minor     キーの旋法（既定major）
-  --format KEY[=PATH]    追加の出力形式（複数可）: jianpu/leadsheet/ust/abc/lilypond/gp5
+  --format KEY[=PATH]    追加の出力形式（複数可）: tabxml/jianpu/leadsheet/ust/abc/lilypond/gp5
+  --faithful-staff       忠実五線譜モード（実験版。量子化した音符を保持）
+  --guitar-capo N        厳格TAB MusicXMLのカポ位置（既定0）
+  --guitar-tuning LIST   カポ前の開放6弦MIDI音高（低音→高音）
+  --guitar-max-fret N    物理フレット上限（既定19、最大24）
   --analysis KEY[=PATH]  解析テキスト（複数可）: movable_do（移動ド）/roman（度数）/nashville
   --emit KEY[=PATH][#k=v] 実装機能のオプトイン副次出力（複数可）。既定の記譜出力は不変。
                          例: --emit validate / --emit simplify#level=0.7 / --emit diagnose
@@ -173,6 +204,7 @@ transcribe 音源 [オプション]
 `transcribe` 以外のサブコマンド:
 
 ```
+render --from-musicxml FILE --format tabxml=FILE [--faithful-midi FILE]  再採譜なしで出力（忠実MIDIには忠実五線譜が必要）
 separate 音源 --out-dir DIR [--model M]  ステム分離のみ実行し各stemのwavパスをJSONで返す（採譜なし）。
                                          既定 htdemucs_6s（ギター/ピアノも分離）。GUIの楽器選択用
 separate-transcribe 音源 --out-dir DIR   ステム分離して楽器毎に別譜面（F-003）
@@ -184,8 +216,8 @@ rights                                   採譜物の権利ガイダンス（配
 ```
 
 > **注意**: `--format`/`--analysis`/`--emit` は**オプトインの副次出力**で、素の `transcribe` の
-> 既定出力(五線譜/MIDI/PDF/TAB)や GUI には反映されない(「CLIから到達可能」であって「既定挙動に
-> 組込み済み」ではない)。「ユニット緑だが本番未到達」を機械ゲート
+> 既定出力(五線譜/MIDI/PDF/TAB)には反映されない。厳格TAB MusicXML等のGUIに明示接続した形式を除き、
+> 「CLIから到達可能」であって「既定挙動に組込み済み」ではない。「ユニット緑だが本番未到達」を機械ゲート
 > （`scripts/check_orphan_exports.py`・CI常設）で厳密検出する。関数は名前import/直接呼び出しでの
 > 到達を要求し、実装済みだが未到達の関数は理由付きで allowlist(現9件)に凍結している。
 
@@ -256,10 +288,11 @@ cd ../../tools/ai-ears
 ### 7.5 実曲スモーク（YouTubeギター10本・テスト時必須）
 
 合成データ(PD)が緑でも実曲では破綻し得る（#136: 歪みギターステムでテンポ推定が既定値退避）。
-テスト実施時は必ず実曲スモークを回し、**精度改善は生データのメトリクス改善で効果を証明してから採用する**（2026-07-24 運用ルール）。
+権利確認済みの音源を用いた実演奏スモークで比較し、**精度改善は生データのメトリクス改善で効果を証明してから採用する**（2026-07-24 運用ルール）。
 
 ```bash
-# YouTubeギター10本 → 分離 → 採譜 → 譜面再生音を原音と突合（初回のみDL・以後キャッシュで回帰比較）
+# 権利確認済みの入力のみを使用すること。無許諾楽曲の外部取得はしない。
+# 既存の実曲スモークスクリプト（許諾のある入力でのみ実行）
 .venv/bin/python usertest/yt_guitar_smoke.py
 
 # 疎通確認（1本だけ）
