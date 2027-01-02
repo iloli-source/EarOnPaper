@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - dot/faithful-gui-midi-integration-20270102
+      - dot/capo-tuning-170-20270102
     paths:
       - '.github/workflows/tab-native-smoke.yml'
       - 'app/**'
@@ -63,7 +64,7 @@ jobs:
         run: python -c "import cairocffi; print(cairocffi.cairo_version_string())"
       - name: Native engine contract (no Guitar Pro)
         working-directory: spike/ear-pipeline
-        run: python -m pytest tests/test_tab_musicxml.py tests/test_tab_playability.py tests/test_faithful_staff.py tests/test_faithful_midi.py -q
+        run: python -m pytest tests/test_tab_musicxml.py tests/test_tab_playability.py tests/test_faithful_staff.py tests/test_faithful_midi.py tests/test_capo_setup_poc.py tests/test_guitar_setup_cli.py -q
       - name: Install app dependencies
         working-directory: app
         run: npm ci
