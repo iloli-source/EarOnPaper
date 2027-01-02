@@ -44,6 +44,8 @@ const MAX_ACTIVE_PROCESSES = pu.boundedPositiveInt(
 const inputState = createInputState()
 // 楽器分離を経ない採譜(transcribe)の MusicXML を保持するキー
 const WHOLE_MIX_STEM = ''
+// 実験的な忠実譜面は旧譜面と分ける。旧IPCの既定は旧キーのまま。
+const musicxmlKey = (stemId, faithful) => faithful ? `faithful:${stemId}` : stemId
 // 子プロセスの一時領域(TMPDIR)を置く、追跡中ルート直下のディレクトリ名
 const CHILD_TMP_DIRNAME = 'tmp'
 
@@ -693,6 +695,11 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
   // 出力モード: full=全形式(従来) / staff=五線譜のみ / tab=TABのみ(スピード重視)。
   // MusicXML(-o)は追加形式の再採譜回避キャッシュ(#116)のため全モードで生成する。
   const o = opts || {}
+  const faithfulStaff = o.faithfulStaff === true
+  if (faithfulStaff && o.keyTonic) {
+    removeRoot(outDir)
+    throw new Error('忠実五線譜ではキー上書きは未対応です。キーを自動にしてください')
+  }
   const requestedMode = ['staff', 'tab'].includes(o.outputMode) ? o.outputMode : 'full'
   // TAB非対応楽器(ピアノ等)でtabを頼まれたら五線譜へフォールバック(正直に結果へ載せる)
   const outputMode = requestedMode === 'tab' && !hasTab ? 'staff' : requestedMode
@@ -708,6 +715,11 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
     args.push('--pdf', outPdf)
   } else {
     args.push('--tab', outTab)
+  }
+  if (faithfulStaff) {
+    args.push('--faithful-staff')
+    // 忠実格子MIDIは五線譜と同じ音符時刻を保持し、同音の重複を別chで保存する。
+    if (outputMode === 'full') args.push('--timing', 'grid')
   }
   // 原音の多声TABを既定にし、ユーザーが簡易版を選んだ時だけ間引く。
   if (hasTab && o.tabMonophonic === true && outputMode !== 'staff') args.push('--tab-mono')
@@ -725,6 +737,10 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
     const result = await runEngineJson(args, withChildTmp(bpEnv(), outDir),
       (line) => safeProgress(event.sender, line, progressToken), inputPath, progressToken)
 
+    if (faithfulStaff && (result.staff_mode !== 'faithful' ||
+        (outputMode === 'full' && result.timing !== 'grid'))) {
+      throw new Error('忠実五線譜または格子MIDIの生成を確認できませんでした')
+    }
     // 必須成果物はモードで変わる: full=五線譜PDF+MIDI / staff=五線譜PDF / tab=TAB PDF
     const paths = { musicxml: outMusicxml }
     if (outputMode !== 'tab') paths.pdf = outPdf
@@ -755,7 +771,7 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
     const confViewUrl = paths.confView ? pathToFileURL(paths.confView).href : null
     // #116: 追加形式の再採譜回避用に採譜済み MusicXML を保持((inputPath, 楽器)基準)。
     // await の間に入力が解放されていたら throw し、下の catch で出力ルートごと破棄する
-    inputState.publishMusicxml(ticket, stemId, outMusicxml)
+    inputState.publishMusicxml(ticket, musicxmlKey(stemId, faithfulStaff), outMusicxml)
     return {
       stem: stemId, label: meta.label,
       n_notes: result.n_notes, engine: result.engine,
@@ -763,6 +779,8 @@ ipcMain.handle('transcribe-stem', async (event, inputPath, stemId, title = '', o
       tuning_offset_cents: result.tuning_offset_cents,
       tabWarning: result.tab?.error || null,
       tabArrangement: !!(o.tabMonophonic && paths.tab),
+      staffMode: faithfulStaff ? 'faithful' : 'legacy_visual',
+      midiTiming: outputMode === 'full' ? 'grid' : null,
       outputMode,  // スピードモードのUI制御(view-toggle非表示等)とフォールバックの正直表示
       paths, pdfUrl, tabUrl, chordChartUrl, confViewUrl,
     }
@@ -783,6 +801,7 @@ const EXTRA_OUTPUTS = {
   leadsheet: { kind: 'format', ext: 'txt' },
   abc: { kind: 'format', ext: 'txt' },
   lilypond: { kind: 'format', ext: 'txt' },
+  tabxml: { kind: 'format', ext: 'musicxml' },
   gp5: { kind: 'format', ext: 'gp5' },
   ust: { kind: 'format', ext: 'ust' },
   movable_do: { kind: 'analysis', ext: 'txt' },
@@ -806,7 +825,7 @@ async function runEngine(args, env = { ...process.env }, inputPath = null) {
 // 追加出力を1つ生成して保存する。savePath は E2E(EARPAPER_E2E=1)のときだけ引数指定を許し、
 // それ以外は必ず保存ダイアログを出す(本番でレンダラが任意パスへ書けないようにする)。
 // stemId は表示中の楽器。採譜済み MusicXML を楽器ごとに引くために受け取る(#152)。
-ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultName, stemId = null) => {
+ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultName, stemId = null, faithfulStaff = false) => {
   const spec = EXTRA_OUTPUTS[key]
   if (!spec) throw new Error('対応していない出力形式です')
   if (!pu.isAllowedAudioInput(inputPath)) throw new Error('入力音声が不正です')
@@ -815,7 +834,8 @@ ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultNam
   } catch {
     throw new Error('元の音声ファイルが見つかりません')
   }
-  const stemKey = INSTRUMENTS.some((it) => it.id === stemId) ? stemId : WHOLE_MIX_STEM
+  const stemKey = musicxmlKey(INSTRUMENTS.some((it) => it.id === stemId) ? stemId : WHOLE_MIX_STEM,
+    faithfulStaff === true)
   const ticket = inputState.capture(inputPath)
 
   let savePath
@@ -854,6 +874,8 @@ ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultNam
     await runEngine(['render', '--from-musicxml', cachedXml, flag, `${key}=${savePath}`],
       withChildTmp({ ...process.env }, path.dirname(cachedXml)), inputPath)
   } else {
+    // 忠実モードでキャッシュがなければ旧方式・全体音源へ黙ってフォールバックしない。
+    if (faithfulStaff === true) throw new Error('忠実五線譜が見つかりません。再採譜してください')
     const tmpDir = registerRoot(fs.mkdtempSync(path.join(os.tmpdir(), 'earpaper-x-')), inputPath)
     const tmpXml = path.join(tmpDir, 'base.musicxml')  // lilypond 等は -o(MusicXML)を要する
     try {

@@ -179,6 +179,11 @@ class TestCJKTitle:
         head = re.search(r'<g[^>]*class="pgHead[^"]*"[^>]*>.*?</g>', fixed, re.S)
         assert head is not None
         assert "Hiragino" in head.group(0)
+        import sys
+
+        if sys.platform.startswith("linux"):
+            # Font list fallback is not sufficient for CairoSVG: Noto must be first.
+            assert 'font-family="Noto Sans CJK JP,' in head.group(0)
 
     def test_jp_title_renders_not_tofu(self, tmp_path):
         # Arrange
