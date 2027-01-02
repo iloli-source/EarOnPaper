@@ -825,9 +825,11 @@ async function runEngine(args, env = { ...process.env }, inputPath = null) {
 // 追加出力を1つ生成して保存する。savePath は E2E(EARPAPER_E2E=1)のときだけ引数指定を許し、
 // それ以外は必ず保存ダイアログを出す(本番でレンダラが任意パスへ書けないようにする)。
 // stemId は表示中の楽器。採譜済み MusicXML を楽器ごとに引くために受け取る(#152)。
-ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultName, stemId = null, faithfulStaff = false) => {
+ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultName, stemId = null, faithfulStaff = false, guitarSetup = null) => {
   const spec = EXTRA_OUTPUTS[key]
   if (!spec) throw new Error('対応していない出力形式です')
+  if (guitarSetup != null && key !== 'tabxml') throw new Error('ギター設定はTAB MusicXML専用です')
+  const guitarArgs = pu.guitarSetupArgs(guitarSetup)
   if (!pu.isAllowedAudioInput(inputPath)) throw new Error('入力音声が不正です')
   try {
     if (!fs.statSync(inputPath).isFile()) throw new Error('not a file')
@@ -871,7 +873,7 @@ ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultNam
   // (Demucs分離+basic-pitch検出)をやり直さない。無い場合のみ音声から再採譜する。
   const cachedXml = inputState.getMusicxml(inputPath, stemKey)
   if (cachedXml && fs.existsSync(cachedXml)) {
-    await runEngine(['render', '--from-musicxml', cachedXml, flag, `${key}=${savePath}`],
+    await runEngine(['render', '--from-musicxml', cachedXml, flag, `${key}=${savePath}`, ...guitarArgs],
       withChildTmp({ ...process.env }, path.dirname(cachedXml)), inputPath)
   } else {
     // 忠実モードでキャッシュがなければ旧方式・全体音源へ黙ってフォールバックしない。
@@ -879,7 +881,7 @@ ipcMain.handle('export-extra', async (_, inputPath, key, e2eSavePath, defaultNam
     const tmpDir = registerRoot(fs.mkdtempSync(path.join(os.tmpdir(), 'earpaper-x-')), inputPath)
     const tmpXml = path.join(tmpDir, 'base.musicxml')  // lilypond 等は -o(MusicXML)を要する
     try {
-      await runEngine(['transcribe', inputPath, '-o', tmpXml, flag, `${key}=${savePath}`, '--engine', 'auto'],
+      await runEngine(['transcribe', inputPath, '-o', tmpXml, flag, `${key}=${savePath}`, '--engine', 'auto', ...guitarArgs],
         withChildTmp(bpEnv(), tmpDir), inputPath)
     } finally {
       // 中間 MusicXML は再利用しないため、成否によらずこの呼び出しの一時ルートを残さない
