@@ -18,6 +18,7 @@ from typing import Sequence
 
 from earpipe.contracts import QuantizedNote
 from earpipe.services.notate.chord_shapes import diagram_svg, shape_for
+from earpipe.services.notate.tab_playability import BEAM_WIDTH, DEFAULT_SETUP, GuitarSetup, solve_playable
 
 TUNING_GUITAR = (40, 45, 50, 55, 59, 64)  # 6弦(低E)→1弦(高E) のMIDI
 MAX_FRET = 19
@@ -278,15 +279,13 @@ def assign_frets(notes: Sequence[QuantizedNote]) -> list[TabNote]:
     return out
 
 
-def assign_frets_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0) -> list[TabNote]:
+def assign_frets_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0, setup: GuitarSetup = DEFAULT_SETUP, beam_width: int = BEAM_WIDTH) -> list[TabNote]:
     """Pitch-preserving search with explicit physical constraints (#154).
 
     Unlike the legacy assign_frets API, never folds, drops, or reuses a
     sustained string. If no model-feasible solution is found, raise an
     UnplayableTabError. The bounded search is not proof of impossibility.
     """
-    from earpipe.services.notate.tab_playability import solve_playable
-
     return [
         TabNote(
             start_beats=notes[a.note_id].start_beats,
@@ -298,7 +297,7 @@ def assign_frets_playable(notes: Sequence[QuantizedNote], *, bpm: float = 120.0)
             finger=a.finger,
             hand_position=a.position,
         )
-        for a in solve_playable(notes, bpm=bpm)
+        for a in solve_playable(notes, bpm=bpm, setup=setup, beam_width=beam_width)
     ]
 
 
